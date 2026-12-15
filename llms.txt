@@ -1,11 +1,11 @@
 # AgentVerse X
 
-> A planned city of 10,000 ageing Citizens on Robinhood Chain. Premint preview at agentversex.fun. Mint, token, pool and holder room are not open.
+> A planned city of 10,000 ageing Citizens on Robinhood Chain. Premint at agentversex.fun. Mint, token, pool and holder room are not open.
 
 ## Status
-- Premint preview. Minted Citizens: 0.
+- Premint. Minted Citizens: 0. Census counts: 0 residents, 0 absorptions, 0 retirements.
 - $VERSE launch planned via Orynth on Robinhood Chain. Not launched, no contract address, no pool.
-- District, census, registry and checker outputs are simulation or local sketches. No seat is reserved by a preview.
+- District capacities allocate 10,000 planned Citizens across twelve districts. Registry catalogues 10,000 unminted serial slots. Checker output is a local preview and reserves no seat.
 
 ## Planned mechanics
 - Citizens arrive Dormant, then age onchain: Awakened near day 7, Sentient near day 21, Ascendant day 45 onward.
@@ -22,7 +22,7 @@
 - Tokenomics: https://agentversex.fun/tokenomics
 - Whitepaper: https://agentversex.fun/whitepaper
 - Docs: https://agentversex.fun/docs
-- Swap, Pool Soon: https://agentversex.fun/swap
+- Swap, awaiting pool, with imitation checker: https://agentversex.fun/swap
 - About: https://agentversex.fun/about
 
 ## Official links

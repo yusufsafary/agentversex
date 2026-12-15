@@ -145,19 +145,23 @@ $$('canvas[data-stage]').forEach((cv,i)=>{
 
 /* ---------- districts ---------- */
 const DISTRICTS=[
- {name:'Meridian Rows',note:'Avenue frontage, first light, densest waking ground.',pop:1480,asc:96,ret:41},
- {name:'Lantern Quarter',note:'Warm windows, slow streets, patient ageing.',pop:1210,asc:74,ret:35},
- {name:'Signal Heights',note:'Antenna crowns above a restless skyline.',pop:1045,asc:88,ret:29},
- {name:'Vermilion Crossing',note:'Absorb rumours gather at busy corners.',pop:980,asc:61,ret:52},
- {name:'Quiet Blocks',note:'Dormant rows awaiting a first sunrise.',pop:860,asc:22,ret:9},
- {name:'Archive Steps',note:'Census clerks keep careful ledgers here.',pop:745,asc:57,ret:26},
- {name:'North Yards',note:'Wide plots, sparse lamps, long shadows.',pop:690,asc:31,ret:14},
- {name:'Glass Canal',note:'Reflections double every waking figure.',pop:640,asc:49,ret:21},
- {name:'Ember Market',note:'Retirement talk trades like currency.',pop:585,asc:44,ret:47},
- {name:'Pale Gardens',note:'Slow growth, generous light, calm census.',pop:520,asc:38,ret:12},
- {name:'Iron Arcade',note:'Sentient crowds beneath vaulted signs.',pop:470,asc:52,ret:18},
- {name:'Far Verge',note:'Edge plots facing open data weather.',pop:405,asc:19,ret:7}
+ {name:'Meridian Rows',note:'Avenue frontage, first light, densest waking ground.',cap:1540},
+ {name:'Lantern Quarter',note:'Warm windows, slow streets, patient ageing.',cap:1260},
+ {name:'Signal Heights',note:'Antenna crowns above a restless skyline.',cap:1090},
+ {name:'Vermilion Crossing',note:'Absorb rumours gather at busy corners.',cap:1020},
+ {name:'Quiet Blocks',note:'Dormant rows awaiting a first sunrise.',cap:895},
+ {name:'Archive Steps',note:'Census clerks keep careful ledgers here.',cap:775},
+ {name:'North Yards',note:'Wide plots, sparse lamps, long shadows.',cap:720},
+ {name:'Glass Canal',note:'Reflections double every waking figure.',cap:665},
+ {name:'Ember Market',note:'Retirement talk trades like currency.',cap:610},
+ {name:'Pale Gardens',note:'Slow growth, generous light, calm census.',cap:540},
+ {name:'Iron Arcade',note:'Sentient crowds beneath vaulted signs.',cap:490},
+ {name:'Far Verge',note:'Edge plots facing open data weather.',cap:395}
 ];
+function serialRange(i){let a=1;for(let k=0;k<i;k++)a+=DISTRICTS[k].cap;return[a,a+DISTRICTS[i].cap-1]}
+function districtOfSerial(n){let a=1;for(let i=0;i<12;i++){if(n<a+DISTRICTS[i].cap)return i;a+=DISTRICTS[i].cap}return 11}
+function fmtDate(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function addDays(base,n){const d=new Date(base);d.setDate(d.getDate()+n);return d}
 (function(){
  const cv=$('#districtMap');if(!cv)return;
  const panel=$('#districtPanel'),chips=$('#districtChips');
@@ -237,14 +241,14 @@ const DISTRICTS=[
   }
  }
  function renderPanel(){
-  const d=DISTRICTS[sel];
+  const d=DISTRICTS[sel],[a,b]=serialRange(sel);
   if(panel)panel.innerHTML=
-   '<div class="dnum">District '+String(sel+1).padStart(2,'0')+' · Preview census</div>'+
+   '<div class="dnum">District '+String(sel+1).padStart(2,'0')+' · Allocation</div>'+
    '<h3>'+d.name+'</h3><p>'+d.note+'</p>'+
-   '<div class="dstats"><div><div class="v">'+d.pop.toLocaleString('en-US')+'</div><div class="l">Simulated residents</div></div>'+
-   '<div><div class="v">'+d.asc+'</div><div class="l">Simulated Ascendant</div></div>'+
-   '<div><div class="v">'+d.ret+'</div><div class="l">Simulated retired</div></div></div>'+
-   '<p class="mono" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)">Simulation only. Residence begins at mint.</p>';
+   '<div class="dstats"><div><div class="v">'+d.cap.toLocaleString('en-US')+'</div><div class="l">Planned capacity</div></div>'+
+   '<div><div class="v">'+(d.cap/100).toFixed(1)+'%</div><div class="l">Share of 10,000</div></div>'+
+   '<div><div class="v">0</div><div class="l">Minted residents</div></div></div>'+
+   '<p class="mono" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)">Serial slots Nº '+String(a).padStart(4,'0')+' to Nº '+String(b).padStart(4,'0')+' · Unminted</p>';
   if(chips)$$('.chip',chips).forEach((c,i)=>c.classList.toggle('on',i===sel));
  }
  if(chips){
@@ -272,23 +276,37 @@ const DISTRICTS=[
 /* ---------- checker ---------- */
 (function(){
  const form=$('#checkForm');if(!form)return;
- const input=$('#checkInput'),msg=$('#checkMsg'),card=$('#previewCard');
+ const input=$('#checkInput'),dateEl=$('#checkDate'),msg=$('#checkMsg'),card=$('#previewCard');
+ const today=new Date();dateEl.value=today.toISOString().slice(0,10);
+ let summary='';
  function preview(addr){
   const seed=hashStr(addr.toLowerCase()),r=RNG(seed);
-  const district=DISTRICTS[(r()*12)|0];
   const serial=1+((r()*10000)|0);
+  const district=DISTRICTS[districtOfSerial(serial)];
   const glow=40+((r()*60)|0);
+  const base=dateEl.value?new Date(dateEl.value+'T00:00:00'):today;
+  summary='AgentVerse X preview · Serial Nº '+String(serial).padStart(4,'0')+' · '+district.name+
+   ' · Arrival '+fmtDate(base)+' · Ascendant '+fmtDate(addDays(base,45))+' · Preview only, no seat reserved';
   card.innerHTML=
-   '<div class="pc-head"><span>Preview result · Simulation</span><b>No seat promised</b></div>'+
-   '<canvas id="previewCanvas" aria-label="Preview Citizen figure"></canvas>'+
+   '<div class="pc-head"><span>Preview result</span><b>No seat promised</b></div>'+
+   '<canvas id="previewCanvas" aria-label="Preview Citizen birth form"></canvas>'+
    '<div class="preview-meta">'+
    '<div><div class="v">Nº '+String(serial).padStart(4,'0')+'</div><div class="l">Preview serial</div></div>'+
-   '<div><div class="v">'+district.name+'</div><div class="l">Preview district</div></div>'+
+   '<div><div class="v">'+district.name+'</div><div class="l">District by serial range</div></div>'+
    '<div><div class="v">Dormant · '+glow+'</div><div class="l">Birth stage · glow index</div></div>'+
    '</div>'+
-   '<p style="color:var(--muted);margin:16px 0 0">A deterministic sketch from a wallet address, drawn locally. '+
-   'Ageing would begin at mint: Awakened near day 7, Sentient near day 21, Ascendant near day 45.</p>';
+   '<div class="tbl-scroll" style="margin-top:16px"><table class="tbl" style="margin:0">'+
+   '<tr><th>Age stage</th><th>Day</th><th>Date</th></tr>'+
+   '<tr><td>Dormant</td><td>0</td><td>'+fmtDate(base)+'</td></tr>'+
+   '<tr><td>Awakened</td><td>7</td><td>'+fmtDate(addDays(base,7))+'</td></tr>'+
+   '<tr><td>Sentient</td><td>21</td><td>'+fmtDate(addDays(base,21))+'</td></tr>'+
+   '<tr><td>Ascendant</td><td>45</td><td>'+fmtDate(addDays(base,45))+'</td></tr></table></div>'+
+   '<p style="margin:16px 0 0"><button class="btn ghost" type="button" id="copyPreview">Copy preview summary</button></p>';
   paintFigure($('#previewCanvas'),'dormant',seed);
+  $('#copyPreview').addEventListener('click',async e=>{
+   try{await navigator.clipboard.writeText(summary);e.target.textContent='Copied'}
+   catch(_){e.target.textContent='Copy unavailable in this browser'}
+  });
  }
  form.addEventListener('submit',e=>{
   e.preventDefault();
@@ -301,34 +319,19 @@ const DISTRICTS=[
   msg.className='check-msg';
   preview(v);
  });
- const demo=$('#checkDemo');
- if(demo)demo.addEventListener('click',()=>{
-  input.value='0x'+Array.from({length:40},()=>'0123456789abcdef'[(Math.random()*16)|0]).join('');
-  form.requestSubmit();
- });
 })();
 
-/* ---------- registry ---------- */
+/* ---------- registry: 10,000 serial slots ---------- */
 (function(){
  const grid=$('#regGrid');if(!grid)return;
- const search=$('#regSearch'),countEl=$('#regCount');
- const stageKeys=Object.keys(STAGES);
- const citizens=[];
- const r=RNG(20261215);
- for(let i=0;i<48;i++){
-  const stage=stageKeys[Math.min(3,(Math.pow(r(),1.5)*4)|0)];
-  citizens.push({
-   serial:1+((r()*10000)|0),stage,
-   district:DISTRICTS[(r()*12)|0].name,
-   age:stage==='dormant'?(r()*7)|0:stage==='awakened'?7+((r()*14)|0):
-        stage==='sentient'?21+((r()*24)|0):45+((r()*40)|0),
-   seed:(r()*1e9)|0
-  });
- }
- citizens.sort((a,b)=>a.serial-b.serial);
- let filter='all';
- function figureSVG(c){
-  const st=STAGES[c.stage],J=joints(c.stage),rr=RNG(c.seed);
+ const search=$('#regSearch'),countEl=$('#regCount'),sel=$('#regDistrict'),more=$('#regMore');
+ DISTRICTS.forEach((d,i)=>{
+  const o=document.createElement('option');o.value=i;o.textContent='D'+String(i+1).padStart(2,'0')+' '+d.name;
+  sel.appendChild(o);
+ });
+ let stage='dormant',shown=48;
+ function figureSVG(serial){
+  const st=STAGES[stage],J=joints(stage),rr=RNG(hashStr('citizen-'+serial));
   let dots='';
   for(let i=0;i<90;i++){
    const[a,b]=SEGS[(rr()*SEGS.length)|0],t=rr();
@@ -339,28 +342,123 @@ const DISTRICTS=[
   }
   const lines=SEGS.map(([a,b])=>'<line x1="'+J[a][0]*200+'" y1="'+J[a][1]*170+
    '" x2="'+J[b][0]*200+'" y2="'+J[b][1]*170+'" stroke="'+st.color+'" stroke-width="1" opacity=".35"/>').join('');
-  return '<svg viewBox="0 0 200 170" role="img" aria-label="Simulated '+st.label+' Citizen">'+
+  return '<svg viewBox="0 0 200 170" role="img" aria-label="'+st.label+' form preview for serial '+serial+'">'+
    '<rect width="200" height="170" fill="#070d08"/>'+lines+dots+
    '<circle cx="'+J.chest[0]*200+'" cy="'+J.chest[1]*170+'" r="4" fill="'+st.core+'"/></svg>';
  }
- function render(){
+ function matches(){
   const q=(search.value||'').trim().toLowerCase();
-  const list=citizens.filter(c=>
-   (filter==='all'||c.stage===filter)&&
-   (!q||String(c.serial).includes(q)||c.district.toLowerCase().includes(q)||
-    STAGES[c.stage].label.toLowerCase().includes(q)));
-  grid.innerHTML=list.map(c=>
-   '<article class="citizen"><div class="serial"><span>Citizen</span><b>Nº '+String(c.serial).padStart(4,'0')+'</b></div>'+
-   figureSVG(c)+'<h3>'+STAGES[c.stage].label+'</h3><p>'+c.district+'</p>'+
-   '<div class="cmeta"><span>Simulated age '+c.age+'d</span><span>Preview</span></div></article>'
-  ).join('')||'<p style="color:var(--muted)">No simulated Citizen matches a search yet. Clear a filter and browse again.</p>';
-  if(countEl)countEl.textContent=list.length+' simulated Citizens shown · preview registry, mint not open';
+  const out=[];
+  for(let n=1;n<=10000;n++){
+   const di=districtOfSerial(n);
+   if(sel.value!=='all'&&di!==Number(sel.value))continue;
+   if(q&&!(String(n).includes(q)||String(n).padStart(4,'0').includes(q)||
+      DISTRICTS[di].name.toLowerCase().includes(q)))continue;
+   out.push(n);
+  }
+  return out;
+ }
+ function render(){
+  const list=matches(),st=STAGES[stage];
+  grid.innerHTML=list.slice(0,shown).map(n=>{
+   const d=DISTRICTS[districtOfSerial(n)];
+   return '<article class="citizen"><div class="serial"><span>Serial slot</span><b>Nº '+String(n).padStart(4,'0')+'</b></div>'+
+   figureSVG(n)+'<h3>'+st.label+' form</h3><p>'+d.name+'</p>'+
+   '<div class="cmeta"><span>'+st.days+'</span><span>Unminted</span></div></article>';
+  }).join('')||'<p style="color:var(--muted)">No serial slot matches. Clear search or choose all districts.</p>';
+  countEl.textContent=Math.min(shown,list.length).toLocaleString('en-US')+' of '+
+   list.length.toLocaleString('en-US')+' matching serial slots shown · 10,000 planned · 0 minted';
+  more.style.display=list.length>shown?'':'none';
  }
  $$('#regFilters .chip').forEach(ch=>ch.addEventListener('click',()=>{
-  filter=ch.dataset.filter;
+  stage=ch.dataset.filter;
   $$('#regFilters .chip').forEach(c=>c.classList.toggle('on',c===ch));
   render();
  }));
- search.addEventListener('input',render);
+ search.addEventListener('input',()=>{shown=48;render()});
+ sel.addEventListener('change',()=>{shown=48;render()});
+ more.addEventListener('click',()=>{shown+=48;render()});
  render();
+})();
+
+/* ---------- census tools ---------- */
+(function(){
+ const bars=$('#allocBars');
+ if(bars){
+  const max=Math.max(...DISTRICTS.map(d=>d.cap));
+  bars.innerHTML=DISTRICTS.map((d,i)=>{
+   const[a,b]=serialRange(i);
+   return '<div class="bar-row alloc-row"><span class="bl">D'+String(i+1).padStart(2,'0')+' '+d.name+'</span>'+
+   '<div class="bar-track"><div class="bar-fill" style="width:'+(d.cap/max*100).toFixed(1)+'%;background:#c8ff1e"></div></div>'+
+   '<span class="bv">'+d.cap.toLocaleString('en-US')+'</span>'+
+   '<span class="alloc-range">Nº '+String(a).padStart(4,'0')+' to '+String(b).padStart(4,'0')+'</span></div>';
+  }).join('')+'<p class="mono" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">Total allocation 10,000 · Minted 0</p>';
+ }
+ const cal=$('#calDate'),calOut=$('#calOut');
+ if(cal&&calOut){
+  cal.value=new Date().toISOString().slice(0,10);
+  const draw=()=>{
+   const base=cal.value?new Date(cal.value+'T00:00:00'):new Date();
+   calOut.innerHTML='<div class="tbl-scroll"><table class="tbl" style="margin:0">'+
+   '<tr><th>Age stage</th><th>Day</th><th>Date</th><th>Reading</th></tr>'+
+   '<tr><td>Dormant</td><td>0</td><td>'+fmtDate(base)+'</td><td>Arrival, slate and quiet</td></tr>'+
+   '<tr><td>Awakened</td><td>7</td><td>'+fmtDate(addDays(base,7))+'</td><td>Lime kindled, one hand raised</td></tr>'+
+   '<tr><td>Sentient</td><td>21</td><td>'+fmtDate(addDays(base,21))+'</td><td>Vermilion ring, arms open</td></tr>'+
+   '<tr><td>Ascendant</td><td>45</td><td>'+fmtDate(addDays(base,45))+'</td><td>Gold, haloed, retirement eligible</td></tr></table></div>';
+  };
+  cal.addEventListener('change',draw);draw();
+ }
+ const absStage=$('#absStage'),absCount=$('#absCount'),absOut=$('#absOut');
+ if(absStage&&absOut){
+  const names=['Dormant','Awakened','Sentient','Ascendant'];
+  const draw=()=>{
+   const from=Number(absStage.value);
+   const n=Math.max(0,Math.min(9,Number(absCount.value)||0));
+   const to=Math.min(3,from+n),used=to-from,wasted=n-used;
+   absOut.innerHTML='<p style="color:var(--muted);margin:0">A <b style="color:var(--ink)">'+names[from]+
+   '</b> Citizen absorbing <b style="color:var(--ink)">'+n+'</b> Citizen'+(n===1?'':'s')+
+   ' rises to <b style="color:var(--lime)">'+names[to]+'</b>. Circulation falls by '+used+
+   (wasted?'. '+wasted+' further absorption'+(wasted===1?'':'s')+' would add no stage beyond Ascendant.':'.')+
+   ' An absorb fee in $VERSE is planned, amount awaiting publication.</p>';
+  };
+  absStage.addEventListener('change',draw);absCount.addEventListener('input',draw);draw();
+ }
+})();
+
+/* ---------- holder room charter ---------- */
+(function(){
+ const panel=$('#chanPanel');if(!panel)return;
+ const CH={
+  avenue:['# avenue','General residence','Daily city life across twelve districts: arrivals, awakenings and neighbourhood news. Open to every resident Citizen.'],
+  census:['# census-ledger','Public record','Ascensions, absorptions and retirements entered against census records. Claims require a transaction hash.'],
+  ascendant:['# ascendant-hall','Golden age','A hall for Ascendant residents and retirement ceremony notices. Younger Citizens may read, elders preside.'],
+  notices:['# district-notices','Official notices','District announcements, maintenance windows and published rule changes. Posting reserved for project notices.']
+ };
+ function show(k){
+  const c=CH[k];
+  panel.innerHTML='<div class="pc-head mono" style="font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)"><span>'+c[0]+'</span><b style="color:var(--lime)">Opens with mint</b></div>'+
+  '<h3 style="font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:26px;margin:16px 0 10px">'+c[1]+'</h3>'+
+  '<p style="color:var(--muted);margin:0;max-width:620px">'+c[2]+'</p>'+
+  '<p class="mono" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:20px 0 0">Access: Citizen residence · Members today: 0</p>';
+  $$('[data-chan]').forEach(b=>b.classList.toggle('on',b.dataset.chan===k));
+ }
+ $$('[data-chan]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.chan)));
+ show('avenue');
+})();
+
+/* ---------- imitation checker ---------- */
+(function(){
+ const form=$('#imitationForm');if(!form)return;
+ const input=$('#imitationInput'),msg=$('#imitationMsg');
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=input.value.trim();
+  if(!/^0x[0-9a-fA-F]{40}$/.test(v)){
+   msg.textContent='Enter a full address, 0x plus 40 hex characters.';
+   msg.className='check-msg err';return;
+  }
+  msg.textContent='Not official. No $VERSE contract has published yet, so '+v.slice(0,6)+'…'+v.slice(-4)+
+   ' cannot be a verified $VERSE address. Do not sign or send funds.';
+  msg.className='check-msg err';
+ });
 })();
