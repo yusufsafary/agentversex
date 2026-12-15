@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#04070a"/>
+<circle cx="256" cy="256" r="218" fill="none" stroke="#c8ff1e" stroke-width="3" opacity=".55"/>
+<circle cx="256" cy="256" r="196" fill="none" stroke="#eef4df" stroke-width="1.5" opacity=".28"/>
+<g stroke="#c8ff1e" stroke-width="4" opacity=".8">
+<path d="M256 30v22M256 460v22M30 256h22M460 256h22"/>
+<path d="M96 96l16 16M400 400l16 16M416 96l-16 16M112 400l-16 16" opacity=".55"/>
+</g>
+<polyline points="128,128 196,262 256,382" fill="none" stroke="#eef4df" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="384,128 316,262 256,382" fill="none" stroke="#c8ff1e" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#eef4df">
+<circle cx="128" cy="128" r="13"/><circle cx="196" cy="262" r="9"/>
+<circle cx="316" cy="262" r="9"/><circle cx="384" cy="128" r="13"/>
+</g>
+<g fill="#c8ff1e"><circle cx="162" cy="195" r="6"/><circle cx="228" cy="322" r="5"/><circle cx="350" cy="195" r="6"/><circle cx="284" cy="322" r="5"/></g>
+<path d="M256 338l30 44-30 44-30-44z" fill="#e2481d"/>
+<circle cx="256" cy="382" r="11" fill="#fff3e8"/>
+<circle cx="128" cy="128" r="26" fill="none" stroke="#c8ff1e" stroke-width="3"/>
+<circle cx="384" cy="128" r="26" fill="none" stroke="#e2481d" stroke-width="3"/>
+</svg>

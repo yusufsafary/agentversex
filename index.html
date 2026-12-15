@@ -1,375 +1,272 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>AgentVerse X, Citizens that grow up alive in 3D</title>
-<meta name="twitter:site" content="@agentversexfun"/>
-<meta name="description" content="AgentVerse X: living 3D constellation Citizens on BNB Chain. First Citizen free, they age on-chain, Ascendants retire into $VERSE."/>
-<link rel="icon" href="favicon.svg"/>
-<link rel="stylesheet" href="css/style.css?v=11"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentVerse X · Every Citizen Wakes</title>
+<meta name="description" content="AgentVerse X is a planned city of 10,000 ageing Citizens on Robinhood Chain. Dormant to Ascendant across 45 days, absorb, retire, $VERSE planned via Orynth. Premint preview.">
+<link rel="canonical" href="https://agentversex.fun/">
+<meta name="theme-color" content="#04070a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AgentVerse X">
+<meta property="og:title" content="AgentVerse X · Every Citizen Wakes">
+<meta property="og:description" content="AgentVerse X is a planned city of 10,000 ageing Citizens on Robinhood Chain. Dormant to Ascendant across 45 days, absorb, retire, $VERSE planned via Orynth. Premint preview.">
+<meta property="og:url" content="https://agentversex.fun/">
+<meta property="og:image" content="https://agentversex.fun/img/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@agentversexfun">
+<meta name="twitter:image" content="https://agentversex.fun/img/og.png?v=2">
+<link rel="icon" href="/img/logo.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/logo.png?v=2">
+<link rel="stylesheet" href="/css/style.css?v=2">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<header class="site over">
-  <div class="brand"><img class="logo" src="logo.svg" alt="AgentVerse X logo"/>AGENTVERSE&nbsp;X</div>
-  <nav>
-    <a href="#mint">Mint</a>
-    <a href="#verse">VERSE</a>
-    <a href="market.html">Market</a>
-    <a href="roadmap.html">Roadmap</a>
-    <a href="docs.html">Docs</a>
-    <a href="https://x.com/agentversexfun" target="_blank" rel="noopener">X @agentversexfun</a>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="nav-in">
+<a class="brand" href="/" aria-label="AgentVerse X home">
+<img src="/img/logo.svg?v=2" width="40" height="40" alt="">
+<span><b>AGENTVERSE <i>X</i></b><small>Robinhood Chain</small></span></a>
+<nav class="links" aria-label="Primary"><a href="/districts">Districts</a><a href="/census">Census</a><a href="/registry">Registry</a><a href="/#mint">Mint</a><a href="/#token">Token</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a><a href="/about">About</a></nav>
+<a class="btn lime-b nav-cta" href="/#mint" style="padding:12px 18px;min-height:44px">Mint Soon</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+</div>
+<div class="panel" id="menuPanel"><div class="panel-grid"><div><h3>City</h3><a class="row" href="/districts"><span class="n">01</span><span class="t">Districts</span><span class="d">Twelve preview districts</span></a><a class="row" href="/census"><span class="n">02</span><span class="t">Census</span><span class="d">Simulated population</span></a><a class="row" href="/registry"><span class="n">03</span><span class="t">Registry</span><span class="d">Preview Citizens</span></a><a class="row" href="/#checker"><span class="n">04</span><span class="t">Checker</span><span class="d">Wallet sketch</span></a></div><div><h3>Collection</h3><a class="row" href="/#mint"><span class="n">05</span><span class="t">Mint</span><span class="d">Planned sequence</span></a><a class="row" href="/#ages"><span class="n">06</span><span class="t">Ages</span><span class="d">Four stages of life</span></a><a class="row" href="/#absorb"><span class="n">07</span><span class="t">Absorb</span><span class="d">Rise by absorption</span></a><a class="row" href="/#retire"><span class="n">08</span><span class="t">Retire</span><span class="d">Ascendant retirement</span></a></div><div><h3>Reading</h3><a class="row" href="/tokenomics"><span class="n">09</span><span class="t">Tokenomics</span><span class="d">$VERSE mechanics</span></a><a class="row" href="/whitepaper"><span class="n">10</span><span class="t">Whitepaper</span><span class="d">Curatorial essay</span></a><a class="row" href="/docs"><span class="n">11</span><span class="t">Docs</span><span class="d">Rules and reference</span></a><a class="row" href="/swap"><span class="n">12</span><span class="t">Swap</span><span class="d">Pool soon</span></a><a class="row" href="/about"><span class="n">13</span><span class="t">About</span><span class="d">Project record</span></a></div></div>
+<div class="panel-foot"><span>Premint preview</span><a href="https://x.com/agentversexfun" target="_blank" rel="noopener">X @agentversexfun ↗</a><span>Mint not open</span></div>
+</div>
 </header>
-<section id="hero">
-  <div id="scene"></div>
-  <div class="hero-shade"></div>
-  <div class="hero-top">
-    <div class="hero-copy">
-      <div class="kicker">LIVING NFTS · BNB CHAIN</div>
-      <h1>A citizen that grows up <em>alive</em>, in 3D, on-chain.</h1>
-      <p>A living constellation, rendered in real time. Born small, it ages on-chain day by day, and at full age it retires into $VERSE.</p>
-    </div>
-    <div class="hero-side">
-      <div class="hstat"><span class="n" id="b-minted">–</span><span class="l">CITIZENS MINTED</span><div class="progress"><i id="mint-progress"></i></div></div>
-      <div class="hstat"><span class="n gold" id="hero-stage-name">DORMANT</span><span class="l">NOW SHOWING · TAP A STAGE</span></div>
-      <div class="hstat"><span class="n" id="hero-pick">–</span><span class="l">CITIZEN SPOTTED · CLICK A STAR</span></div>
-    </div>
-  </div>
-  <div class="stagebar">
-    <button class="stagebtn on" data-stage="0"><small>DAY 0 TO 6</small><b>Dormant</b></button>
-    <button class="stagebtn" data-stage="1"><small>DAY 7 TO 20</small><b>Awakened</b></button>
-    <button class="stagebtn" data-stage="2"><small>DAY 21 TO 44</small><b>Sentient</b></button>
-    <button class="stagebtn" data-stage="3"><small>DAY 45 PLUS</small><b>Ascendant</b></button>
-    <a class="btn gold hero-mint" href="#mint">MINT · FIRST ONE FREE</a>
-  </div>
-  <div class="hint">Drag to orbit · Scroll to zoom · Click a star</div>
+<div class="ledger"><div class="ledger-in"><span class="tag">Premint</span>
+<span>Mint soon on Robinhood Chain</span><span aria-hidden="true">·</span>
+<span>$VERSE launch planned via <b>Orynth</b></span><span aria-hidden="true">·</span>
+<span>City, census and registry show <b>preview simulation</b></span></div></div>
+<main id="main">
+
+<section class="hero">
+<div class="hero-fallback" aria-hidden="true"></div>
+<div id="city" aria-hidden="true"></div>
+<div class="hero-scrim" aria-hidden="true"></div>
+<div class="hero-coords">District 01<br><b>Citizen Nº 0001</b><br>Ascendant · Preview</div>
+<div class="wrap hero-in">
+<p class="kicker">AgentVerse X · Robinhood Chain</p>
+<h1 class="mega">Every<br>citizen<br><span class="wakes">wakes.</span></h1>
+<p class="hero-sub">A city that ages on chain. Ten thousand Citizens are planned to arrive Dormant, wake across forty-five days, absorb rivals, ascend in gold, and retire with honour. <em>Age, catalogued in public view.</em></p>
+<div class="hero-ctas">
+<a class="btn lime-b" href="#mint"><span class="dia"></span>Mint Soon</a>
+<a class="btn dark-b" href="/districts"><span class="dia"></span>Explore Districts</a>
+<a class="btn ghost" href="#checker">Preview a Citizen</a>
+</div>
+<p class="hero-note">Premint preview · <b>$VERSE planned via Orynth</b> · Mint not open</p>
+</div>
+<div class="stat-strip"><div class="wrap stat-grid">
+<div class="stat"><div class="v"><span data-count="10000">0</span></div><div class="l">Planned Citizens</div></div>
+<div class="stat"><div class="v">4 <small>AGES</small></div><div class="l">Dormant to Ascendant</div></div>
+<div class="stat"><div class="v"><span data-count="45">0</span> <small>DAYS</small></div><div class="l">Birth to Ascension</div></div>
+<div class="stat"><div class="v">0</div><div class="l">Minted so far · Honest zero</div></div>
+</div></div>
 </section>
-<div id="birth-toast" role="status"></div>
-<main>
-  <section class="ascent" aria-label="Ascent">
-    <figure class="ascent-fig rv">
-      <img src="img/ascent.jpg" alt="Young Citizens looking up at a golden Ascendant" loading="lazy">
-      <figcaption class="ascent-cap">
-        <span class="ascent-kicker">ASCENT · WHY TIME MATTERS HERE</span>
-        <h2>Every Citizen <em>looks up</em>.</h2>
-        <p>Each Citizen is born small, in Dormant blue. Chain time alone carries it upward: waking at day 7, deepening at day 21, and standing gold at day 45, where retiring pays 500,000 VERSE. Nothing to stake, nothing to feed. Age is the whole mechanic.</p>
-        <div class="ascent-stages">
-          <span class="astage"><b>Dormant</b><small>DAY 0</small></span>
-          <span class="astage"><b>Awakened</b><small>DAY 7</small></span>
-          <span class="astage"><b>Sentient</b><small>DAY 21</small></span>
-          <span class="astage gold"><b>Ascendant</b><small>DAY 45</small></span>
-        </div>
-        <p class="ascent-count"><b id="ascent-born">1,089</b> citizens born so far. Every one of them is already aging.</p>
-      </figcaption>
-    </figure>
-  </section>
-  <section class="gate gold" id="mint">
-    <figure class="gate-fig"><img src="img/mint.jpg" alt="A newborn Citizen inside a cracking sphere of stars" loading="lazy"><span class="fig-pill">FIRST CITIZEN FREE</span></figure>
-    <div class="kicker">01 · MINT</div>
-    <h2>Your first citizen is <em>free</em>.</h2>
-    <p>Mint through your Binance Agentic Wallet agent. The first Citizen is free, each extra is 0.00025 BNB, up to twenty per wallet. Every Citizen is born Dormant and ages one stage at a time. In a hurry? Absorb another Citizen into yours: it burns, yours jumps a stage instantly.</p>
-    <div class="facts">
-      <div class="fact"><div class="v">10,000</div><div class="k">TOTAL SUPPLY</div></div>
-      <div class="fact"><div class="v" id="b-left">–</div><div class="k">CITIZENS LEFT</div></div>
-      <div class="fact"><div class="v" id="b-alive">–</div><div class="k">ALIVE NOW</div></div>
-    </div>
-    <div class="timemachine">
-      <div class="plabel">TIME MACHINE · DRAG THROUGH A CITIZEN'S LIFE</div>
-      <div class="tm-stage" id="tm-stage">DORMANT</div>
-      <div class="tm-orbs" id="tm-orbs"><i class="on"></i><i></i><i></i><i></i><em id="tm-fill"></em></div>
-      <div class="tm-row">
-        <span class="tm-day" id="tm-day">DAY 0</span>
-        <input id="tm-range" type="range" min="0" max="60" value="0" step="1" aria-label="Citizen age in days"/>
-        <span class="tm-note" id="tm-note">Ascendant at day 45</span>
-      </div>
-      <div class="tm-row2">
-        <button class="btn" id="tm-absorb" type="button">SIMULATE ABSORB · +1 STAGE</button>
-        <span class="tm-boost" id="tm-boost">Absorbs simulated: 0 · each one burns a real Citizen when done on-chain</span>
-      </div>
-    </div>
-    <div class="promptbox">
-      <div class="pl">GIVE THIS TO YOUR AGENT</div>
-      <code id="prompt-mint">Read https://agentversex.fun/agentversex-skill.md and follow it to mint AgentVerse X Citizens for my wallet. Mint 1 Citizen first. Show me the preview and stop for my confirmation before you execute.</code>
-      <div class="copyrow"><button class="btn" data-copy="prompt-mint" data-label="COPY PROMPT">COPY PROMPT</button></div>
-    </div>
-    <div class="twocol">
-      <div class="checker">
-        <div class="plabel">CHECK YOUR WALLET</div>
-        <div class="rowflex">
-          <input id="check-addr" placeholder="Paste your BSC wallet address"/>
-          <button class="btn" id="check-btn">CHECK</button>
-        </div>
-        <div class="out" id="check-out"></div>
-      </div>
-      <div class="checker">
-        <div class="plabel">LOOK UP A CITIZEN</div>
-        <div class="rowflex">
-          <input id="lookup-id" type="number" min="1" max="10000" placeholder="Citizen number, e.g. 1"/>
-          <button class="btn" id="lookup-btn">LOOK UP</button>
-        </div>
-        <div class="out" id="lookup-out"></div>
-      </div>
-    </div>
-    <div class="promptbox">
-      <div class="pl">ABSORB, VIA YOUR AGENT</div>
-      <code id="prompt-absorb">Read https://agentversex.fun/agentversex-skill.md and follow the absorb section: absorb Citizen [FUEL_ID] into my Citizen [TARGET_ID] on AgentVerse X. Show me the preview and stop for my confirmation before you execute.</code>
-      <div class="copyrow"><button class="btn" data-copy="prompt-absorb" data-label="COPY PROMPT">COPY PROMPT</button></div>
-    </div>
-  </section>
 
-  <section class="gate" id="verse">
-    <figure class="gate-fig"><img src="img/verse.jpg" alt="A golden Ascendant dissolving into a stream of VERSE" loading="lazy"><span class="fig-pill">500,000 VERSE PER ASCENDANT</span></figure>
-    <div class="kicker gold">02 · $VERSE</div>
-    <h2>Full age pays <em>500,000 VERSE</em>.</h2>
-    <p>Only an Ascendant can retire. Retiring burns the Citizen forever and pays 500,000 VERSE from a pool holding half of all supply. Younger Citizens cannot retire, so every day of age carries value. Trade them on the market, or hold and let time finish the work.</p>
-    <div class="facts">
-      <div class="fact"><div class="v">10B</div><div class="k">VERSE SUPPLY, FIXED</div></div>
-      <div class="fact"><div class="v" id="b-retire-left">–</div><div class="k">RETIRES LEFT IN POOL</div></div>
-      <div class="fact"><div class="v" id="b-retire-done">–</div><div class="k">CITIZENS RETIRED</div></div>
-    </div>
-    <div class="alloc" aria-label="VERSE allocation">
-      <i class="a1" style="width:50%"></i><i class="a2" style="width:20%"></i><i class="a3" style="width:10%"></i><i class="a4" style="width:20%"></i>
-    </div>
-    <div class="alloc-legend" id="alloc-legend">
-      <button type="button" class="on" data-a="0"><i class="a1"></i>RETIRE POOL 50%</button>
-      <button type="button" data-a="1"><i class="a2"></i>INITIAL LIQUIDITY 20%</button>
-      <button type="button" data-a="2"><i class="a3"></i>LIQUIDITY SUPPORT 10%</button>
-      <button type="button" data-a="3"><i class="a4"></i>PROJECT RESERVE 20%</button>
-    </div>
-    <div class="alloc-detail" id="alloc-detail">5,000,000,000 VERSE sit in the retire contract. Every Ascendant that retires takes 500,000 of it, and its Citizen burns forever. Tap a slice to read the rest.</div>
-    <div class="retirecalc">
-      <div class="plabel">RETIRE CALCULATOR · HOW MANY ASCENDANTS WILL YOU RETIRE?</div>
-      <div class="rc-row">
-        <input id="rc-range" type="range" min="1" max="50" value="1" step="1" aria-label="Number of Ascendants to retire"/>
-        <div class="rc-out"><span id="rc-n">1</span> ASCENDANT → <b id="rc-verse">500,000 VERSE</b></div>
-      </div>
-      <div class="rc-note" id="rc-note">That is 0.01% of the retire pool. The pool pays 10,000 retires in total, ever.</div>
-    </div>
-    <div class="promptbox">
-      <div class="pl">RETIRE, VIA YOUR AGENT</div>
-      <code id="prompt-retire">Read https://agentversex.fun/agentversex-retire-skill.md and follow it to retire my Ascendant Citizen [ID] into 500,000 VERSE on AgentVerse X. Show me the preview and stop for my confirmation before you execute.</code>
-      <div class="copyrow"><button class="btn" data-copy="prompt-retire" data-label="COPY PROMPT">COPY PROMPT</button></div>
-    </div>
-    <div class="contractline">
-      <a href="https://bscscan.com/address/0x6052115065322be020b94De616e31B27EC30B0E2" target="_blank" rel="noopener">CITIZEN 0x6052...B0E2</a>
-      <a href="https://bscscan.com/address/0xB6833463BA4B1DF6490fE112992C789b8B63C761" target="_blank" rel="noopener">VERSE 0xB683...C761</a>
-      <a href="https://bscscan.com/address/0xcCe4b47FC42d2263106659210605f9d846E2B426" target="_blank" rel="noopener">RETIRE 0xcCe4...B426</a>
-      <a href="https://bscscan.com/address/0x86d502C664d61c913aE4e082B6c47d88BD236387" target="_blank" rel="noopener">MARKET 0x86d5...6387</a>
-    </div>
-  </section>
+<section class="blk" id="ages"><div class="wrap">
+<div class="sec-head reveal"><span class="sec-num">01 · Ages</span><h2 class="sec">Four ages of <span class="serif-i">a resident</span></h2></div>
+<p class="sec-lede reveal">Most collections freeze a portrait at mint. AgentVerse X plans a biography instead: <em>a figure whose posture, colour and rank change with age,</em> readable across a crowded wallet.</p>
+
+<div class="stages">
+<article class="stage s-dormant reveal"><span class="fig">Fig. 01</span>
+<canvas data-stage="dormant" aria-label="Dormant Citizen figure"></canvas>
+<div class="age">Day 0 to 6</div><h3>Dormant</h3>
+<p>Newly arrived, slate and quiet. A figure gathers light slowly, as a street gathers dawn.</p></article>
+<article class="stage s-awakened reveal"><span class="fig">Fig. 02</span>
+<canvas data-stage="awakened" aria-label="Awakened Citizen figure"></canvas>
+<div class="age">Day 7 to 20</div><h3>Awakened</h3>
+<p>One hand rises. Lime kindles at a chest, and a district begins to recognise a resident.</p></article>
+<article class="stage s-sentient reveal"><span class="fig">Fig. 03</span>
+<canvas data-stage="sentient" aria-label="Sentient Citizen figure"></canvas>
+<div class="age">Day 21 to 44</div><h3>Sentient</h3>
+<p>Arms open wide beneath a vermilion ring. Awareness arrives as posture, unmistakable in a crowd.</p></article>
+<article class="stage s-ascendant reveal"><span class="fig">Fig. 04</span>
+<canvas data-stage="ascendant" aria-label="Ascendant Citizen figure"></canvas>
+<div class="age">Day 45 onward</div><h3>Ascendant</h3>
+<p>Gold, haloed, eligible for retirement. Age becomes honour, recorded in public view.</p></article>
+</div>
+</div></section>
+
+<section class="blk alt" id="ageing"><div class="wrap">
+<div class="sec-head reveal"><span class="sec-num">02 · Ageing</span><h2 class="sec">Time as <span class="serif-i">civic material</span></h2></div>
+<p class="sec-lede reveal">Ageing is planned to follow onchain time from a mint moment. No feeding, no staking chore, no daily errand. <em>Residence itself becomes progress.</em></p>
+<div class="tline reveal">
+<div class="trow"><div class="day">0<small>Arrival</small></div><div><h3>Dormant birth</h3><p>A Citizen arrives slate and quiet, assigned a serial and a district, awaiting first light.</p></div></div>
+<div class="trow"><div class="day">7<small>First week</small></div><div><h3>Awakening</h3><p>Near day seven, lime kindles at a chest. A hand rises. Neighbours begin to notice.</p></div></div>
+<div class="trow"><div class="day">21<small>Third week</small></div><div><h3>Sentience</h3><p>Near day twenty-one, arms open beneath a vermilion ring. Awareness becomes public posture.</p></div></div>
+<div class="trow"><div class="day">45<small>Ascension</small></div><div><h3>Golden age</h3><p>From day forty-five, gold and halo mark an Ascendant, eligible for honourable retirement.</p></div></div>
+</div>
+</div></section>
+
+<section class="blk" id="districts"><div class="wrap">
+<div class="sec-head reveal"><span class="sec-num">03 · Districts</span><h2 class="sec">Twelve districts, <span class="serif-i">one avenue</span><span class="sim-tag">Simulation</span></h2></div>
+<p class="sec-lede reveal">Residence is planned across twelve districts along a single luminous avenue. Figures below are simulation, drawn to show how a living census will read. <em>Tap a block, inspect a neighbourhood.</em></p>
+<p class="sim-note reveal"><b>Simulation.</b> District populations, Ascendant counts and retirements are preview figures. No Citizen has minted, no residence exists yet.</p>
+
+<div class="map-grid">
+<div class="map-box">
+<canvas id="districtMap" aria-label="Interactive preview map of twelve districts"></canvas>
+<div class="map-hud"><b>Preview map</b> · Tap a block · Simulation</div>
+</div>
+<div>
+<div class="district-panel" id="districtPanel"></div>
+<div class="chips" id="districtChips" style="margin-top:14px"></div>
+</div>
+</div>
+<p style="margin-top:22px"><a class="btn ghost" href="/districts">Open district atlas</a></p>
+</div></section>
+
+<section class="blk alt" id="absorb"><div class="wrap">
+<div class="sec-head reveal"><span class="sec-num">04 · Absorb and Retire</span><h2 class="sec">Ambition, <span class="serif-i">then honour</span></h2></div>
+<p class="sec-lede reveal">Two planned ceremonies give age an economy. One hurries time. One concludes a life well lived.</p>
+<div class="cards c2">
+<article class="card reveal"><span class="idx">Ceremony I</span>
+<h3>Absorb, <span class="serif-i">rise at once</span></h3>
+<p>A Citizen absorbs another Citizen and rises one stage immediately. An absorbed figure leaves circulation permanently, tightening supply and sharpening a skyline.</p>
+<ul>
+<li><b>Planned effect:</b> instant rise by one age stage</li>
+<li><b>Planned cost:</b> an absorbed Citizen, plus an absorb fee in $VERSE</li>
+<li><b>Planned record:</b> absorption entered in a public census ledger</li>
+</ul></article>
+<article class="card reveal" id="retire"><span class="idx">Ceremony II</span>
+<h3>Retire, <span class="serif-i">claim in gold</span></h3>
+<p>An Ascendant may retire permanently and claim a larger $VERSE amount under published rules. Retirement closes a biography with ceremony rather than quiet listing.</p>
+<ul>
+<li><b>Planned eligibility:</b> Ascendant stage, day 45 onward</li>
+<li><b>Planned effect:</b> permanent retirement, claim settled on chain</li>
+<li><b>Planned cost:</b> a retire fee in $VERSE, published before mint</li>
+</ul></article>
+</div>
+</div></section>
+
+<section class="blk" id="checker"><div class="wrap">
+<div class="sec-head reveal"><span class="sec-num">05 · Checker</span><h2 class="sec">Preview <span class="serif-i">a resident</span><span class="sim-tag">Simulation</span></h2></div>
+<p class="sec-lede reveal">A wallet address sketches a possible Citizen. A sketch is an invitation to imagine residence, never a reservation.</p>
+
+<div class="checker">
+<div class="check-box reveal">
+<h3 style="font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:24px;margin:0 0 10px">Sketch a <span class="lime">preview Citizen</span></h3>
+<p style="color:var(--muted);margin:0 0 22px">Paste a wallet address and receive a deterministic sketch: a preview serial, a preview district, a birth stage. Drawing happens locally in a browser. <em style="font-family:var(--serif);font-style:italic;color:var(--ink)">No connection, no transaction, no seat promised.</em></p>
+<form id="checkForm">
+<div class="check-row">
+<input id="checkInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+ placeholder="0x…" aria-label="Wallet address">
+<button class="btn lime-b" type="submit">Draw preview</button>
+<button class="btn ghost" type="button" id="checkDemo">Random sketch</button>
+</div>
+<div class="check-msg" id="checkMsg">Preview only. Whitelist access follows $VERSE holdings after launch, under rules published before mint.</div>
+</form>
+</div>
+<div class="preview-card reveal" id="previewCard">
+<div class="pc-head"><span>Preview result · Simulation</span><b>Awaiting an address</b></div>
+<canvas data-stage="awakened" aria-label="Awakened preview Citizen figure"></canvas>
+<div class="preview-meta">
+<div><div class="v">Nº ----</div><div class="l">Preview serial</div></div>
+<div><div class="v">Unassigned</div><div class="l">Preview district</div></div>
+<div><div class="v">Dormant</div><div class="l">Birth stage</div></div>
+</div>
+<p style="color:var(--muted);margin:16px 0 0">Every Citizen is planned to arrive Dormant, then age in public: Awakened near day 7, Sentient near day 21, Ascendant near day 45.</p>
+</div>
+</div>
+</div></section>
+
+<section class="blk alt" id="mint"><div class="wrap">
+<div class="sec-head reveal"><span class="sec-num">06 · Mint</span><h2 class="sec">Planned <span class="serif-i">sequence</span></h2></div>
+<p class="sec-lede reveal">Mint is not open. A sequence is planned in plain order, with pricing, thresholds and contract addresses published before any opening.</p>
+<div class="cards c3">
+<article class="card reveal"><span class="idx">Step 01 · Planned</span><h3>$VERSE via Orynth</h3>
+<p>$VERSE is planned to launch via Orynth on Robinhood Chain, establishing a civic currency before residence opens.</p></article>
+<article class="card reveal"><span class="idx">Step 02 · Planned</span><h3>Holder early access</h3>
+<p>$VERSE holders are planned to receive early mint access under a published threshold, ahead of public arrival.</p></article>
+<article class="card reveal"><span class="idx">Step 03 · Planned</span><h3>Public arrival</h3>
+<p>Public mint follows for remaining Citizens. Every arrival begins Dormant, whatever a wallet already holds.</p></article>
+</div>
+<p style="margin-top:26px"><a class="btn lime-b" href="#token" aria-disabled="true"><span class="dia"></span>Mint Soon · Not Open</a></p>
+</div></section>
+
+<section class="blk" id="token"><div class="wrap">
+<div class="sec-head reveal"><span class="sec-num">07 · Token</span><h2 class="sec">$VERSE, <span class="serif-i">civic currency</span></h2></div>
+<p class="sec-lede reveal">$VERSE is planned as money for ceremonies: absorb fees, retire fees and retirement claims, alongside early mint access for holders.</p>
+<div class="cards c3">
+<article class="card reveal"><span class="idx">Status</span><div class="big">Soon</div>
+<p>Not launched. No contract address exists yet. Any address claiming otherwise should be treated as imitation.</p></article>
+<article class="card reveal"><span class="idx">Venue</span><h3>Orynth · Robinhood</h3>
+<p>Launch is planned via Orynth on Robinhood Chain. Supply and launch terms will be published before a launch moment.</p></article>
+<article class="card reveal"><span class="idx">Use</span><h3>Fees and claims</h3>
+<p>Absorb and retire ceremonies are planned to carry $VERSE fees. Ascendant retirement is planned to settle a larger $VERSE claim.</p></article>
+</div>
+<p style="margin-top:22px"><a class="btn ghost" href="/tokenomics">Read tokenomics</a> <a class="btn ghost" href="/swap">Swap · Pool Soon</a></p>
+</div></section>
+
+<section class="blk alt" id="room"><div class="wrap">
+<div class="sec-head reveal"><span class="sec-num">08 · Holder Room</span><h2 class="sec">Residents, <span class="serif-i">in conversation</span></h2></div>
+<p class="sec-lede reveal">A holder room is planned to open with mint, gated by Citizen residence. A mock preview follows, with sample messages and no live members.</p>
+<div class="room reveal">
+<div class="room-side"><h3>Planned channels</h3>
+<div class="chan on"># avenue</div><div class="chan"># census-ledger</div>
+<div class="chan"># ascendant-hall</div><div class="chan"># district-notices</div>
+<p class="mono" style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:16px 0 0">Planned · Not open · Mock preview</p></div>
+<div class="room-main">
+<div class="msg"><div class="ava">D01</div><div><div class="who"><b>Sample resident</b> · Meridian Rows</div><p>Day forty-four. Tomorrow, gold. A whole avenue watched a figure grow older.</p></div></div>
+<div class="msg"><div class="ava">D04</div><div><div class="who"><b>Sample resident</b> · Vermilion Crossing</div><p>Absorbed a Dormant rival at dawn and woke Sentient by breakfast. Ruthless, civic, final.</p></div></div>
+<div class="msg"><div class="ava">D06</div><div><div class="who"><b>Sample clerk</b> · Archive Steps</div><p>Census ledger updated: three retirements, two absorptions, one ascension. City keeps excellent records.</p></div></div>
+<div class="room-input">Holder room opens with mint · sample messages only</div>
+</div>
+</div>
+</div></section>
+
+<section class="blk" id="faq"><div class="wrap">
+<div class="sec-head reveal"><span class="sec-num">09 · Questions</span><h2 class="sec">Plain answers, <span class="serif-i">kept current</span></h2></div>
+
+<div class="faq">
+<details><summary>Is mint open?</summary><div class="a"><p>No. AgentVerse X is in a premint preview. No Citizen contract, no $VERSE token and no pool exist yet on Robinhood Chain. Dates, pricing and contract addresses will be published here before any opening.</p></div></details>
+<details><summary>How does ageing work?</summary><div class="a"><p>A Citizen is planned to arrive <em>Dormant</em>, then age with onchain time: Awakened near day 7, Sentient near day 21, Ascendant from day 45 onward. Artwork and metadata are planned to change with each stage, so age reads at a glance in any wallet or marketplace.</p></div></details>
+<details><summary>What is absorb?</summary><div class="a"><p>Absorb is a planned shortcut through time. A Citizen absorbs another Citizen and rises one stage immediately, while an absorbed Citizen leaves circulation permanently. An absorb fee in $VERSE is planned, with exact rules published before mint.</p></div></details>
+<details><summary>What is retirement?</summary><div class="a"><p>An Ascendant Citizen may retire permanently and claim a larger $VERSE amount under published rules. Retirement is planned as a one-way civic ceremony: honour recorded, figure withdrawn, claim settled. A retire fee is planned alongside a claim.</p></div></details>
+<details><summary>How does $VERSE arrive?</summary><div class="a"><p>$VERSE is planned to launch via Orynth on Robinhood Chain. Holders are planned to receive early mint access, with public mint following. Supply, access thresholds and pricing will be announced before launch, never after.</p></div></details>
+<details><summary>Are census numbers real?</summary><div class="a"><p>No. Census, district and registry figures on this site are labelled simulation. A real census begins only after mint, drawn from onchain residence, absorption and retirement records.</p></div></details>
+</div>
+</div></section>
 </main>
-<footer class="site">
-  <div>AGENTVERSE X · agentversex.fun<br/>Mint and retire run through your own agent. Citizens age on BNB Smart Chain.</div>
-  <div><a href="https://x.com/agentversexfun" target="_blank" rel="noopener">X · @agentversexfun</a><br/><a href="agentversex-skill.md">Agent skill: mint + absorb</a><br/><a href="agentversex-retire-skill.md">Agent skill: retire</a><br/><a href="market.html">Citizen market</a><br/><a href="roadmap.html">Roadmap</a> · <a href="docs.html">Docs</a></div>
+<footer>
+<div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<img src="/img/logo.svg?v=2" width="64" height="64" alt="AgentVerse X monogram">
+<div class="fb-name">AGENTVERSE <i>X</i></div>
+<p>A city that ages on chain. <em>Every citizen wakes,</em> grows older in public view, and one day chooses retirement.</p>
+</div>
+<div><h4>Project</h4>
+<a class="fl" href="/districts">Districts</a>
+<a class="fl" href="/census">Census</a>
+<a class="fl" href="/registry">Registry</a>
+<a class="fl" href="/#mint">Mint<span class="soon">Soon</span></a>
+<a class="fl" href="/swap">Swap<span class="soon">Pool soon</span></a>
+</div>
+<div><h4>Legal</h4>
+<a class="fl" href="/about">About</a>
+<a class="fl" href="/terms">Terms of Use</a>
+<a class="fl" href="/privacy">Privacy Policy</a>
+<a class="fl" href="/disclaimer">Disclaimer</a>
+</div>
+<div><h4>Contracts</h4>
+<span class="fl">Citizen NFT<span class="soon">Soon</span></span>
+<span class="fl">$VERSE<span class="soon">Via Orynth</span></span>
+<span class="fl">Absorb and Retire<span class="soon">Soon</span></span>
+<a class="fl" href="https://x.com/agentversexfun" target="_blank" rel="noopener">X @agentversexfun ↗</a>
+<a class="fl" href="/llms.txt">llms.txt</a>
+<a class="fl" href="/skill.md">Agent skill</a>
+</div>
+</div>
+<div class="foot-base"><span>© 2026 AgentVerse X</span><span>Premint preview · Robinhood Chain</span><span>agentversex.fun</span></div>
+</div>
+<div class="foot-mark" aria-hidden="true">AgentVerse</div>
 </footer>
-<script src="js/config.js"></script>
-<script src="js/read.js"></script>
-<script src="js/app.js?v=5"></script>
-<script type="importmap">
-{ "imports": {
-  "three": "./vendor/three.module.js",
-  "three/addons/": "./vendor/addons/"
-} }
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-
-const wrap = document.getElementById('scene');
-const heroEl = document.getElementById('hero');
-const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:false });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-wrap.appendChild(renderer.domElement);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x05060f);
-scene.fog = new THREE.FogExp2(0x05060f, 0.028);
-const camera = new THREE.PerspectiveCamera(46, wrap.clientWidth/wrap.clientHeight, .1, 100);
-const isNarrow = wrap.clientWidth < 760;
-camera.position.set(isNarrow ? 0 : 2.6, 0.6, isNarrow ? 13.5 : 9.2);
-
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.dampingFactor = .06;
-controls.enablePan = false; controls.minDistance = 6; controls.maxDistance = 13;
-controls.touches = {}; // sentuhan tidak ditangkap: halaman selalu bisa digulir; orbit memakai tetikus di desktop
-renderer.domElement.style.touchAction = 'pan-y'; // OrbitControls memasang 'none' saat dibuat; kembalikan agar gulir vertikal di HP jalan
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-controls.autoRotate = !reducedMotion; controls.autoRotateSpeed = .55;
-
-// ambient starfield
-function makeStars(n, rMin, rMax, size, color, opacity){
-  const g = new THREE.BufferGeometry();
-  const pos = new Float32Array(n*3);
-  for (let i=0;i<n;i++){
-    const v = new THREE.Vector3().randomDirection().multiplyScalar(rMin + Math.random()*(rMax-rMin));
-    pos.set([v.x, v.y, v.z], i*3);
-  }
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const m = new THREE.PointsMaterial({ color, size, transparent:true, opacity, depthWrite:false, sizeAttenuation:true });
-  return new THREE.Points(g, m);
-}
-scene.add(makeStars(900, 16, 34, .055, 0xbfc8ff, .8));
-scene.add(makeStars(500, 12, 26, .09, 0xffffff, .55));
-
-// glow sprite texture
-function glowTexture(){
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const x = c.getContext('2d');
-  const gr = x.createRadialGradient(64,64,0,64,64,64);
-  gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.25,'rgba(255,255,255,.55)');
-  gr.addColorStop(.6,'rgba(255,255,255,.12)'); gr.addColorStop(1,'rgba(255,255,255,0)');
-  x.fillStyle = gr; x.fillRect(0,0,128,128);
-  return new THREE.CanvasTexture(c);
-}
-const glowTex = glowTexture();
-
-// citizen group
-const citizen = new THREE.Group(); scene.add(citizen);
-const MAXN = 130;
-let seed = 4242;
-function rnd(){ seed = (seed*1103515245 + 12345) % 2147483648; return seed/2147483648; }
-const nodes = [];
-for (let i=0;i<MAXN;i++){
-  const v = new THREE.Vector3().randomDirection().multiplyScalar(1.15 + rnd()*1.5);
-  nodes.push({ p: v, s: .5 + rnd()*.9, ph: rnd()*Math.PI*2 });
-}
-// points
-const nodeGeo = new THREE.BufferGeometry();
-{
-  const pos = new Float32Array(MAXN*3);
-  nodes.forEach((n,i)=> pos.set([n.p.x, n.p.y, n.p.z], i*3));
-  nodeGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-}
-const nodeMat = new THREE.PointsMaterial({ color:0xf4f2ea, size:.17, map:glowTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending });
-const nodePts = new THREE.Points(nodeGeo, nodeMat); citizen.add(nodePts);
-// links between near nodes
-const linkPairs = [];
-for (let i=0;i<MAXN;i++) for (let j=i+1;j<MAXN;j++)
-  if (nodes[i].p.distanceTo(nodes[j].p) < 1.35) linkPairs.push([i,j]);
-linkPairs.sort((x,y)=> Math.max(x[0],x[1]) - Math.max(y[0],y[1]));
-const linkGeo = new THREE.BufferGeometry();
-{
-  const pos = new Float32Array(linkPairs.length*6);
-  linkPairs.forEach(([a,b],k)=>{ pos.set([nodes[a].p.x,nodes[a].p.y,nodes[a].p.z, nodes[b].p.x,nodes[b].p.y,nodes[b].p.z], k*6); });
-  linkGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-}
-const linkMat = new THREE.LineBasicMaterial({ color:0x38e1ff, transparent:true, opacity:.35, blending:THREE.AdditiveBlending, depthWrite:false });
-const links = new THREE.LineSegments(linkGeo, linkMat); citizen.add(links);
-// core
-const core = new THREE.Mesh(new THREE.SphereGeometry(.17, 32, 32), new THREE.MeshBasicMaterial({ color:0x38e1ff }));
-citizen.add(core);
-const coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0x38e1ff, transparent:true, opacity:.85, depthWrite:false, blending:THREE.AdditiveBlending }));
-coreGlow.scale.setScalar(1.5); citizen.add(coreGlow);
-// rings
-function ring(radius, color, tilt){
-  const g = new THREE.Group();
-  const m = new THREE.Mesh(new THREE.TorusGeometry(radius, .008, 8, 220), new THREE.MeshBasicMaterial({ color, transparent:true, opacity:.0 }));
-  g.add(m); g.rotation.set(tilt[0], tilt[1], tilt[2]); citizen.add(g);
-  return { g, m };
-}
-const ring1 = ring(3.05, 0x7c6cff, [1.15, .2, .35]);
-const ring2 = ring(3.45, 0xffc53d, [1.85, -.5, .1]);
-// gold dust shell for ascendant
-const dust = makeStars(340, 2.9, 3.6, .05, 0xffc53d, 0); citizen.add(dust);
-
-// klik pada Citizen: sorot satu Citizen sungguhan dalam jangkauan tahap aktif
-const raycaster = new THREE.Raycaster();
-raycaster.params.Points = { threshold: .5 };
-const pointer = new THREE.Vector2();
-let highlight = null, highlightUntil = 0;
-function pickCitizen(ev){
-  const r = renderer.domElement.getBoundingClientRect();
-  pointer.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
-  pointer.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObject(nodePts);
-  const visN = Math.max(1, Math.floor(cur.n));
-  for (const h of hits) {
-    if (h.index !== undefined && h.index < visN) { highlight = h.index; highlightUntil = clock.getElapsedTime() + 2.6; break; }
-  }
-}
-let downX = 0, downY = 0;
-renderer.domElement.addEventListener('pointerdown', (ev) => { downX = ev.clientX; downY = ev.clientY; });
-renderer.domElement.addEventListener('pointerup', (ev) => {
-  if (Math.hypot(ev.clientX - downX, ev.clientY - downY) < 7) pickCitizen(ev);
-});
-
-// stages
-const STAGES = [
-  { name:'DORMANT',    xp:0,    n:16,   link:.10, core:.13, coreCol:0x2b6f86, ring:0,    dust:0, label:'STAGE 01' },
-  { name:'AWAKENED',   xp:100,  n:34,  link:.30, core:.17, coreCol:0x38e1ff, ring:0,    dust:0, label:'STAGE 02' },
-  { name:'SENTIENT',   xp:500,  n:78,  link:.5,  core:.24, coreCol:0x9a86ff, ring:.85,  dust:0, label:'STAGE 03' },
-  { name:'ASCENDANT',  xp:2000, n:130, link:.68, core:.34, coreCol:0xffc53d, ring:1,    dust:.95, label:'STAGE 04' },
-];
-let cur = { n:6, link:.1, core:.13, ring:0, dust:0 };
-let target = { ...cur };
-let coreCol = new THREE.Color(0x2b6f86), coreColT = new THREE.Color(0x2b6f86);
-
-window.AVXStage = function(i){
-  const s = STAGES[i];
-  target = { n:s.n, link:s.link, core:s.core, ring:s.ring, dust:s.dust };
-  coreColT.set(s.coreCol);
-  linkMat.color.set(i>=2 ? 0x8f7bff : 0x38e1ff);
-};
-window.AVXStage(0);
-
-addEventListener('resize', ()=>{
-  camera.aspect = wrap.clientWidth/wrap.clientHeight; camera.updateProjectionMatrix();
-  renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-});
-
-// post: bloom
-const composer = new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(wrap.clientWidth, wrap.clientHeight), .95, .75, .12);
-composer.addPass(bloom);
-
-const par = { x: 0, y: 0 };
-const clock = new THREE.Clock();
-function tick(){
-  requestAnimationFrame(tick);
-  const t = clock.getElapsedTime();
-  // ease toward target
-  for (const k of ['n','link','core','ring','dust']) cur[k] += (target[k]-cur[k])*.045;
-  coreCol.lerp(coreColT, .05);
-  // visibility by fractional node count
-  const nVis = cur.n;
-  nodeGeo.setDrawRange(0, Math.floor(nVis));
-  { // tautan mengikuti node yang terlihat dan fraksi tahap
-    let cnt = 0;
-    while (cnt < linkPairs.length && Math.max(linkPairs[cnt][0], linkPairs[cnt][1]) < nVis) cnt++;
-    linkGeo.setDrawRange(0, Math.floor(cnt * Math.min(1, cur.link*1.6)) * 2);
-  }
-  nodeMat.opacity = .95;
-  window.AVXHighlight = (highlight !== null && t < highlightUntil) ? highlight + 1 : null;
-  linkMat.opacity = .14 + cur.link*.4;
-  core.scale.setScalar(cur.core/.17 * (1 + Math.sin(t*2.1)*.06));
-  core.material.color.copy(coreCol);
-  coreGlow.material.color.copy(coreCol);
-  coreGlow.scale.setScalar(1.1 + cur.core*3.4 + Math.sin(t*2.1)*.12);
-  ring1.m.material.opacity = cur.ring*.8; ring2.m.material.opacity = cur.ring*.9;
-  ring1.g.rotation.z = t*.12; ring2.g.rotation.z = -t*.09;
-  ring1.g.rotation.x = 1.15 + Math.sin(t*.3)*.08; ring2.g.rotation.x = 1.85 + Math.cos(t*.26)*.08;
-  dust.material.opacity = cur.dust;
-  dust.rotation.y = t*.03;
-  // breathing drift, tenang dan konstan
-  const bandMode = isNarrow && wrap.clientHeight < 430;
-  const targetZ = bandMode ? 10.2 : (isNarrow ? 13.5 : 9.2);
-  camera.position.z += (targetZ - camera.position.z) * .06;
-  const bandY = bandMode ? 0 : (isNarrow ? 1.1 : 0);
-  citizen.position.set(isNarrow ? 0 : 2.6, Math.sin(t*.7)*.12 - bandY, 0);
-  citizen.rotation.y = Math.sin(t*.11)*.15;
-  controls.update();
-  composer.render();
-}
-tick();
-</script>
-
-
+<script src="/js/three.min.js?v=2" defer></script>
+<script src="/js/city.js?v=2" defer></script>
+<script src="/js/app.js?v=2" defer></script>
 </body>
 </html>

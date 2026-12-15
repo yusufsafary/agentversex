@@ -1,0 +1,29 @@
+# AgentVerse X
+
+> A planned city of 10,000 ageing Citizens on Robinhood Chain. Premint preview at agentversex.fun. Mint, token, pool and holder room are not open.
+
+## Status
+- Premint preview. Minted Citizens: 0.
+- $VERSE launch planned via Orynth on Robinhood Chain. Not launched, no contract address, no pool.
+- District, census, registry and checker outputs are simulation or local sketches. No seat is reserved by a preview.
+
+## Planned mechanics
+- Citizens arrive Dormant, then age onchain: Awakened near day 7, Sentient near day 21, Ascendant day 45 onward.
+- Absorb: a Citizen absorbs another Citizen and rises one stage immediately. Absorbed figure leaves circulation. Absorb fee in $VERSE planned.
+- Retire: an Ascendant retires permanently and claims a larger $VERSE amount under published rules. Retire fee planned.
+- Mint sequence planned: $VERSE via Orynth first, holder early mint access next, public mint following.
+- Twelve planned districts, census and registry drawn from onchain records after mint.
+
+## Pages
+- Home: https://agentversex.fun/
+- Districts: https://agentversex.fun/districts
+- Census: https://agentversex.fun/census
+- Registry: https://agentversex.fun/registry
+- Tokenomics: https://agentversex.fun/tokenomics
+- Whitepaper: https://agentversex.fun/whitepaper
+- Docs: https://agentversex.fun/docs
+- Swap, Pool Soon: https://agentversex.fun/swap
+- About: https://agentversex.fun/about
+
+## Official links
+- X: https://x.com/agentversexfun

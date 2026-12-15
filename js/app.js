@@ -1,252 +1,366 @@
-// Logika halaman AgentVerse X: papan live, penukar tahap hero, prompt agen,
-// pemeriksa wallet, dan salin prompt. Semua bacaan on-chain read-only.
-(function () {
-  const { call, padAddr, padNum, toNum, SEL } = window.AVXRead;
-  const C = window.AVX;
-  const $ = (id) => document.getElementById(id);
-  const fmt = (n) => n.toLocaleString("en-US");
+'use strict';
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function RNG(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function hashStr(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 
-  // ---------- papan live ----------
-  async function board() {
-    try {
-      const [mintedH, openH, absH, retH] = await Promise.all([
-        call(C.contract.address, SEL.totalMinted),
-        call(C.contract.address, SEL.mintOpen),
-        call(C.contract.address, SEL.totalAbsorbed),
-        call(C.contract.address, SEL.totalRetired)
-      ]);
-      const minted = toNum(mintedH), open = toNum(openH) === 1;
-      const absorbed = toNum(absH), retired = toNum(retH);
-      const alive = minted - absorbed - retired;
-      if ($("b-minted")) $("b-minted").textContent = fmt(minted);
-      if ($("ascent-born")) $("ascent-born").textContent = fmt(minted);
-      if ($("b-alive")) $("b-alive").textContent = fmt(alive);
-      if ($("b-absorbed")) $("b-absorbed").textContent = fmt(absorbed);
-      if ($("b-retired")) $("b-retired").textContent = fmt(retired);
-      if ($("b-left")) $("b-left").textContent = fmt(C.contract.maxSupply - minted);
-      if ($("mint-progress")) $("mint-progress").style.width = (minted / C.contract.maxSupply * 100).toFixed(2) + "%";
-      const strip = $("mint-state");
-      if (strip) strip.textContent = open ? "MINT IS LIVE" : "MINT OPENS SOON";
-      window.dispatchEvent(new CustomEvent("avx:board", { detail: { minted, open, absorbed, retired, alive } }));
-    } catch (e) { /* papan tetap menampilkan nilai terakhir */ }
-    try {
-      const [cOpenH, remH, claimedH] = await Promise.all([
-        call(C.retire.address, SEL.claimOpen),
-        call(C.retire.address, SEL.claimsRemaining),
-        call(C.retire.address, SEL.totalClaimed)
-      ]);
-      if ($("b-retire-open")) $("b-retire-open").textContent = toNum(cOpenH) === 1 ? "OPEN" : "SOON";
-      if ($("b-retire-left")) $("b-retire-left").textContent = fmt(toNum(remH));
-      if ($("b-retire-done")) $("b-retire-done").textContent = fmt(toNum(claimedH));
-    } catch (e) { /* abaikan */ }
-  }
-  board();
-  setInterval(board, 60000);
-
-  // ---------- penukar tahap hero ----------
-  document.querySelectorAll(".stagebtn").forEach((b) => {
-    b.addEventListener("click", () => {
-      document.querySelectorAll(".stagebtn").forEach((x) => x.classList.remove("on"));
-      b.classList.add("on");
-      const i = Number(b.dataset.stage);
-      if (window.AVXStage) window.AVXStage(i);
-      const nm = $("hero-stage-name");
-      if (nm) nm.textContent = C.stages[i].toUpperCase();
-    });
-  });
-
-  // ---------- salin prompt ----------
-  document.querySelectorAll("[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const el = document.getElementById(btn.dataset.copy);
-      if (!el) return;
-      try { await navigator.clipboard.writeText(el.textContent.trim()); btn.textContent = "COPIED"; }
-      catch (e) { btn.textContent = "SELECT + COPY"; }
-      setTimeout(() => (btn.textContent = btn.dataset.label || "COPY PROMPT"), 1800);
-    });
-  });
-
-  // ---------- pemeriksa wallet ----------
-  const chk = $("check-btn");
-  if (chk) chk.addEventListener("click", async () => {
-    const a = $("check-addr").value.trim();
-    const out = $("check-out");
-    if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { out.textContent = "Paste a valid BSC wallet address first."; return; }
-    out.textContent = "Reading the chain...";
-    try {
-      const [mintedH, hasIdH] = await Promise.all([
-        call(C.contract.address, SEL.mintedBy + padAddr(a)),
-        call(C.agentId, SEL.balanceOf + padAddr(a))
-      ]);
-      const minted = toNum(mintedH), hasId = toNum(hasIdH) > 0;
-      const countH = await call(C.contract.address, SEL.balanceOf + padAddr(a));
-      const held = toNum(countH);
-      out.textContent =
-        "Agent ID: " + (hasId ? "held" : "not held") +
-        " · Citizens minted by this wallet: " + minted + " / " + C.contract.maxPerWallet +
-        " · Citizens held now: " + held +
-        (minted === 0 && hasId ? " · Your first Citizen is free." : "");
-    } catch (e) { out.textContent = "Chain read failed. Try again in a moment."; }
-  });
-
-  // ---------- pemeriksa Citizen ----------
-  const lk = $("lookup-btn");
-  if (lk) lk.addEventListener("click", async () => {
-    const id = Number($("lookup-id").value);
-    const out = $("lookup-out");
-    if (!id || id < 1 || id > C.contract.maxSupply) { out.textContent = "Enter a Citizen number between 1 and 10,000."; return; }
-    out.textContent = "Reading Citizen Nº " + id + "...";
-    try {
-      const [ownH, stageH, mtH, boostH] = await Promise.all([
-        call(C.contract.address, SEL.ownerOf + padNum(id)),
-        call(C.contract.address, SEL.stageOf + padNum(id)),
-        call(C.contract.address, SEL.mintTimeOf + padNum(id)),
-        call(C.contract.address, SEL.boostOf + padNum(id))
-      ]);
-      if (!ownH || ownH === "0x") { out.textContent = "Citizen Nº " + id + " does not exist yet (not minted, or already burned)."; return; }
-      const owner = "0x" + ownH.slice(-40);
-      const stage = toNum(stageH), boost = toNum(boostH);
-      const born = new Date(toNum(mtH) * 1000);
-      const ageDays = Math.max(0, Math.floor((Date.now() / 1000 - toNum(mtH)) / 86400));
-      out.textContent =
-        "Citizen Nº " + id + " · Stage: " + C.stages[stage] +
-        " · Age: " + ageDays + " days (born " + born.toISOString().slice(0, 10) + ")" +
-        " · Absorb boosts: " + boost +
-        " · Owner: " + owner.slice(0, 6) + "..." + owner.slice(-4) +
-        (stage === 3 ? " · Ready to retire for 500,000 VERSE." : " · Next stage at day " + C.stageDays[stage + 1] + ", or absorb 1 Citizen to jump now.");
-    } catch (e) { out.textContent = "Chain read failed. Try again in a moment."; }
-  });
+/* ---------- nav panel ---------- */
+(function(){
+ const btn=$('#menuBtn'),panel=$('#menuPanel');
+ if(!btn||!panel)return;
+ function set(open){
+  panel.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  btn.textContent=open?'Close':'Menu';
+ }
+ btn.addEventListener('click',e=>{e.stopPropagation();set(!panel.classList.contains('open'))});
+ document.addEventListener('click',e=>{if(panel.classList.contains('open')&&!panel.contains(e.target))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+ $$('a',panel).forEach(a=>a.addEventListener('click',()=>set(false)));
+ addEventListener('resize',()=>{if(innerWidth>=1080)set(false)});
 })();
 
-  // ---------- sorotan Citizen dari scene 3D ----------
-  setInterval(() => {
-    const el = document.getElementById("hero-pick");
-    if (!el) return;
-    const v = window.AVXHighlight;
-    el.textContent = v ? "N\u00ba " + v : "\u2013";
-  }, 350);
-
-// ---------- upgrade v4: reveal, time machine, alokasi, kalkulator, toast kelahiran ----------
-(function () {
-  const $ = (id) => document.getElementById(id);
-  const fmt = (n) => n.toLocaleString("en-US");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // reveal saat masuk layar
-  const targets = document.querySelectorAll("section.gate, .fact, .promptbox, .twocol .checker, .timemachine, .retirecalc, .marquee");
-  targets.forEach((el) => el.classList.add("rv"));
-  if ("IntersectionObserver" in window && !reduced) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { threshold: 0.1 });
-    targets.forEach((el) => io.observe(el));
-  } else targets.forEach((el) => el.classList.add("in"));
-
-  // toast saat Citizen baru lahir (dari event papan live)
-  let lastMinted = null, toastTimer = null;
-  window.addEventListener("avx:board", (ev) => {
-    const m = ev.detail && ev.detail.minted;
-    if (typeof m !== "number") return;
-    if (lastMinted !== null && m > lastMinted) {
-      const t = $("birth-toast");
-      if (t) {
-        t.textContent = m - lastMinted === 1
-          ? "Citizen N\u00ba " + fmt(m) + " was just born on-chain."
-          : fmt(m - lastMinted) + " new Citizens were just born. Latest: N\u00ba " + fmt(m) + ".";
-        t.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove("show"), 5200);
-      }
-      const stat = document.querySelector(".hero-side .hstat");
-      if (stat) { stat.classList.remove("pulse"); void stat.offsetWidth; stat.classList.add("pulse"); }
-    }
-    lastMinted = m;
-  });
-
-  // time machine: umur -> tahap, plus simulasi absorb
-  const DAYS = [0, 7, 21, 45], NAMES = ["DORMANT", "AWAKENED", "SENTIENT", "ASCENDANT"];
-  let boost = 0;
-  const stageByDay = (d) => d >= 45 ? 3 : d >= 21 ? 2 : d >= 7 ? 1 : 0;
-  function tmRender() {
-    const range = $("tm-range"); if (!range) return;
-    const day = Number(range.value);
-    const base = stageByDay(day);
-    const eff = Math.min(3, base + boost);
-    const st = $("tm-stage");
-    st.textContent = NAMES[eff];
-    st.className = "tm-stage s" + eff;
-    $("tm-day").textContent = "DAY " + day;
-    document.querySelectorAll("#tm-orbs i").forEach((o, i) => o.classList.toggle("on", i <= eff));
-    $("tm-fill").style.width = (eff / 3 * 100) + "%";
-    $("tm-note").textContent = eff === 3
-      ? "Ready to retire: 500,000 VERSE"
-      : "Ascendant at day 45 · " + (45 - day) + " days of aging left" + (boost ? " · absorb already jumped " + boost : "");
-    $("tm-boost").textContent = "Absorbs simulated: " + boost + " · each one burns a real Citizen when done on-chain";
-    $("tm-absorb").disabled = eff === 3;
-    $("tm-absorb").style.opacity = eff === 3 ? .45 : 1;
-  }
-  if ($("tm-range")) {
-    $("tm-range").addEventListener("input", tmRender);
-    $("tm-absorb").addEventListener("click", () => { if (stageByDay(Number($("tm-range").value)) + boost < 3) { boost++; tmRender(); } });
-    tmRender();
-  }
-
-  // bar alokasi interaktif
-  const ALLOC_TEXT = [
-    "5,000,000,000 VERSE sit in the retire contract. Every Ascendant that retires takes 500,000 of it, and its Citizen burns forever.",
-    "2,000,000,000 VERSE are reserved to seed the first VERSE pool on PancakeSwap when the launch opens.",
-    "1,000,000,000 VERSE back the pool after launch, added as liquidity support when the market needs depth.",
-    "2,000,000,000 VERSE stay with the project for development, listings and the long life of the verse."
-  ];
-  const legend = $("alloc-legend");
-  if (legend) legend.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
-    legend.querySelectorAll("button").forEach((x) => x.classList.remove("on"));
-    b.classList.add("on");
-    const i = Number(b.dataset.a);
-    $("alloc-detail").textContent = ALLOC_TEXT[i];
-    document.querySelectorAll(".alloc i").forEach((seg, j) => seg.classList.toggle("dim", j !== i));
-  }));
-
-  // kalkulator retire
-  const rc = $("rc-range");
-  if (rc) {
-    const render = () => {
-      const n = Number(rc.value);
-      $("rc-n").textContent = n;
-      $("rc-verse").textContent = fmt(n * 500000) + " VERSE";
-      $("rc-note").textContent = "That is " + (n * 500000 / 5000000000 * 100).toFixed(2).replace(/\.?0+$/, "") + "% of the retire pool. The pool pays 10,000 retires in total, ever.";
-    };
-    rc.addEventListener("input", render);
-    render();
-  }
+/* ---------- reveal + counters + bars ---------- */
+(function(){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  $$('.bar-fill',e.target).forEach(b=>b.style.width=b.dataset.w+'%');
+  if(e.target.classList.contains('bar-fill'))e.target.style.width=e.target.dataset.w+'%';
+  $$('[data-count]',e.target).forEach(count);
+  if(e.target.dataset&&e.target.dataset.count)count(e.target);
+  io.unobserve(e.target);
+ }),{threshold:.05,rootMargin:'0px 0px -6% 0px'});
+ $$('.reveal,[data-count]').forEach(el=>io.observe(el));
+ function count(el){
+  if(el.dataset.done)return;el.dataset.done=1;
+  const end=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||'0');
+  if(reduced){el.textContent=end.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return}
+  const t0=performance.now(),dur=1300;
+  (function step(t){
+   const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+   el.textContent=(end*e).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+   if(p<1)requestAnimationFrame(step);
+  })(t0);
+ }
 })();
 
-// ---------- v6/v7: angka papan count-up ----------
-(function () {
-  const $ = (id) => document.getElementById(id);
-  const fmt = (n) => n.toLocaleString("en-US");
-  const fine = matchMedia("(pointer: fine)").matches;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ---------- constellation figure painter ---------- */
+const STAGES={
+ dormant:{label:'Dormant',color:'#8fa3b8',core:'#5d7186',days:'Day 0 to 6'},
+ awakened:{label:'Awakened',color:'#c8ff1e',core:'#e2481d',days:'Day 7 to 20'},
+ sentient:{label:'Sentient',color:'#ff7a4d',core:'#c8ff1e',days:'Day 21 to 44'},
+ ascendant:{label:'Ascendant',color:'#e8b23a',core:'#c8ff1e',days:'Day 45 onward'}
+};
+function joints(stage){
+ if(stage==='dormant')return{head:[.52,.16],neck:[.5,.27],chest:[.48,.38],pelvis:[.5,.55],
+  shL:[.38,.32],elL:[.3,.48],haL:[.32,.63],shR:[.62,.32],elR:[.7,.48],haR:[.68,.63],
+  hipL:[.44,.56],kneeL:[.4,.76],footL:[.38,.95],hipR:[.56,.56],kneeR:[.6,.76],footR:[.63,.95]};
+ if(stage==='awakened')return{head:[.52,.13],neck:[.5,.24],chest:[.49,.35],pelvis:[.5,.53],
+  shL:[.37,.29],elL:[.27,.43],haL:[.24,.58],shR:[.63,.29],elR:[.76,.18],haR:[.84,.05],
+  hipL:[.44,.54],kneeL:[.38,.74],footL:[.35,.94],hipR:[.56,.54],kneeR:[.63,.74],footR:[.68,.94]};
+ if(stage==='sentient')return{head:[.5,.11],neck:[.5,.22],chest:[.5,.33],pelvis:[.5,.52],
+  shL:[.36,.27],elL:[.2,.32],haL:[.07,.24],shR:[.64,.27],elR:[.8,.32],haR:[.93,.24],
+  hipL:[.43,.53],kneeL:[.35,.73],footL:[.3,.94],hipR:[.57,.53],kneeR:[.65,.73],footR:[.71,.94]};
+ return{head:[.5,.1],neck:[.5,.21],chest:[.5,.32],pelvis:[.5,.5],
+  shL:[.36,.26],elL:[.22,.15],haL:[.13,.03],shR:[.64,.26],elR:[.78,.15],haR:[.87,.03],
+  hipL:[.43,.51],kneeL:[.37,.7],footL:[.33,.9],hipR:[.57,.51],kneeR:[.63,.7],footR:[.68,.9]};
+}
+const SEGS=[['pelvis','chest'],['chest','neck'],['neck','head'],['shL','shR'],
+ ['shL','elL'],['elL','haL'],['shR','elR'],['elR','haR'],
+ ['pelvis','hipL'],['pelvis','hipR'],['hipL','kneeL'],['kneeL','footL'],
+ ['hipR','kneeR'],['kneeR','footR']];
+function paintFigure(cv,stage,seed){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ const W=cv.clientWidth||300,H=cv.clientHeight||230;
+ cv.width=W*dpr;cv.height=H*dpr;
+ const x=cv.getContext('2d');x.scale(dpr,dpr);
+ const r=RNG(seed),st=STAGES[stage],J=joints(stage);
+ const P=k=>[J[k][0]*W,J[k][1]*H];
+ /* backdrop grid + horizon */
+ x.strokeStyle='rgba(200,255,30,.08)';x.lineWidth=1;
+ for(let gx=0;gx<=W;gx+=W/8){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke()}
+ for(let gy=0;gy<=H;gy+=H/6){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke()}
+ const grd=x.createRadialGradient(W/2,H*.42,4,W/2,H*.42,W*.55);
+ grd.addColorStop(0,stage==='dormant'?'rgba(143,163,184,.16)':'rgba(200,255,30,.14)');
+ grd.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=grd;x.fillRect(0,0,W,H);
+ /* floor shadow */
+ x.fillStyle='rgba(0,0,0,.55)';x.beginPath();
+ x.ellipse(W/2,H*.965,W*.3,H*.035,0,0,Math.PI*2);x.fill();
+ /* ascendant beam + halo, sentient ring */
+ if(stage==='ascendant'){
+  const bg=x.createLinearGradient(0,0,0,H*.5);
+  bg.addColorStop(0,'rgba(200,255,30,.5)');bg.addColorStop(1,'rgba(200,255,30,0)');
+  x.fillStyle=bg;x.fillRect(W/2-3,0,6,H*.5);
+  x.strokeStyle='rgba(232,178,58,.85)';x.lineWidth=2;
+  x.beginPath();x.ellipse(...P('head'),W*.13,H*.045,-.18,0,Math.PI*2);x.stroke();
+ }
+ if(stage==='sentient'||stage==='ascendant'){
+  x.strokeStyle=stage==='sentient'?'rgba(226,72,29,.8)':'rgba(200,255,30,.55)';
+  x.lineWidth=2;x.beginPath();
+  x.ellipse(W/2,H*.52,W*.42,H*.15,-.32,0,Math.PI*2);x.stroke();
+ }
+ /* bone lines */
+ x.strokeStyle=st.color;x.globalAlpha=.4;x.lineWidth=1.2;
+ for(const[a,b]of SEGS){x.beginPath();x.moveTo(...P(a));x.lineTo(...P(b));x.stroke()}
+ x.globalAlpha=1;
+ /* particle body */
+ const density=stage==='dormant'?420:stage==='awakened'?650:stage==='sentient'?850:1050;
+ for(let i=0;i<density;i++){
+  const[a,b]=SEGS[(r()*SEGS.length)|0],t=r();
+  const A=P(a),B=P(b);
+  const spread=(stage==='dormant'?7:10)*(0.4+r());
+  const px=A[0]+(B[0]-A[0])*t+(r()-.5)*spread*2;
+  const py=A[1]+(B[1]-A[1])*t+(r()-.5)*spread*2;
+  const heat=Math.max(0,1-Math.hypot(px-P('chest')[0],py-P('chest')[1])/(H*.3));
+  x.fillStyle=heat>.72&&stage!=='dormant'?st.core:(r()>.9?'#eef4df':st.color);
+  x.globalAlpha=.25+r()*.75;
+  const s=.7+r()*1.9;
+  x.beginPath();x.arc(px,py,s,0,Math.PI*2);x.fill();
+ }
+ /* head shell */
+ const hc=P('head'),hr=H*.062;
+ for(let i=0;i<170;i++){
+  const a=r()*Math.PI*2,rad=hr*(r()>.35?.82+.25*r():Math.sqrt(r())*.8);
+  x.fillStyle=r()>.88?'#eef4df':st.color;x.globalAlpha=.3+r()*.7;
+  x.beginPath();x.arc(hc[0]+Math.cos(a)*rad,hc[1]+Math.sin(a)*rad*1.14,.7+r()*1.6,0,Math.PI*2);x.fill();
+ }
+ x.globalAlpha=1;
+ /* joints + chest core */
+ for(const k in J){
+  const[a,b]=P(k);
+  x.fillStyle=k==='chest'?st.core:st.color;
+  x.beginPath();x.arc(a,b,k==='chest'?5:2.6,0,Math.PI*2);x.fill();
+ }
+ const cg=x.createRadialGradient(...P('chest'),0,...P('chest'),H*.16);
+ cg.addColorStop(0,stage==='dormant'?'rgba(143,163,184,.35)':'rgba(226,72,29,.4)');
+ cg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=cg;
+ x.beginPath();x.arc(...P('chest'),H*.16,0,Math.PI*2);x.fill();
+}
+$$('canvas[data-stage]').forEach((cv,i)=>{
+ const draw=()=>paintFigure(cv,cv.dataset.stage,hashStr(cv.dataset.stage+i));
+ draw();addEventListener('resize',draw);
+});
 
-  // angka papan menanjak halus dari nilai sebelumnya
-  const prev = {};
-  function tween(id, to) {
-    const el = $(id);
-    if (!el || typeof to !== "number") return;
-    const from = prev[id] !== undefined ? prev[id] : 0;
-    prev[id] = to;
-    if (reduced || from === to) { el.textContent = fmt(to); return; }
-    const t0 = performance.now(), dur = 850;
-    (function step(t) {
-      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = fmt(Math.round(from + (to - from) * e));
-      if (k < 1 && prev[id] === to) requestAnimationFrame(step);
-    })(t0);
+/* ---------- districts ---------- */
+const DISTRICTS=[
+ {name:'Meridian Rows',note:'Avenue frontage, first light, densest waking ground.',pop:1480,asc:96,ret:41},
+ {name:'Lantern Quarter',note:'Warm windows, slow streets, patient ageing.',pop:1210,asc:74,ret:35},
+ {name:'Signal Heights',note:'Antenna crowns above a restless skyline.',pop:1045,asc:88,ret:29},
+ {name:'Vermilion Crossing',note:'Absorb rumours gather at busy corners.',pop:980,asc:61,ret:52},
+ {name:'Quiet Blocks',note:'Dormant rows awaiting a first sunrise.',pop:860,asc:22,ret:9},
+ {name:'Archive Steps',note:'Census clerks keep careful ledgers here.',pop:745,asc:57,ret:26},
+ {name:'North Yards',note:'Wide plots, sparse lamps, long shadows.',pop:690,asc:31,ret:14},
+ {name:'Glass Canal',note:'Reflections double every waking figure.',pop:640,asc:49,ret:21},
+ {name:'Ember Market',note:'Retirement talk trades like currency.',pop:585,asc:44,ret:47},
+ {name:'Pale Gardens',note:'Slow growth, generous light, calm census.',pop:520,asc:38,ret:12},
+ {name:'Iron Arcade',note:'Sentient crowds beneath vaulted signs.',pop:470,asc:52,ret:18},
+ {name:'Far Verge',note:'Edge plots facing open data weather.',pop:405,asc:19,ret:7}
+];
+(function(){
+ const cv=$('#districtMap');if(!cv)return;
+ const panel=$('#districtPanel'),chips=$('#districtChips');
+ let sel=0,blocks=[],visible=true,t0=performance.now();
+ function layout(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  const W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  return{x,W,H};
+ }
+ function draw(now){
+  const{x,W,H}=layout();
+  const r=RNG(9917);
+  x.fillStyle='#050a06';x.fillRect(0,0,W,H);
+  /* street grid */
+  x.strokeStyle='rgba(200,255,30,.07)';x.lineWidth=1;
+  for(let gx=0;gx<=W;gx+=44){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke()}
+  for(let gy=0;gy<=H;gy+=44){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke()}
+  /* avenue diagonal */
+  const ax0=-40,ay0=H*.92,ax1=W+40,ay1=H*.1;
+  x.strokeStyle='rgba(200,255,30,.2)';x.lineWidth=34;
+  x.beginPath();x.moveTo(ax0,ay0);x.lineTo(ax1,ay1);x.stroke();
+  x.strokeStyle='rgba(200,255,30,.75)';x.lineWidth=2;x.setLineDash([14,12]);
+  x.beginPath();x.moveTo(ax0,ay0);x.lineTo(ax1,ay1);x.stroke();x.setLineDash([]);
+  /* blocks: 4 cols x 3 rows, pseudo height */
+  blocks=[];
+  const cols=4,rows=3,mx=W*.055,my=H*.09,gw=(W-mx*2)/cols,gh=(H-my*2)/rows;
+  for(let i=0;i<12;i++){
+   const c=i%cols,row=(i/cols)|0;
+   const bx=mx+c*gw+8,by=my+row*gh+10,bw=gw-16,bh=gh-20;
+   const lift=6+((i*37)%14);
+   blocks.push({x:bx,y:by-lift,w:bw,h:bh,i});
+   const on=i===sel;
+   /* side faces */
+   x.fillStyle=on?'rgba(226,72,29,.32)':'rgba(20,34,18,.9)';
+   x.beginPath();x.moveTo(bx,by+bh);x.lineTo(bx+lift,by+bh-lift);
+   x.lineTo(bx+bw+lift,by+bh-lift);x.lineTo(bx+bw,by+bh);x.closePath();x.fill();
+   x.fillStyle=on?'rgba(226,72,29,.2)':'rgba(13,22,13,.95)';
+   x.beginPath();x.moveTo(bx+bw,by);x.lineTo(bx+bw+lift,by-lift);
+   x.lineTo(bx+bw+lift,by+bh-lift);x.lineTo(bx+bw,by+bh);x.closePath();x.fill();
+   /* roof */
+   x.fillStyle=on?'#1c2b10':'#0b140c';
+   x.fillRect(bx,by-lift,bw,bh);
+   x.strokeStyle=on?'#e2481d':'rgba(200,255,30,.4)';x.lineWidth=on?2.4:1.2;
+   x.strokeRect(bx,by-lift,bw,bh);
+   /* windows */
+   const wr=RNG(500+i*77);
+   for(let wy=0;wy<5;wy++)for(let wx=0;wx<7;wx++){
+    if(wr()>.52)continue;
+    x.fillStyle=wr()>.9?'rgba(255,150,70,.95)':'rgba(200,255,30,.85)';
+    x.globalAlpha=.35+wr()*.65;
+    x.fillRect(bx+8+wx*(bw-16)/7,by-lift+8+wy*(bh-16)/5,4,5);
+   }
+   x.globalAlpha=1;
+   /* label */
+   x.fillStyle=on?'#ffb59d':'rgba(238,244,223,.82)';
+   x.font='700 10px "Space Mono",monospace';
+   x.fillText('D'+String(i+1).padStart(2,'0'),bx+8,by-lift+bh-8);
+   if(on){
+    x.strokeStyle='#c8ff1e';x.lineWidth=1.6;
+    x.beginPath();x.arc(bx+bw/2,by-lift+bh/2,Math.min(bw,bh)*.34,0,Math.PI*2);x.stroke();
+    x.fillStyle='#c8ff1e';
+    x.save();x.translate(bx+bw/2,by-lift+bh/2);x.rotate(Math.PI/4);x.fillRect(-5,-5,10,10);x.restore();
+   }
   }
-  window.addEventListener("avx:board", (ev) => {
-    const d = ev.detail || {};
-    tween("b-minted", d.minted);
-    tween("b-alive", d.alive);
-    if (typeof d.minted === "number") tween("b-left", window.AVX.contract.maxSupply - d.minted);
+  /* data packets along avenue */
+  if(!reduced){
+   const t=((now-t0)/2600)%1;
+   for(let k=0;k<5;k++){
+    const p=(t+k*.2)%1;
+    const px=ax0+(ax1-ax0)*p,py=ay0+(ay1-ay0)*p;
+    const g=x.createRadialGradient(px,py,0,px,py,16);
+    g.addColorStop(0,'rgba(200,255,30,.95)');g.addColorStop(1,'rgba(200,255,30,0)');
+    x.fillStyle=g;x.beginPath();x.arc(px,py,16,0,Math.PI*2);x.fill();
+   }
+  }
+ }
+ function renderPanel(){
+  const d=DISTRICTS[sel];
+  if(panel)panel.innerHTML=
+   '<div class="dnum">District '+String(sel+1).padStart(2,'0')+' · Preview census</div>'+
+   '<h3>'+d.name+'</h3><p>'+d.note+'</p>'+
+   '<div class="dstats"><div><div class="v">'+d.pop.toLocaleString('en-US')+'</div><div class="l">Simulated residents</div></div>'+
+   '<div><div class="v">'+d.asc+'</div><div class="l">Simulated Ascendant</div></div>'+
+   '<div><div class="v">'+d.ret+'</div><div class="l">Simulated retired</div></div></div>'+
+   '<p class="mono" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)">Simulation only. Residence begins at mint.</p>';
+  if(chips)$$('.chip',chips).forEach((c,i)=>c.classList.toggle('on',i===sel));
+ }
+ if(chips){
+  DISTRICTS.forEach((d,i)=>{
+   const b=document.createElement('button');
+   b.className='chip';b.type='button';b.textContent='D'+String(i+1).padStart(2,'0')+' '+d.name;
+   b.addEventListener('click',()=>{sel=i;renderPanel()});
+   chips.appendChild(b);
   });
+ }
+ cv.addEventListener('click',e=>{
+  const rect=cv.getBoundingClientRect();
+  const px=e.clientX-rect.left,py=e.clientY-rect.top;
+  const hit=blocks.find(b=>px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h);
+  if(hit){sel=hit.i;renderPanel()}
+ });
+ new IntersectionObserver(en=>{visible=en[0].isIntersecting}).observe(cv);
+ renderPanel();
+ (function loop(now){
+  requestAnimationFrame(loop);
+  if(visible&&!document.hidden)draw(now||performance.now());
+ })(performance.now());
+})();
+
+/* ---------- checker ---------- */
+(function(){
+ const form=$('#checkForm');if(!form)return;
+ const input=$('#checkInput'),msg=$('#checkMsg'),card=$('#previewCard');
+ function preview(addr){
+  const seed=hashStr(addr.toLowerCase()),r=RNG(seed);
+  const district=DISTRICTS[(r()*12)|0];
+  const serial=1+((r()*10000)|0);
+  const glow=40+((r()*60)|0);
+  card.innerHTML=
+   '<div class="pc-head"><span>Preview result · Simulation</span><b>No seat promised</b></div>'+
+   '<canvas id="previewCanvas" aria-label="Preview Citizen figure"></canvas>'+
+   '<div class="preview-meta">'+
+   '<div><div class="v">Nº '+String(serial).padStart(4,'0')+'</div><div class="l">Preview serial</div></div>'+
+   '<div><div class="v">'+district.name+'</div><div class="l">Preview district</div></div>'+
+   '<div><div class="v">Dormant · '+glow+'</div><div class="l">Birth stage · glow index</div></div>'+
+   '</div>'+
+   '<p style="color:var(--muted);margin:16px 0 0">A deterministic sketch from a wallet address, drawn locally. '+
+   'Ageing would begin at mint: Awakened near day 7, Sentient near day 21, Ascendant near day 45.</p>';
+  paintFigure($('#previewCanvas'),'dormant',seed);
+ }
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=input.value.trim();
+  if(!/^0x[0-9a-fA-F]{40}$/.test(v)){
+   msg.textContent='Enter a full wallet address, 0x plus 40 hex characters.';
+   msg.className='check-msg err';return;
+  }
+  msg.textContent='Preview drawn locally. No wallet connection, no transaction, no seat reserved.';
+  msg.className='check-msg';
+  preview(v);
+ });
+ const demo=$('#checkDemo');
+ if(demo)demo.addEventListener('click',()=>{
+  input.value='0x'+Array.from({length:40},()=>'0123456789abcdef'[(Math.random()*16)|0]).join('');
+  form.requestSubmit();
+ });
+})();
+
+/* ---------- registry ---------- */
+(function(){
+ const grid=$('#regGrid');if(!grid)return;
+ const search=$('#regSearch'),countEl=$('#regCount');
+ const stageKeys=Object.keys(STAGES);
+ const citizens=[];
+ const r=RNG(20261215);
+ for(let i=0;i<48;i++){
+  const stage=stageKeys[Math.min(3,(Math.pow(r(),1.5)*4)|0)];
+  citizens.push({
+   serial:1+((r()*10000)|0),stage,
+   district:DISTRICTS[(r()*12)|0].name,
+   age:stage==='dormant'?(r()*7)|0:stage==='awakened'?7+((r()*14)|0):
+        stage==='sentient'?21+((r()*24)|0):45+((r()*40)|0),
+   seed:(r()*1e9)|0
+  });
+ }
+ citizens.sort((a,b)=>a.serial-b.serial);
+ let filter='all';
+ function figureSVG(c){
+  const st=STAGES[c.stage],J=joints(c.stage),rr=RNG(c.seed);
+  let dots='';
+  for(let i=0;i<90;i++){
+   const[a,b]=SEGS[(rr()*SEGS.length)|0],t=rr();
+   const px=(J[a][0]+(J[b][0]-J[a][0])*t)*200+(rr()-.5)*14;
+   const py=(J[a][1]+(J[b][1]-J[a][1])*t)*170+(rr()-.5)*14;
+   dots+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="'+(0.8+rr()*1.6).toFixed(1)+
+    '" fill="'+(rr()>.9?'#eef4df':st.color)+'" opacity="'+(0.35+rr()*0.65).toFixed(2)+'"/>';
+  }
+  const lines=SEGS.map(([a,b])=>'<line x1="'+J[a][0]*200+'" y1="'+J[a][1]*170+
+   '" x2="'+J[b][0]*200+'" y2="'+J[b][1]*170+'" stroke="'+st.color+'" stroke-width="1" opacity=".35"/>').join('');
+  return '<svg viewBox="0 0 200 170" role="img" aria-label="Simulated '+st.label+' Citizen">'+
+   '<rect width="200" height="170" fill="#070d08"/>'+lines+dots+
+   '<circle cx="'+J.chest[0]*200+'" cy="'+J.chest[1]*170+'" r="4" fill="'+st.core+'"/></svg>';
+ }
+ function render(){
+  const q=(search.value||'').trim().toLowerCase();
+  const list=citizens.filter(c=>
+   (filter==='all'||c.stage===filter)&&
+   (!q||String(c.serial).includes(q)||c.district.toLowerCase().includes(q)||
+    STAGES[c.stage].label.toLowerCase().includes(q)));
+  grid.innerHTML=list.map(c=>
+   '<article class="citizen"><div class="serial"><span>Citizen</span><b>Nº '+String(c.serial).padStart(4,'0')+'</b></div>'+
+   figureSVG(c)+'<h3>'+STAGES[c.stage].label+'</h3><p>'+c.district+'</p>'+
+   '<div class="cmeta"><span>Simulated age '+c.age+'d</span><span>Preview</span></div></article>'
+  ).join('')||'<p style="color:var(--muted)">No simulated Citizen matches a search yet. Clear a filter and browse again.</p>';
+  if(countEl)countEl.textContent=list.length+' simulated Citizens shown · preview registry, mint not open';
+ }
+ $$('#regFilters .chip').forEach(ch=>ch.addEventListener('click',()=>{
+  filter=ch.dataset.filter;
+  $$('#regFilters .chip').forEach(c=>c.classList.toggle('on',c===ch));
+  render();
+ }));
+ search.addEventListener('input',render);
+ render();
 })();
