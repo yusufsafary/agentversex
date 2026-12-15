@@ -212,7 +212,7 @@ const segs=[
   else if(t>0.9)c=CREAM.clone();
   else c=LIME.clone().lerp(new THREE.Color(0x2e6b06),r()*0.55);
   const depthShade=0.42+0.58*Math.min(1,Math.max(0,(p.z+2.2)/4.4));
-  const b=(0.14+r()*0.45)*depthShade;
+  const b=(0.09+r()*0.32)*depthShade;
   col.push(c.r*b,c.g*b,c.b*b);
   siz.push(0.34+r()*0.95);
  }
@@ -276,7 +276,7 @@ const segs=[
     gl_FragColor=vec4(vC,t.a);}`,
   transparent:true,depthWrite:false,depthTest:true,
   blending:THREE.AdditiveBlending});
- const pts=new THREE.Points(g,mat);pts.renderOrder=5;citizen.add(pts);
+ const pts=new THREE.Points(g,mat);pts.renderOrder=5;citizen.add(pts);window.__ptsMat=mat;
 
  /* constellation bone lines */
  const lp=[];
@@ -375,6 +375,7 @@ function frame(){
  camera.position.y=CAM0.y-py*0.9;
  camera.updateProjectionMatrix();
  renderer.setSize(W,H);
+ if(window.__ptsMat)window.__ptsMat.uniforms.uScale.value=H*0.6;
 }
 frame();addEventListener('resize',frame);
 new IntersectionObserver(en=>{visible=en[0].isIntersecting}).observe(host);
