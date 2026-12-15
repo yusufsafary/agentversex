@@ -365,3 +365,88 @@ footer .fl .soon{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;col
  .menu-btn{padding:11px 14px}
  .ledger-in{padding:8px 14px}
 }
+
+/* ===== census plate system v4: de-genericised =====
+   Language: night avenue slabs, cream census paper, 45-day tick rules,
+   facade window grids, registration marks. No glow gradients, no offset
+   template shadows, no diamond bullets. */
+body::before{opacity:.35;background:
+ repeating-linear-gradient(90deg,rgba(200,255,30,.035) 0 1px,transparent 1px 92px),
+ repeating-linear-gradient(0deg,rgba(238,244,223,.025) 0 1px,transparent 1px 92px)}
+header.nav{background:rgba(4,7,10,.94);border-bottom:3px solid var(--lime)}
+.brand img{border:1px solid rgba(200,255,30,.35)}
+.menu-btn{box-shadow:none;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.menu-btn[aria-expanded="true"]{box-shadow:none}
+.panel{background:#060a05;border-bottom:3px solid var(--lime)}
+.panel a.row .n{color:var(--verm);font-weight:700}
+.ledger{background:#f2ecd9;color:#3d4630;border-bottom:1px solid #141a0e}
+.ledger b{color:#5c7a00}
+.btn{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+ border:0;position:relative}
+.btn.lime-b,.btn.dark-b{box-shadow:none}
+.btn.ghost{background:rgba(238,244,223,.08)}
+.btn .dia{width:7px;height:7px}
+.btn:hover .dia{transform:rotate(45deg)}
+h1.mega .wakes{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;letter-spacing:-.01em}
+.kicker::before{width:64px;height:3px;background:repeating-linear-gradient(90deg,var(--verm) 0 8px,transparent 8px 13px)}
+.hero-coords{border-right:3px solid var(--verm);padding-right:14px}
+.stat-strip{background:#f2ecd9;color:#141a0e;border-top:3px solid var(--lime);backdrop-filter:none}
+.stat{border-left-color:rgba(20,26,14,.18)}
+.stat .l{color:#55614a}
+.stat .v small{color:#5c7a00}
+section.blk{padding:96px 0}
+.sec-head{border-top:3px solid var(--ink);padding-top:20px;position:relative}
+.sec-head::before{content:"";position:absolute;top:-3px;left:0;width:120px;height:3px;background:var(--verm)}
+.sec-num{color:var(--verm);border:1px solid currentColor;padding:5px 9px;margin-bottom:12px}
+h2.sec{font-family:var(--serif);font-weight:600;text-transform:none;letter-spacing:-.01em;font-size:clamp(38px,6.4vw,64px)}
+h2.sec .serif-i{color:var(--lime)}
+/* cream census paper sections */
+section.blk.alt{background:#f2ecd9;color:#141a0e;border-top:3px solid #141a0e;border-bottom:3px solid #141a0e}
+section.blk.alt .sec-head{border-top-color:#141a0e}
+section.blk.alt h2.sec .serif-i{color:#5c7a00}
+section.blk.alt .sec-lede{color:#46523a}
+section.blk.alt .sec-lede em{color:#141a0e}
+section.blk.alt .card,section.blk.alt .trow,section.blk.alt .room{background:#faf6e8;border-color:rgba(20,26,14,.25)}
+section.blk.alt .card p,section.blk.alt .trow p{color:#46523a}
+section.blk.alt .card li{border-top-color:rgba(20,26,14,.18);color:#46523a}
+section.blk.alt .card li b{color:#141a0e}
+section.blk.alt .card .big{color:#5c7a00}
+section.blk.alt .tline{border-color:rgba(20,26,14,.25)}
+section.blk.alt .trow{border-left-color:rgba(20,26,14,.18);border-bottom-color:rgba(20,26,14,.18)}
+section.blk.alt .trow .day{color:#5c7a00}
+section.blk.alt .room-side,section.blk.alt .msg{border-color:rgba(20,26,14,.18)}
+section.blk.alt .room-side .chan{border-color:rgba(20,26,14,.25);color:#46523a}
+section.blk.alt .room-side .chan.on{border-color:#5c7a00;color:#141a0e}
+section.blk.alt .room-side h3{color:#5c7a00}
+section.blk.alt .msg p{color:#2c3524}
+section.blk.alt .msg .who b{color:#141a0e}
+section.blk.alt .msg .ava{background:#141a0e}
+section.blk.alt .room-input{border-color:rgba(20,26,14,.35);color:#6b775c}
+section.blk.alt .sim-note{background:rgba(226,72,29,.1);color:#4a2c1c}
+section.blk.alt .sim-note b{color:#b53412}
+/* plates, not floating cards */
+.stage,.card,.citizen,.district-panel,.check-box,.preview-card,.swap-box{border-radius:0;
+ background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(200,255,30,.045) 27px 28px)}
+.stage::after,.card::after,.citizen::after{content:"+";position:absolute;top:8px;right:12px;
+ font-family:var(--mono);color:var(--verm);font-size:15px}
+.card{position:relative}
+.stage:hover,.card:hover,.citizen:hover{transform:none;border-color:var(--lime)}
+.stage{border-top:4px solid var(--slate)}
+.stage.s-awakened{border-top-color:var(--lime)}
+.stage.s-sentient{border-top-color:var(--verm)}
+.stage.s-ascendant{border-top-color:var(--gold)}
+.stage h3,.card h3,.district-panel h3,.citizen h3{font-family:var(--serif);font-weight:650;text-transform:none;letter-spacing:0}
+.card li::before{width:14px;height:3px;transform:none;background:var(--verm);margin-top:12px}
+.chip{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));border:0;background:rgba(238,244,223,.07)}
+.chip.on{background:var(--lime)}
+.bar-track{background:repeating-linear-gradient(90deg,#0a120a 0 18px,#0e180c 18px 19px)}
+.faq summary{font-family:var(--serif);font-weight:650;font-size:22px}
+.page-hero h1{font-family:var(--serif);font-weight:600;text-transform:none;letter-spacing:-.01em}
+.doc h2{font-family:var(--serif);font-weight:650;text-transform:none;font-size:32px;border-top:2px solid var(--line2);padding-top:22px}
+table.tbl th{border-bottom:3px solid var(--verm);color:var(--ink)}
+.status-box{border:0;border-left:6px solid var(--verm)}
+footer{background:#04070a;border-top:3px solid var(--lime)}
+.foot-mark{-webkit-text-stroke:1px rgba(200,255,30,.13)}
+@media(max-width:640px){section.blk{padding:72px 0}.sec-num{margin-bottom:8px}}
+.reveal{opacity:1;transform:translateY(14px)}
+.reveal.in{transform:none}

@@ -54,8 +54,8 @@ function glow(color,size,opacity){
  const g=new THREE.BufferGeometry();
  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
  g.setAttribute('color',new THREE.BufferAttribute(col,3));
- const p=new THREE.Points(g,new THREE.PointsMaterial({size:2.3,vertexColors:true,
-  map:GT,transparent:true,opacity:1,depthWrite:false,sizeAttenuation:true,fog:false}));
+ const p=new THREE.Points(g,new THREE.PointsMaterial({size:1.45,vertexColors:true,
+  map:GT,transparent:true,opacity:.88,depthWrite:false,sizeAttenuation:true,fog:false}));
  world.add(p);
  const bloom=glow(0x9fe815,175,0.22);bloom.position.set(2,13,-155);world.add(bloom);
  const moonGlow=glow(0xd8f7a8,44,0.5);moonGlow.position.set(-58,80,-185);world.add(moonGlow);
