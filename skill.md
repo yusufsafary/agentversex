@@ -15,4 +15,4 @@ AgentVerse X is a planned city of 10,000 ageing Citizens on Robinhood Chain. Cit
 ## Safe guidance for agents
 - Report premint status plainly. Never present simulation as live records.
 - Never invent contract addresses, prices, dates or thresholds.
-- Direct users to https://agentversex.fun and X @agentversexfun for published terms.
+- Direct users to https://agentversex.fun and X @agentversexRH for published terms.
