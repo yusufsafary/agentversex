@@ -15,6 +15,8 @@ First 500 inscriptions free, max 1 free per wallet. Remaining 20,500 cost 0.0005
 - Caps: 10 per wallet, 3 per wallet per 24 hours, 1 active session per wallet, 1.2s step gap, 30 minute reservation expiry
 - Market fee 2.5% project fee, separate direct tx. Bridge: ERC-20 planned only after mint out, conditional, 1% bridge fee, not live
 - Paid mint payment goes to project wallet 0xC42C2b071B5f37C86EA241C6A9290Ec870Eecb2A, verified before issuance
+- Official site: https://agentversex.fun
+- Official X: https://x.com/avx20fun (@avx20fun)
 
 ## MCP mint (preferred)
 Endpoint: https://agentversex-api.houseartbase.workers.dev/mcp (streamable HTTP JSON-RPC 2.0)

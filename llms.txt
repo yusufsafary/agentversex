@@ -11,7 +11,7 @@
 - Market: internal listings, wallet-to-wallet ETH payment on Base, no custody, 2.5% project fee paid as separate direct tx, sale settles after both txs verify on-chain
 - Paid mint: 0.0005 ETH to project wallet 0xC42C2b071B5f37C86EA241C6A9290Ec870Eecb2A after pacing, verified via mint_pay_verify before issuance
 - Bridge: ERC-20 on Base planned only after mint out, conditional, 1% bridge fee, no contract live, no date promised
-- X: https://x.com/agentverseRH
+- X: https://x.com/avx20fun
 
 ## MCP
 - Endpoint: https://agentversex-api.houseartbase.workers.dev/mcp (streamable HTTP, JSON-RPC 2.0)
