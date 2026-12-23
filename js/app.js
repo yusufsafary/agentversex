@@ -12,6 +12,28 @@ async function api(path, opts){
 }
 function setText(sel, val){ $$(sel).forEach(el=>el.textContent = val); }
 
+let launchAtMs=Date.UTC(2026,11,23,14,0,0), launchIsOpen=false;
+function fmtCountdown(ms){
+  if(ms<=0) return "Mint is live. First 500 free, max 1 per wallet, then 0.0005 ETH on Base.";
+  const sec=Math.ceil(ms/1000), h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), ss=sec%60;
+  return "Mint opens 23 Dec 2026 at 14:00 UTC · "+h+"h "+String(m).padStart(2,"0")+"m "+String(ss).padStart(2,"0")+"s remaining.";
+}
+function applyLaunch(j){
+  if(j.launch_at_ms) launchAtMs=j.launch_at_ms;
+  launchIsOpen=!!j.mint_open;
+  setText("[data-st=countdown]",fmtCountdown(launchAtMs-Date.now()));
+  setText("[data-st=launchlabel]",launchIsOpen?"Live now":"Opens 14:00 UTC");
+  const mintBtn=$("#mint-btn");
+  if(mintBtn&&!minting){mintBtn.disabled=!launchIsOpen;mintBtn.textContent=launchIsOpen?"Start mint":"Opens 14:00 UTC · Countdown";}
+  const cta=$(".cta-row .btn.lime"); if(cta) cta.textContent=launchIsOpen?"Start mint":"Opens 14:00 UTC · Countdown";
+  const marketOpen=!!j.market_open;
+  ["#list-id","#list-price","#verify-listing","#verify-buyer","#verify-tx","#verify-fee-tx"].forEach(sel=>{const el=$(sel);if(el)el.disabled=!marketOpen;});
+  const listBtn=$("#list-btn"); if(listBtn){listBtn.disabled=!marketOpen;listBtn.textContent=marketOpen?"Sign and list":"Opens 14:00 UTC · Listing closed";}
+  const verifyBtn=$("#verify-btn"); if(verifyBtn){verifyBtn.disabled=!marketOpen;verifyBtn.textContent=marketOpen?"Verify sale":"Opens 14:00 UTC · Verification closed";}
+  if(marketOpen) marketLine("Market is live. Listing and buying are open. Payments settle wallet to wallet in ETH on Base.","ok");
+  setText("#exp-status","Live ledger · Base chain 8453 · "+(launchIsOpen?"mint live":"opens 23 Dec 2026 14:00 UTC"));
+  renderListings();
+}
 async function loadStatus(){
   try{
     const {j} = await api("/api/status");
@@ -39,7 +61,7 @@ async function loadStatus(){
       const n=Math.max(0, Math.min(3000, j.minted_inscriptions-(e-1)*3000));
       el.textContent=fmt(n)+" / 3,000";
     });
-    if(!j.mint_open) setText("[data-st=mintstate]","Mint out. Market and explorer stay open.");
+    applyLaunch(j);
   }catch(e){}
 }
 
@@ -168,9 +190,9 @@ function renderExplorer(){
   let act=[...explorerData.activity].filter(a=>!q || String(a.inscription_id||"")===q || String(a.from_wallet||"").toLowerCase().includes(q) || String(a.to_wallet||"").toLowerCase().includes(q) || String(a.tx_hash||"").toLowerCase().includes(q));
   const actEl=$("#exp-activity");
   if(actEl) actEl.innerHTML=act.length?act.map(a=>
-    '<article class="ledger-row"><div class="ledger-id"><small>Activity</small>#'+esc(a.inscription_id??"—")+'</div>'+
+    '<article class="ledger-row"><div class="ledger-id"><small>Activity</small>#'+esc(a.inscription_id??"-")+'</div>'+
     '<div class="ledger-main"><b>'+esc(a.kind||"sale")+'</b><span>'+esc(short(a.from_wallet||""))+' → '+esc(short(a.to_wallet||""))+(a.tx_hash?'<br><a href="https://basescan.org/tx/'+esc(a.tx_hash)+'" target="_blank" rel="noopener">View Base tx '+esc(String(a.tx_hash).slice(0,12))+'…</a>':"")+'</span></div>'+
-    '<div class="ledger-side"><b>'+(a.price_eth==null?"—":esc(a.price_eth)+" ETH")+'</b><span>Verified</span></div></article>'
+    '<div class="ledger-side"><b>'+(a.price_eth==null?"-":esc(a.price_eth)+" ETH")+'</b><span>Verified</span></div></article>'
   ).join(""):emptyRow("No verified activity yet","Mint, listing, and sale activity will appear here after launch.");
   setText("#count-inscriptions",fmt(explorerData.inscriptions.length));
   setText("#count-holders",fmt(explorerData.holders.length));
@@ -207,11 +229,13 @@ function renderListings(){
     return;
   }
   grid.innerHTML=list.map(l=>{
-    const price=Number(l.price_eth||0), seller=price*0.975, fee=price*0.025;
+    const totalWei=l.price_wei?BigInt(l.price_wei):parseEthWei(l.price_eth);
+    const feeWei=totalWei?totalWei*25n/1000n:0n, sellerWei=totalWei?totalWei-feeWei:0n;
+    const seller=totalWei?formatEthWei(sellerWei):"0", fee=totalWei?formatEthWei(feeWei):"0";
     return '<article class="listing"><div class="listing-top"><div class="listing-number"><small>Inscription</small>#'+esc(l.inscription_id)+'</div><span class="pill lime">Open</span></div>'+
     '<p class="price">'+esc(l.price_eth)+' ETH</p><p class="mut">1,000 AVX20 · Base</p>'+
-    '<div class="listing-meta"><div><small>Seller</small><b class="mono">'+esc(short(l.seller))+'</b></div><div><small>Listing</small><b>#'+esc(l.id)+'</b></div><div><small>Seller receives</small><b>'+seller.toFixed(6)+' ETH</b></div><div><small>Project fee</small><b>'+fee.toFixed(6)+' ETH</b></div></div>'+
-    '<button class="btn" disabled>Opening soon · Buying closed</button></article>';
+    '<div class="listing-meta"><div><small>Seller</small><b class="mono">'+esc(short(l.seller))+'</b></div><div><small>Listing</small><b>#'+esc(l.id)+'</b></div><div><small>Seller receives</small><b>'+esc(seller)+' ETH</b></div><div><small>Project fee</small><b>'+esc(fee)+' ETH</b></div></div>'+
+    (launchIsOpen?'<button class="btn lime" data-buy="'+esc(l.id)+'" data-seller="'+esc(l.seller)+'" data-price="'+esc(l.price_eth)+'" data-price-wei="'+esc(l.price_wei||"")+'">Buy for '+esc(l.price_eth)+' ETH</button>':'<button class="btn" disabled>Opens 14:00 UTC · Buying closed</button>')+'</article>';
   }).join("");
 }
 async function loadMarketActivity(){
@@ -219,7 +243,7 @@ async function loadMarketActivity(){
   const {j}=await api("/api/explorer/activity?limit=20");
   const act=(j.activity||[]).filter(a=>a.price_eth!=null || a.kind==="sale");
   el.innerHTML=act.length?act.map(a=>
-    '<article class="ledger-row"><div class="ledger-id"><small>Sale</small>#'+esc(a.inscription_id??"—")+'</div><div class="ledger-main"><b>'+esc(short(a.from_wallet||""))+' → '+esc(short(a.to_wallet||""))+'</b><span>Verified on Base'+(a.tx_hash?' · <a href="https://basescan.org/tx/'+esc(a.tx_hash)+'" target="_blank" rel="noopener">Basescan</a>':"")+'</span></div><div class="ledger-side"><b>'+esc(a.price_eth)+' ETH</b><span>Settled</span></div></article>'
+    '<article class="ledger-row"><div class="ledger-id"><small>Sale</small>#'+esc(a.inscription_id??"-")+'</div><div class="ledger-main"><b>'+esc(short(a.from_wallet||""))+' → '+esc(short(a.to_wallet||""))+'</b><span>Verified on Base'+(a.tx_hash?' · <a href="https://basescan.org/tx/'+esc(a.tx_hash)+'" target="_blank" rel="noopener">Basescan</a>':"")+'</span></div><div class="ledger-side"><b>'+esc(a.price_eth)+' ETH</b><span>Settled</span></div></article>'
   ).join(""):emptyRow("No verified sales yet","Sales appear here only after seller payment and project fee verify on Base.");
 }
 async function loadListings(){
@@ -239,11 +263,23 @@ async function ensureBase(){
   }
   return accounts[0];
 }
+function parseEthWei(value){
+  const raw=String(value??"").trim();
+  if(!/^(0|[1-9]\d*)(\.\d{1,18})?$/.test(raw)) return null;
+  const parts=raw.split("."), whole=parts[0], frac=parts[1]||"";
+  const wei=BigInt(whole)*1000000000000000000n+BigInt((frac+"000000000000000000").slice(0,18));
+  return wei>0n?wei:null;
+}
+function formatEthWei(wei){
+  const whole=wei/1000000000000000000n, frac=(wei%1000000000000000000n).toString().padStart(18,"0").replace(/0+$/,"");
+  return whole.toString()+(frac?"."+frac:"");
+}
 async function buyListing(btn){
   btn.disabled=true;
   try{
     const buyer=await ensureBase();
-    const totalWei=BigInt(Math.round(Number(btn.dataset.price)*1e9))*1000000000n;
+    const totalWei=btn.dataset.priceWei?BigInt(btn.dataset.priceWei):parseEthWei(btn.dataset.price);
+    if(!totalWei) throw new Error("Listing price is invalid.");
     const feeWei=totalWei*25n/1000n;
     const sellerWei=totalWei-feeWei;
     marketLine("Confirm seller payment in your wallet: 97.5% of "+btn.dataset.price+" ETH on Base, direct to seller. No custody.");
@@ -262,8 +298,8 @@ async function buyListing(btn){
   finally{ btn.disabled=false; }
 }
 async function listInscription(){
-  const id=Number($("#list-id").value), price=Number($("#list-price").value);
-  if(!id||!(price>0)){ marketLine("Enter inscription number and a positive ETH price.","bad"); return; }
+  const id=Number($("#list-id").value), priceWei=parseEthWei($("#list-price").value), price=priceWei?formatEthWei(priceWei):"";
+  if(!id||!priceWei){ marketLine("Enter inscription number and a positive ETH price.","bad"); return; }
   try{
     const seller=await ensureBase();
     const message="AgentVerseX list inscription #"+id+" for "+price+" ETH on Base. Seller "+seller.toLowerCase()+".";
@@ -292,6 +328,9 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(!/^0x[0-9a-fA-F]{64}$/.test(tx)){ mintLine("Paste a valid Base transaction hash.","bad"); return; }
     await verifyMintPayment(paySession, tx);
   });
+  $("#listing-grid")?.addEventListener("click",e=>{const btn=e.target.closest("[data-buy]");if(btn)buyListing(btn);});
+  setInterval(()=>{setText("[data-st=countdown]",fmtCountdown(launchAtMs-Date.now()));if(!launchIsOpen&&Date.now()>=launchAtMs){loadStatus();loadListings();}},1000);
+  setInterval(loadStatus,30000);
   $("#list-btn")?.addEventListener("click",listInscription);
   $("#verify-btn")?.addEventListener("click",manualVerify);
   ["#exp-search-input","#exp-epoch","#exp-sort"].forEach(sel=>$(sel)?.addEventListener("input",renderExplorer));
@@ -301,9 +340,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   }));
   ["#market-search","#market-sort"].forEach(sel=>$(sel)?.addEventListener("input",renderListings));
   $("#list-price")?.addEventListener("input",e=>{
-    const price=Math.max(0,Number(e.target.value)||0);
-    setText("#fee-seller",(price*0.975).toFixed(6)+" ETH");
-    setText("#fee-project",(price*0.025).toFixed(6)+" ETH");
+    const totalWei=parseEthWei(e.target.value), feeWei=totalWei?totalWei*25n/1000n:0n;
+    setText("#fee-seller",totalWei?formatEthWei(totalWei-feeWei)+" ETH":"0 ETH");
+    setText("#fee-project",totalWei?formatEthWei(feeWei)+" ETH":"0 ETH");
   });
   $$("table").forEach(table=>{
     const heads=$$("thead th",table).map(th=>th.textContent.trim());
