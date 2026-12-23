@@ -1,4 +1,9 @@
-const API = "https://agentversex-api.houseartbase.workers.dev";
+const API_ENDPOINTS = [
+  "https://api.agentversex.fun",
+  "https://agentversex-api.pages.dev",
+  "https://agentversex-api.houseartbase.workers.dev"
+];
+let API = API_ENDPOINTS[0];
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const fmt = n => Number(n||0).toLocaleString("en-US");
@@ -6,13 +11,25 @@ const short = w => w ? w.slice(0,6)+"…"+w.slice(-4) : "";
 const esc = v => String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const when = ts => ts ? new Date(ts).toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"UTC"})+" UTC" : "";
 async function api(path, opts){
-  const r = await fetch(API+path, opts);
-  const j = await r.json().catch(()=>({ok:false,message:"Bad response from API."}));
-  return {status:r.status, j};
+  const starts = [API, ...API_ENDPOINTS.filter(x=>x!==API)];
+  let lastError = null;
+  for(const base of starts){
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(), 7000);
+    try{
+      const r = await fetch(base+path, {...(opts||{}), signal:controller.signal, cache:"no-store"});
+      const j = await r.json().catch(()=>({ok:false,message:"Bad response from API."}));
+      if(r.status >= 500 && !j.ok) throw new Error(j.message || ("API HTTP "+r.status));
+      API = base;
+      return {status:r.status, j};
+    }catch(e){ lastError = e; }
+    finally{ clearTimeout(timer); }
+  }
+  throw lastError || new Error("API unavailable");
 }
 function setText(sel, val){ $$(sel).forEach(el=>el.textContent = val); }
 
-let launchAtMs=Date.UTC(2026,11,23,14,0,0), launchIsOpen=false;
+let launchAtMs=Date.UTC(2026,11,23,14,0,0), launchIsOpen=Date.now()>=launchAtMs, statusLoaded=false;
 function fmtCountdown(ms){
   if(ms<=0) return "Mint is live. First 500 free, max 1 per wallet, then 0.0005 ETH on Base.";
   const sec=Math.ceil(ms/1000), h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), ss=sec%60;
@@ -24,8 +41,8 @@ function applyLaunch(j){
   setText("[data-st=countdown]",fmtCountdown(launchAtMs-Date.now()));
   setText("[data-st=launchlabel]",launchIsOpen?"Live now":"Opens 14:00 UTC");
   const mintBtn=$("#mint-btn");
-  if(mintBtn&&!minting){mintBtn.disabled=!launchIsOpen;mintBtn.textContent=launchIsOpen?"Start mint":"Opens 14:00 UTC · Countdown";}
-  const cta=$(".cta-row .btn.lime"); if(cta) cta.textContent=launchIsOpen?"Start mint":"Opens 14:00 UTC · Countdown";
+  if(mintBtn&&!minting){mintBtn.disabled=!launchIsOpen;mintBtn.textContent=launchIsOpen?"Mint now":"Opens 14:00 UTC · Countdown";}
+  const cta=$(".cta-row .btn.lime"); if(cta) cta.textContent=launchIsOpen?"Mint now":"Opens 14:00 UTC · Countdown";
   const marketOpen=!!j.market_open;
   ["#list-id","#list-price","#verify-listing","#verify-buyer","#verify-tx","#verify-fee-tx"].forEach(sel=>{const el=$(sel);if(el)el.disabled=!marketOpen;});
   const listBtn=$("#list-btn"); if(listBtn){listBtn.disabled=!marketOpen;listBtn.textContent=marketOpen?"Sign and list":"Opens 14:00 UTC · Listing closed";}
@@ -37,7 +54,8 @@ function applyLaunch(j){
 async function loadStatus(){
   try{
     const {j} = await api("/api/status");
-    if(!j.ok) return;
+    if(!j.ok) throw new Error(j.message || "Status unavailable");
+    statusLoaded=true;
     setText("[data-st=minted]", fmt(j.minted_inscriptions));
     setText("[data-st=amount]", fmt(j.minted_amount)+" AVX20");
     setText("[data-st=epoch]", j.epoch+" / 7");
@@ -62,7 +80,21 @@ async function loadStatus(){
       el.textContent=fmt(n)+" / 3,000";
     });
     applyLaunch(j);
-  }catch(e){}
+  }catch(e){
+    launchIsOpen = Date.now() >= launchAtMs;
+    setText("[data-st=percent]", "Ledger API reconnecting");
+    setText("[data-st=countdown]", launchIsOpen ? "Mint is live. Ledger API reconnecting, retrying automatically." : fmtCountdown(launchAtMs-Date.now()));
+    setText("[data-st=launchlabel]", launchIsOpen ? "Live now · reconnecting" : "Opens 14:00 UTC");
+    const mintBtn=$("#mint-btn");
+    if(mintBtn&&!minting){mintBtn.disabled=!launchIsOpen;mintBtn.textContent=launchIsOpen?"Mint now":"Opens 14:00 UTC · Countdown";}
+    const cta=$(".cta-row .btn.lime"); if(cta) cta.textContent=launchIsOpen?"Mint now":"Opens 14:00 UTC · Countdown";
+    if(!statusLoaded){
+      setText("[data-st=minted]","Retry");
+      setText("[data-st=freeremaining]","Retry");
+      setText("[data-st=epoch]","Retry");
+      setText("[data-st=pacing]","Retry");
+    }
+  }
 }
 
 // Browser mint: sequential pacing steps, auto-advanced with server gap honored.
@@ -113,7 +145,7 @@ async function runMint(){
       mintLine("Step "+j.steps_done+" of "+j.steps_required+" done. "+j.remaining_steps+" steps remain.");
     }
   }catch(e){ mintLine("Network error. Your session stays reserved for 30 minutes; press mint again to resume.","bad"); }
-  finally{ minting=false; btn.disabled=false; btn.textContent="Start mint"; }
+  finally{ minting=false; btn.disabled=false; btn.textContent="Mint now"; }
 }
 
 let paySession=null;
@@ -318,6 +350,15 @@ async function manualVerify(){
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
+  if(launchIsOpen){
+    setText("[data-st=countdown]","Mint is live. First 500 free, max 1 per wallet, then 0.0005 ETH on Base.");
+    setText("[data-st=launchlabel]","Live now");
+    const mintBtn=$("#mint-btn"); if(mintBtn){mintBtn.disabled=false;mintBtn.textContent="Mint now";}
+    const cta=$(".cta-row .btn.lime"); if(cta) cta.textContent="Mint now";
+    ["#list-id","#list-price","#verify-listing","#verify-buyer","#verify-tx","#verify-fee-tx"].forEach(sel=>{const el=$(sel);if(el)el.disabled=false;});
+    const listBtn=$("#list-btn"); if(listBtn){listBtn.disabled=false;listBtn.textContent="Sign and list";}
+    const verifyBtn=$("#verify-btn"); if(verifyBtn){verifyBtn.disabled=false;verifyBtn.textContent="Verify sale";}
+  }
   loadStatus(); loadRecent(); loadExplorer(); loadListings();
   const saved=localStorage.getItem("avx20_wallet");
   if(saved && $("#wallet")) $("#wallet").value=saved;
@@ -330,7 +371,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
   $("#listing-grid")?.addEventListener("click",e=>{const btn=e.target.closest("[data-buy]");if(btn)buyListing(btn);});
   setInterval(()=>{setText("[data-st=countdown]",fmtCountdown(launchAtMs-Date.now()));if(!launchIsOpen&&Date.now()>=launchAtMs){loadStatus();loadListings();}},1000);
-  setInterval(loadStatus,30000);
+  setInterval(loadStatus,5000);
   $("#list-btn")?.addEventListener("click",listInscription);
   $("#verify-btn")?.addEventListener("click",manualVerify);
   ["#exp-search-input","#exp-epoch","#exp-sort"].forEach(sel=>$(sel)?.addEventListener("input",renderExplorer));

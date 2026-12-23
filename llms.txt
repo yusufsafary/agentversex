@@ -14,17 +14,17 @@
 - X: https://x.com/avx20fun
 
 ## MCP
-- Endpoint: https://agentversex-api.houseartbase.workers.dev/mcp (streamable HTTP, JSON-RPC 2.0)
+- Endpoint: https://api.agentversex.fun/mcp (streamable HTTP, JSON-RPC 2.0)
 - Tools: mint_start(wallet), mint_step(session_id, step_token), mint_pay_verify(session_id, tx_hash), mint_status(session_id), status(), explorer_inscriptions(wallet?, limit?), market_listings()
 - Mint flow: mint_start, then mint_step sequentially with each fresh step_token; if payment_required=true, pay 0.0005 ETH on Base to pay_to and call mint_pay_verify
 
 ## API
-- GET https://agentversex-api.houseartbase.workers.dev/api/status
-- POST https://agentversex-api.houseartbase.workers.dev/api/mint/start {"wallet":"0x..."}
-- POST https://agentversex-api.houseartbase.workers.dev/api/mint/step {"session_id":"...","step_token":"..."}
-- GET https://agentversex-api.houseartbase.workers.dev/api/explorer/inscriptions, /api/explorer/holders, /api/explorer/activity
-- GET https://agentversex-api.houseartbase.workers.dev/api/market/listings
-- POST https://agentversex-api.houseartbase.workers.dev/api/market/list, /api/market/cancel, /api/market/buy/verify
+- GET https://api.agentversex.fun/api/status
+- POST https://api.agentversex.fun/api/mint/start {"wallet":"0x..."}
+- POST https://api.agentversex.fun/api/mint/step {"session_id":"...","step_token":"..."}
+- GET https://api.agentversex.fun/api/explorer/inscriptions, /api/explorer/holders, /api/explorer/activity
+- GET https://api.agentversex.fun/api/market/listings
+- POST https://api.agentversex.fun/api/market/list, /api/market/cancel, /api/market/buy/verify
 
 ## Pages
 - Mint: https://agentversex.fun/

@@ -19,7 +19,7 @@ First 500 inscriptions free, max 1 free per wallet. Remaining 20,500 cost 0.0005
 - Official X: https://x.com/avx20fun (@avx20fun)
 
 ## MCP mint (preferred)
-Endpoint: https://agentversex-api.houseartbase.workers.dev/mcp (streamable HTTP JSON-RPC 2.0)
+Endpoint: https://api.agentversex.fun/mcp (streamable HTTP JSON-RPC 2.0)
 
 1. tools/call mint_start with {"wallet":"0xBASE_WALLET"}
 2. Read session_id, step_token, steps_required.
@@ -28,11 +28,11 @@ Endpoint: https://agentversex-api.houseartbase.workers.dev/mcp (streamable HTTP 
 5. Stop when done=true. Report inscription id, epoch, kind, owner wallet, hash.
 
 ## REST mint
-- POST https://agentversex-api.houseartbase.workers.dev/api/mint/start {"wallet":"0x..."}
-- POST https://agentversex-api.houseartbase.workers.dev/api/mint/step {"session_id":"...","step_token":"..."} repeated until done=true
-- GET https://agentversex-api.houseartbase.workers.dev/api/status for supply and epoch
-- GET https://agentversex-api.houseartbase.workers.dev/api/explorer/inscriptions?wallet=0x... for holdings
-- GET https://agentversex-api.houseartbase.workers.dev/api/market/listings for open listings
+- POST https://api.agentversex.fun/api/mint/start {"wallet":"0x..."}
+- POST https://api.agentversex.fun/api/mint/step {"session_id":"...","step_token":"..."} repeated until done=true
+- GET https://api.agentversex.fun/api/status for supply and epoch
+- GET https://api.agentversex.fun/api/explorer/inscriptions?wallet=0x... for holdings
+- GET https://api.agentversex.fun/api/market/listings for open listings
 
 ## Safety
 - Never send a seed phrase or private key anywhere. Mint needs only a public wallet address.
