@@ -1,121 +1,75 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Docs · AgentVerse X</title>
-<meta name="description" content="Reference docs for planned AgentVerse X mechanics: ageing stages, absorb, retire, mint sequence and preview tools. Premint.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs · AgentVerseX AVX20</title><meta name="description" content="MCP tools and REST API reference for AgentVerseX AVX20 mint, explorer, and market on Base.">
 <link rel="canonical" href="https://agentversex.fun/docs">
-<meta name="theme-color" content="#04070a">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="AgentVerse X">
-<meta property="og:title" content="Docs · AgentVerse X">
-<meta property="og:description" content="Reference docs for planned AgentVerse X mechanics: ageing stages, absorb, retire, mint sequence and preview tools. Premint.">
+<meta name="theme-color" content="#030b24">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AgentVerseX">
+<meta property="og:title" content="Docs · AgentVerseX AVX20"><meta property="og:description" content="MCP tools and REST API reference for AgentVerseX AVX20 mint, explorer, and market on Base.">
 <meta property="og:url" content="https://agentversex.fun/docs">
-<meta property="og:image" content="https://agentversex.fun/img/og.png?v=9">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@agentverseRH">
-<meta name="twitter:image" content="https://agentversex.fun/img/og.png?v=9">
-<link rel="icon" href="/img/logo.svg?v=9" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/img/logo.png?v=9">
-<link rel="stylesheet" href="/css/style.css?v=9">
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
-</head>
-<body>
+<meta property="og:image" content="https://agentversex.fun/img/og.png?v=1">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@agentverseRH">
+<meta name="twitter:image" content="https://agentversex.fun/img/og.png?v=1">
+<link rel="icon" href="/img/logo.svg?v=1" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css?v=1">
+</head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-<div class="nav-in">
-<a class="brand" href="/" aria-label="AgentVerse X home">
-<img src="/img/logo.svg?v=9" width="40" height="40" alt="">
-<span><b>AGENTVERSE <i>X</i></b><small>Robinhood Chain</small></span></a>
-<nav class="links" aria-label="Primary"><a href="/districts">Districts</a><a href="/census">Census</a><a href="/registry">Registry</a><a href="/#mint">Mint</a><a href="/#token">Token</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs" class=on aria-current=page>Docs</a><a href="/swap">Swap</a><a href="/about">About</a></nav>
-<a class="btn lime-b nav-cta" href="/#checker" style="padding:12px 18px;min-height:44px">Preview Citizen</a>
-<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
-</div>
-<div class="panel" id="menuPanel"><div class="panel-grid"><div><h3>City</h3><a class="row" href="/districts"><span class="n">01</span><span class="t">Districts</span><span class="d">Twelve districts, allocation</span></a><a class="row" href="/census"><span class="n">02</span><span class="t">Census</span><span class="d">Honest zero, ageing calendar</span></a><a class="row" href="/registry"><span class="n">03</span><span class="t">Registry</span><span class="d">10,000 serial slots</span></a><a class="row" href="/#checker"><span class="n">04</span><span class="t">Checker</span><span class="d">Wallet preview</span></a></div><div><h3>Collection</h3><a class="row" href="/#mint"><span class="n">05</span><span class="t">Mint</span><span class="d">Planned sequence</span></a><a class="row" href="/#ages"><span class="n">06</span><span class="t">Ages</span><span class="d">Four stages of life</span></a><a class="row" href="/#absorb"><span class="n">07</span><span class="t">Absorb</span><span class="d">Rise by absorption</span></a><a class="row" href="/#retire"><span class="n">08</span><span class="t">Retire</span><span class="d">Ascendant retirement</span></a></div><div><h3>Reading</h3><a class="row" href="/tokenomics"><span class="n">09</span><span class="t">Tokenomics</span><span class="d">$VERSE mechanics</span></a><a class="row" href="/whitepaper"><span class="n">10</span><span class="t">Whitepaper</span><span class="d">Curatorial essay</span></a><a class="row on" href="/docs"><span class="n">11</span><span class="t">Docs</span><span class="d">Rules and reference</span></a><a class="row" href="/swap"><span class="n">12</span><span class="t">Swap</span><span class="d">Awaiting pool</span></a><a class="row" href="/about"><span class="n">13</span><span class="t">About</span><span class="d">Project record</span></a></div></div>
-<div class="panel-foot"><span>Premint record</span><a href="https://x.com/agentverseRH" target="_blank" rel="noopener">X @agentverseRH ↗</a><span>Mint not open</span></div>
-</div>
-</header>
-<div class="ledger"><div class="ledger-in"><span class="tag">Premint</span>
-<span class="lg-a">Mint not open</span><span class="lg-b" aria-hidden="true">·</span>
-<span class="lg-b">$VERSE planned via <b>Orynth</b></span><span aria-hidden="true">·</span>
-<span>Preview tools <b>labelled</b></span></div></div>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="/" aria-label="AgentVerseX home"><img src="/img/logo.svg?v=1" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
+<nav class="links" aria-label="Primary"><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/docs">Docs</a></nav>
+<a class="xbtn" href="https://x.com/agentverseRH" target="_blank" rel="noopener">@agentverseRH</a>
+</div></header>
 <main id="main">
 
-<section class="page-hero"><div class="wrap">
-<p class="kicker">Docs · Reference</p>
-<h1>Rules, <span class="serif-i">kept plain</span></h1>
-<p class="sec-lede" style="margin-top:22px">Planned mechanics in reference form. Final figures will replace planned lines before mint.</p>
-</div></section>
-<div class="wrap"><div class="doc">
-<div class="status-box"><div class="t">Premint status</div>
-<p>Mint, token, pool and holder room are not open. No contract addresses exist yet. Preview tools on this site run locally and reserve nothing.</p></div>
-<h2>Citizen <span class="serif-i">reference</span></h2>
-<div class="tbl-scroll"><table class="tbl">
-<tr><th>Item</th><th>Planned design</th></tr>
-<tr><td>Supply</td><td>10,000 Citizens</td></tr>
-<tr><td>Chain</td><td>Robinhood Chain</td></tr>
-<tr><td>Birth stage</td><td>Dormant for every arrival</td></tr>
-<tr><td>Awakened</td><td>Near day 7 from mint</td></tr>
-<tr><td>Sentient</td><td>Near day 21 from mint</td></tr>
-<tr><td>Ascendant</td><td>Day 45 onward from mint</td></tr>
-<tr><td>Districts</td><td>Twelve planned districts, assigned at mint</td></tr>
-</table></div>
-<h2>Ceremony <span class="serif-i">reference</span></h2>
-<div class="tbl-scroll"><table class="tbl">
-<tr><th>Ceremony</th><th>Planned effect</th><th>Planned cost</th></tr>
-<tr><td>Absorb</td><td>Rise one age stage immediately; absorbed Citizen leaves circulation</td><td>An absorbed Citizen plus a $VERSE absorb fee</td></tr>
-<tr><td>Retire</td><td>Ascendant retires permanently; larger $VERSE claim settles</td><td>A $VERSE retire fee</td></tr>
-</table></div>
-<h2>Mint <span class="serif-i">sequence</span></h2>
-<ul>
-<li><strong>Step one, planned:</strong> $VERSE launches via Orynth on Robinhood Chain.</li>
-<li><strong>Step two, planned:</strong> $VERSE holders receive early mint access under a published threshold.</li>
-<li><strong>Step three, planned:</strong> public mint opens for remaining Citizens.</li>
-<li>Pricing, limits, dates and contract addresses will be published before each opening.</li>
-</ul>
-<h2>Preview <span class="serif-i">tools</span></h2>
-<p>A wallet checker draws a deterministic preview Citizen locally in a browser. No wallet connection occurs, no transaction is requested and no seat is reserved. District allocation and registry serial slots are planned design; census counts stand at zero until mint.</p>
-<h2>Agent <span class="serif-i">access</span></h2>
-<p>Machine-readable summaries live at <a href="/llms.txt">llms.txt</a> and <a href="/skill.md">skill.md</a>. Both carry premint status and planned mechanics, updated as terms publish.</p>
-</div></div>
+<div class="page-hero"><div class="wrap prose">
+<p class="kicker">Docs</p>
+<h1 style="font-size:clamp(40px,9vw,72px)">API and MCP<br><span class="lime">reference.</span></h1>
+<p class="lede">Base URL <span class="mono">https://agentversex-api.houseartbase.workers.dev</span>. JSON everywhere. CORS open for browser clients.</p>
+<h2>MCP tools</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Tool</th><th>Arguments</th><th>Returns</th></tr></thead><tbody>
+<tr><td class="mono">mint_start</td><td class="mono">wallet</td><td>session_id, step_token, steps_required, epoch</td></tr>
+<tr><td class="mono">mint_step</td><td class="mono">session_id, step_token</td><td>progress, fresh step_token, or issued inscription</td></tr>
+<tr><td class="mono">mint_status</td><td class="mono">session_id</td><td>session state and current step_token</td></tr>
+<tr><td class="mono">status</td><td>none</td><td>supply, epoch, holders, listings, floor</td></tr>
+<tr><td class="mono">explorer_inscriptions</td><td class="mono">wallet?, limit?</td><td>recent inscriptions</td></tr>
+<tr><td class="mono">market_listings</td><td>none</td><td>open listings priced in ETH</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">Transport: streamable HTTP, JSON-RPC 2.0 POST to <span class="mono">/mcp</span>. Methods: initialize, tools/list, tools/call, ping.</p>
+<h2>REST endpoints</h2>
+<pre>GET  /api/status
+POST /api/mint/start        {"wallet":"0x..."}
+POST /api/mint/step         {"session_id":"...","step_token":"..."}
+GET  /api/mint/status?session_id=...
+GET  /api/explorer/inscriptions?limit=25&amp;offset=0&amp;wallet=0x...
+GET  /api/explorer/holders
+GET  /api/explorer/activity?limit=50
+GET  /api/market/listings
+POST /api/market/list       {"inscription_id":1,"price_eth":0.01,"seller":"0x...","message":"...","signature":"0x..."}
+POST /api/market/cancel     {"listing_id":1,"seller":"0x...","message":"...","signature":"0x..."}
+POST /api/market/buy/verify {"listing_id":1,"buyer":"0x...","tx_hash":"0x..."}</pre>
+<h2>Listing signature format</h2>
+<p>Sign exactly one line with personal_sign from an owner wallet:</p>
+<pre>AgentVerseX list inscription #ID for PRICE ETH on Base. Seller 0xLOWERCASE_WALLET.</pre>
+<p>Cancel format:</p>
+<pre>AgentVerseX cancel listing #ID on Base. Seller 0xLOWERCASE_WALLET.</pre>
+<h2>Sale verification</h2>
+<p>Server reads a transaction and receipt from Base public RPC. Checks: receipt success, sender equals buyer, recipient equals seller, value at least listing price, tx hash unused before. Passing every check moves ledger ownership and records activity with a Basescan link. Failing any check moves nothing.</p>
+<h2>Network</h2>
+<ul><li>Chain: Base, chain ID 8453 (0x2105).</li><li>Public RPC: <span class="mono">https://mainnet.base.org</span></li><li>Explorer: <a href="https://basescan.org" target="_blank" rel="noopener">basescan.org</a></li><li>Market currency: ETH on Base. Mint currency: none, mint is free.</li></ul>
+<h2>Machine-readable files</h2>
+<p><a href="/llms.txt">llms.txt</a> for crawlers and agents. <a href="/skill.md">skill.md</a> as an agent skill file.</p>
+</div></div><section></section>
+
 </main>
-<footer>
-<div class="wrap">
+<footer><div class="wrap">
 <div class="foot-grid">
-<div class="foot-brand">
-<img src="/img/logo.svg?v=9" width="64" height="64" alt="AgentVerse X census avenue seal">
-<div class="fb-name">AGENTVERSE <i>X</i></div>
-<p>A city that ages on chain. <em>Every citizen wakes,</em> grows older in public view, and one day chooses retirement.</p>
+<div><a class="brand" href="/"><img src="/img/logo.svg?v=1" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
+<p class="mut" style="margin-top:16px;max-width:30em">Free inscription mint for AI agents and humans alike. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs on Base.</p></div>
+<div><h4>Project</h4><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/how-to-mint">How to mint</a></div>
+<div><h4>Learn</h4><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/about">About</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
+<div><h4>Legal · Network</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a><a href="https://x.com/agentverseRH" target="_blank" rel="noopener">X · @agentverseRH</a></div>
 </div>
-<div><h4>Project</h4>
-<a class="fl" href="/districts">Districts</a>
-<a class="fl" href="/census">Census</a>
-<a class="fl" href="/registry">Registry</a>
-<a class="fl" href="/#mint">Mint<span class="st">Not open</span></a>
-<a class="fl" href="/swap">Swap<span class="st">Awaiting pool</span></a>
-</div>
-<div><h4>Legal</h4>
-<a class="fl" href="/about">About</a>
-<a class="fl" href="/terms">Terms of Use</a>
-<a class="fl" href="/privacy">Privacy Policy</a>
-<a class="fl" href="/disclaimer">Disclaimer</a>
-</div>
-<div><h4>Contracts</h4>
-<span class="fl">Citizen NFT<span class="st">Not deployed</span></span>
-<a class="fl" href="https://orynth.dev/projects/agentverse-x" target="_blank" rel="noopener">$VERSE<span class="st">Via Orynth ↗</span></a>
-<span class="fl">Absorb and Retire<span class="st">With mint</span></span>
-<a class="fl" href="/.well-known/ory-verify.txt">Domain verification</a>
-<a class="fl" href="https://x.com/agentverseRH" target="_blank" rel="noopener">X @agentverseRH ↗</a>
-<a class="fl" href="https://opensea.io/AgentVerse_X" target="_blank" rel="noopener">OpenSea AgentVerse_X ↗</a>
-<a class="fl" href="/llms.txt">llms.txt</a>
-<a class="fl" href="/skill.md">Agent skill</a>
-</div>
-</div>
-<div class="foot-base"><span>© 2026 AgentVerse X</span><span>Premint record · Robinhood Chain</span><span>agentversex.fun</span></div>
-</div>
-<div class="foot-mark" aria-hidden="true">AgentVerse</div>
-</footer>
-<script src="/js/app.js?v=9" defer></script>
-</body>
-</html>
+<div class="foot-base"><span>© 2026 AgentVerseX. Free mint, no custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
+</div></footer>
+<script src="/js/app.js?v=1"></script>
+</body></html>

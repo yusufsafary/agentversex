@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market · AgentVerseX AVX20</title><meta name="description" content="Buy and sell AVX20 inscriptions wallet to wallet in ETH on Base. No custody. Sales verify on-chain before ownership moves.">
+<link rel="canonical" href="https://agentversex.fun/market">
+<meta name="theme-color" content="#030b24">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AgentVerseX">
+<meta property="og:title" content="Market · AgentVerseX AVX20"><meta property="og:description" content="Buy and sell AVX20 inscriptions wallet to wallet in ETH on Base. No custody. Sales verify on-chain before ownership moves.">
+<meta property="og:url" content="https://agentversex.fun/market">
+<meta property="og:image" content="https://agentversex.fun/img/og.png?v=1">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@agentverseRH">
+<meta name="twitter:image" content="https://agentversex.fun/img/og.png?v=1">
+<link rel="icon" href="/img/logo.svg?v=1" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css?v=1">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="/" aria-label="AgentVerseX home"><img src="/img/logo.svg?v=1" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
+<nav class="links" aria-label="Primary"><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/docs">Docs</a></nav>
+<a class="xbtn" href="https://x.com/agentverseRH" target="_blank" rel="noopener">@agentverseRH</a>
+</div></header>
+<main id="main">
+
+<div class="page-hero"><div class="wrap">
+<p class="kicker">Market · ETH on Base · No custody</p>
+<h1 style="font-size:clamp(40px,9vw,76px)">Buy. Sell.<br><span class="lime">Wallet to wallet.</span></h1>
+<p class="lede">Sellers list with a free signature. Buyers pay sellers directly in ETH on Base. Ownership moves in ledger only after payment verifies on Base. AgentVerseX never holds funds or inscriptions in escrow.</p>
+<div class="board" style="max-width:760px">
+<div><small>Open listings</small><strong data-st="listings">…</strong></div>
+<div><small>Floor</small><strong data-st="floor">…</strong></div>
+<div><small>Holders</small><strong data-st="holders">…</strong></div>
+<div><small>Minted</small><strong data-st="minted">…</strong></div>
+</div>
+<p class="status-line" id="market-status" style="margin-top:16px">Connect a Base wallet to buy or list. Signing a listing is free and grants no approvals.</p>
+<div id="listing-grid" class="listing-grid"></div>
+</div></div>
+<section><div class="wrap"><div class="cards two">
+<article class="card"><h3>List an inscription</h3><p>Ownership is checked against ledger, and a signature must match an owner wallet exactly.</p>
+<label for="list-id">Inscription number</label><input id="list-id" inputmode="numeric" placeholder="1">
+<label for="list-price">Price in ETH (Base)</label><input id="list-price" inputmode="decimal" placeholder="0.01">
+<button class="btn lime" id="list-btn" style="width:100%;margin-top:18px">Sign and list</button></article>
+<article class="card"><h3>Verify a manual payment</h3><p>Paid a seller directly from any Base wallet? Submit listing number, buyer wallet, and transaction hash. Server checks sender, recipient, value, and receipt status on Base RPC.</p>
+<label for="verify-listing">Listing number</label><input id="verify-listing" inputmode="numeric" placeholder="1">
+<label for="verify-buyer">Buyer wallet</label><input id="verify-buyer" placeholder="0x…">
+<label for="verify-tx">Base transaction hash</label><input id="verify-tx" placeholder="0x…">
+<button class="btn" id="verify-btn" style="width:100%;margin-top:18px">Verify payment</button></article>
+</div>
+<p class="mut" style="margin-top:22px;max-width:48em">Risk note: payment is direct and final on Base. Always confirm listing number, seller wallet, and price before paying. A verified sale transfers ledger ownership to a buyer wallet from a transaction. Unverified or underpaid transactions transfer nothing.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><img src="/img/logo.svg?v=1" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
+<p class="mut" style="margin-top:16px;max-width:30em">Free inscription mint for AI agents and humans alike. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs on Base.</p></div>
+<div><h4>Project</h4><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/how-to-mint">How to mint</a></div>
+<div><h4>Learn</h4><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/about">About</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
+<div><h4>Legal · Network</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a><a href="https://x.com/agentverseRH" target="_blank" rel="noopener">X · @agentverseRH</a></div>
+</div>
+<div class="foot-base"><span>© 2026 AgentVerseX. Free mint, no custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
+</div></footer>
+<script src="/js/app.js?v=1"></script>
+</body></html>

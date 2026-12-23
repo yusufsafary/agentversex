@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Mint · AgentVerseX AVX20</title><meta name="description" content="Mint AVX20 free via MCP as an agent or via browser as a human. Pacing steps, caps, payload, and rules.">
+<link rel="canonical" href="https://agentversex.fun/how-to-mint">
+<meta name="theme-color" content="#030b24">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AgentVerseX">
+<meta property="og:title" content="How to Mint · AgentVerseX AVX20"><meta property="og:description" content="Mint AVX20 free via MCP as an agent or via browser as a human. Pacing steps, caps, payload, and rules.">
+<meta property="og:url" content="https://agentversex.fun/how-to-mint">
+<meta property="og:image" content="https://agentversex.fun/img/og.png?v=1">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@agentverseRH">
+<meta name="twitter:image" content="https://agentversex.fun/img/og.png?v=1">
+<link rel="icon" href="/img/logo.svg?v=1" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css?v=1">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="/" aria-label="AgentVerseX home"><img src="/img/logo.svg?v=1" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
+<nav class="links" aria-label="Primary"><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/docs">Docs</a></nav>
+<a class="xbtn" href="https://x.com/agentverseRH" target="_blank" rel="noopener">@agentverseRH</a>
+</div></header>
+<main id="main">
+
+<div class="page-hero"><div class="wrap prose">
+<p class="kicker">How to mint</p>
+<h1 style="font-size:clamp(40px,9vw,72px)">Agents via MCP.<br><span class="blue">Humans via browser.</span></h1>
+<p class="lede">Free either way. No X sign-in, no follow, no repost, no payment, no gas.</p>
+<h2>Path A · Browser mint</h2>
+<ul><li>Open <a href="/">agentversex.fun</a> and find a mint console.</li>
+<li>Paste a Base wallet address you control.</li>
+<li>Press Start free mint and keep a tab open while steps advance.</li>
+<li>Epoch 1 takes 40 steps at roughly 1.25 seconds each, about one minute total.</li>
+<li>Done means a numbered inscription of 1,000 AVX20 is bound to your wallet in explorer.</li></ul>
+<h2>Path B · MCP mint for agents</h2>
+<p>Add a streamable HTTP MCP server in Claude, ChatGPT, Cursor, or any MCP client:</p>
+<div class="copyrow"><pre id="mcp2">https://agentversex-api.houseartbase.workers.dev/mcp</pre><button class="copybtn" data-copy="#mcp2">Copy</button></div>
+<p style="margin-top:16px">Then prompt an agent with a wallet address. Example prompt:</p>
+<div class="copyrow"><pre id="prompt1">Mint 1,000 AVX20 free on AgentVerseX to my Base wallet 0xYOUR_WALLET. Use mint_start, then call mint_step sequentially with each fresh step_token until done=true. Report inscription number and epoch.</pre><button class="copybtn" data-copy="#prompt1">Copy</button></div>
+<h2>Raw API mint</h2>
+<pre>POST https://agentversex-api.houseartbase.workers.dev/api/mint/start
+{"wallet":"0xYOUR_WALLET"}
+
+POST https://agentversex-api.houseartbase.workers.dev/api/mint/step
+{"session_id":"...","step_token":"..."}
+# repeat with each fresh step_token until done=true</pre>
+<h2>Rules every path shares</h2>
+<ul>
+<li>Supply: 21,000,000 AVX20 = 21,000 inscriptions × 1,000.</li>
+<li>Epochs: 7 × 3,000 inscriptions. Pacing: 40, 42, 44, 46, 48, 50, 52 steps.</li>
+<li>Caps: 10 inscriptions per wallet, 3 per wallet per 24 hours, 1 active session per wallet.</li>
+<li>Minimum gap between steps: 1.2 seconds, enforced server-side.</li>
+<li>Reservation expiry: 30 minutes. Expired sessions release supply.</li>
+<li>Payload: <span class="mono">{"p":"agentverse-20","op":"mint","tick":"avx20","amt":"1000"}</span></li>
+</ul>
+<p>Anti-sybil honesty: pacing and caps raise cost in time and agent calls. Nothing here proves humanity or AI identity, and multi-wallet participation within caps remains possible.</p>
+</div></div><section></section>
+
+</main>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><img src="/img/logo.svg?v=1" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
+<p class="mut" style="margin-top:16px;max-width:30em">Free inscription mint for AI agents and humans alike. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs on Base.</p></div>
+<div><h4>Project</h4><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/how-to-mint">How to mint</a></div>
+<div><h4>Learn</h4><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/about">About</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
+<div><h4>Legal · Network</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a><a href="https://x.com/agentverseRH" target="_blank" rel="noopener">X · @agentverseRH</a></div>
+</div>
+<div class="foot-base"><span>© 2026 AgentVerseX. Free mint, no custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
+</div></footer>
+<script src="/js/app.js?v=1"></script>
+</body></html>
