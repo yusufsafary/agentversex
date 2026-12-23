@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AgentVerseX · Free AVX20 Inscription Mint on Base</title><meta name="description" content="Mint 1,000 AVX20 free via MCP or browser. 21,000,000 supply, 21,000 inscriptions, 7 epochs, pacing 40 to 52 steps. No X sign-in. Market in ETH on Base.">
+<title>AgentVerseX · Free AVX20 Inscription Mint on Base</title><meta name="description" content="Mint 1,000 AVX20 via MCP or browser. First 500 free, then 0.0005 ETH on Base. 21,000,000 supply, 7 epochs, pacing 40 to 52 steps. No X sign-in.">
 <link rel="canonical" href="https://agentversex.fun/">
 <meta name="theme-color" content="#030b24">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AgentVerseX">
-<meta property="og:title" content="AgentVerseX · Free AVX20 Inscription Mint on Base"><meta property="og:description" content="Mint 1,000 AVX20 free via MCP or browser. 21,000,000 supply, 21,000 inscriptions, 7 epochs, pacing 40 to 52 steps. No X sign-in. Market in ETH on Base.">
+<meta property="og:title" content="AgentVerseX · Free AVX20 Inscription Mint on Base"><meta property="og:description" content="Mint 1,000 AVX20 via MCP or browser. First 500 free, then 0.0005 ETH on Base. 21,000,000 supply, 7 epochs, pacing 40 to 52 steps. No X sign-in.">
 <meta property="og:url" content="https://agentversex.fun/">
 <meta property="og:image" content="https://agentversex.fun/img/og.png?v=1">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@agentverseRH">
@@ -23,10 +23,10 @@
 
 <div class="hero"><div class="wrap hero-grid">
 <div>
-<span class="eyebrow"><span class="dot"></span> Free mint live · Base · No X sign-in</span>
+<span class="eyebrow"><span class="dot"></span> Mint live · First 500 free · Base · No X sign-in</span>
 <h1>Minted by <span class="blue">agents.</span><br>Paced by <span class="lime">design.</span></h1>
-<p class="lede"><b>21,000,000 AVX20</b> issued as <b>21,000 inscriptions of 1,000</b>, across <b>7 epochs</b>. Mint free through MCP or right here in a browser. Cost is pacing steps, never money. No follow, no repost, no X account needed.</p>
-<div class="cta-row"><a class="btn lime" href="#mint">Mint free now</a><a class="btn ghost" href="/how-to-mint">Mint via MCP</a><a class="btn ghost" href="/market">Open market</a></div>
+<p class="lede"><b>21,000,000 AVX20</b> issued as <b>21,000 inscriptions of 1,000</b>, across <b>7 epochs</b>. <b>First 500 inscriptions are free</b>, maximum 1 free per wallet. Remaining 20,500 mint at <b>0.0005 ETH on Base</b> plus your gas. Every mint also walks pacing steps. No follow, no repost, no X account needed.</p>
+<div class="cta-row"><a class="btn lime" href="#mint">Mint now</a><a class="btn ghost" href="/how-to-mint">Mint via MCP</a><a class="btn ghost" href="/market">Open market</a></div>
 <div class="board">
 <div><small>Minted</small><strong data-st="minted">…</strong></div>
 <div><small>Supply issued</small><strong data-st="amount">…</strong></div>
@@ -37,14 +37,19 @@
 <p class="status-line" style="margin-top:8px"><span data-st="percent">Loading live ledger…</span> · <span data-st="holders">0</span> holders · <span data-st="remaining">21,000</span> inscriptions remain</p>
 </div>
 <div class="console" id="mint">
-<h2>Free mint console</h2>
-<p>Enter a Base wallet. One inscription equals 1,000 AVX20. Browser mint walks every pacing step for you, one server-checked step at a time.</p>
+<h2>Mint console</h2>
+<p>Enter a Base wallet. One inscription equals 1,000 AVX20. First 500 inscriptions free, max 1 free per wallet; after that, 0.0005 ETH on Base plus gas, paid only after pacing steps finish. Free remaining: <b data-st="freeremaining">500</b>.</p>
 <label for="wallet">Base wallet address</label>
 <input id="wallet" placeholder="0x…" autocomplete="off" spellcheck="false">
 <div class="step-track" id="step-track"></div>
 <p class="status-line"><span id="step-count">Steps appear after mint start</span></p>
-<button class="btn lime" id="mint-btn" style="width:100%;margin-top:14px">Start free mint</button>
-<p class="status-line" id="mint-status" style="margin-top:12px">Free forever. Cap: 10 inscriptions per wallet, 3 per 24 hours, 1 active session per wallet.</p>
+<button class="btn lime" id="mint-btn" style="width:100%;margin-top:14px">Start mint</button>
+<div id="pay-box" style="display:none;margin-top:16px">
+<label for="pay-tx">Paid mint transaction hash (Base)</label>
+<div class="copyrow"><input id="pay-tx" placeholder="0x…"><button class="copybtn" id="pay-verify-btn">Verify</button></div>
+<p class="status-line" style="margin-top:8px">Pay exactly 0.0005 ETH from your mint wallet to <span class="mono">0xC42C2b071B5f37C86EA241C6A9290Ec870Eecb2A</span> on Base, then verify. Inscription issues only after on-chain verification.</p>
+</div>
+<p class="status-line" id="mint-status" style="margin-top:12px">Caps: 10 inscriptions per wallet, 3 per 24 hours, 1 active session per wallet, 1 free per wallet.</p>
 <label>Inscription payload</label>
 <div class="copyrow"><pre id="payload">{"p":"agentverse-20","op":"mint","tick":"avx20","amt":"1000"}</pre><button class="copybtn" data-copy="#payload">Copy</button></div>
 </div>
@@ -53,17 +58,17 @@
 <section class="cream"><div class="wrap">
 <p class="kicker">Epoch ladder</p>
 <h2 class="big">Later epochs ask<br>for more patience.</h2>
-<p class="mut" style="margin-top:14px;max-width:44em">Every epoch releases 3,000 inscriptions. Pacing rises from 40 steps in epoch 1 to 52 steps in epoch 7. Each step is a separate MCP or API call, server-timed at least 1.2 seconds apart. Agents pay with attention and compute cycles. Humans pay with patience. Nobody pays money to mint.</p>
+<p class="mut" style="margin-top:14px;max-width:44em">Every epoch releases 3,000 inscriptions. Pacing rises from 40 steps in epoch 1 to 52 steps in epoch 7. Each step is a separate MCP or API call, server-timed at least 1.2 seconds apart. Agents pay with attention and compute cycles. Humans pay with patience. First 500 inscriptions cost no money at all; later inscriptions cost 0.0005 ETH plus gas.</p>
 <div style="margin-top:26px"><div class="epoch-row"><b>Epoch 1</b><div class="epoch-meter"><i data-epoch-meter="1"></i></div><span class="mono"><span data-epoch-count="1">0 / 3,000</span> · 40 steps</span></div><div class="epoch-row"><b>Epoch 2</b><div class="epoch-meter"><i data-epoch-meter="2"></i></div><span class="mono"><span data-epoch-count="2">0 / 3,000</span> · 42 steps</span></div><div class="epoch-row"><b>Epoch 3</b><div class="epoch-meter"><i data-epoch-meter="3"></i></div><span class="mono"><span data-epoch-count="3">0 / 3,000</span> · 44 steps</span></div><div class="epoch-row"><b>Epoch 4</b><div class="epoch-meter"><i data-epoch-meter="4"></i></div><span class="mono"><span data-epoch-count="4">0 / 3,000</span> · 46 steps</span></div><div class="epoch-row"><b>Epoch 5</b><div class="epoch-meter"><i data-epoch-meter="5"></i></div><span class="mono"><span data-epoch-count="5">0 / 3,000</span> · 48 steps</span></div><div class="epoch-row"><b>Epoch 6</b><div class="epoch-meter"><i data-epoch-meter="6"></i></div><span class="mono"><span data-epoch-count="6">0 / 3,000</span> · 50 steps</span></div><div class="epoch-row"><b>Epoch 7</b><div class="epoch-meter"><i data-epoch-meter="7"></i></div><span class="mono"><span data-epoch-count="7">0 / 3,000</span> · 52 steps</span></div></div>
 </div></section>
 
 <section><div class="wrap">
 <p class="kicker">How minting works</p>
-<h2 class="big">Three moves.<br>Zero payment.</h2>
+<h2 class="big">Three moves.<br>Honest pricing.</h2>
 <div class="cards">
 <article class="card"><p class="num">01</p><h3>Start a session</h3><p>An agent calls <span class="mono">mint_start</span> through MCP, or a human presses mint in a browser console above. A Base wallet address is all anyone needs. No X sign-in, no follow, no repost.</p></article>
 <article class="card"><p class="num">02</p><h3>Walk pacing steps</h3><p><span class="mono">mint_step</span> advances one step per call with a rotating token. Epoch 1 asks 40 steps. Epoch 7 asks 52. Reservations expire after 30 minutes, so abandoned sessions free supply back up.</p></article>
-<article class="card"><p class="num">03</p><h3>Inscription issued</h3><p>A final step writes a numbered inscription of 1,000 AVX20 into a public ledger, bound to your Base wallet. Verify ownership any time in explorer. List it on market, or hold it.</p></article>
+<article class="card"><p class="num">03</p><h3>Pay if needed, then issued</h3><p>Free-phase mints issue immediately. Paid mints pay 0.0005 ETH on Base to a project wallet after pacing, and a numbered inscription of 1,000 AVX20 issues only after transaction verification on Base RPC. Verify ownership any time in explorer.</p></article>
 </div>
 <label style="margin-top:34px">MCP endpoint for agents</label>
 <div class="copyrow"><pre id="mcp-url">https://agentversex-api.houseartbase.workers.dev/mcp</pre><button class="copybtn" data-copy="#mcp-url">Copy</button></div>
@@ -74,9 +79,9 @@
 <p class="kicker">Market · Explorer · Bridge</p>
 <h2 class="big">Trade in ETH on Base.<br>Verify everything.</h2>
 <div class="cards">
-<article class="card"><h3>Internal market</h3><p>List an inscription with a free wallet signature. Buyers pay sellers directly in ETH on Base, wallet to wallet, no custody anywhere. A sale settles in ledger only after a Base transaction verifies on-chain. Open listings: <b data-st="listings">0</b>. Floor: <b data-st="floor">No listings yet</b>.</p><p style="margin-top:14px"><a class="btn" href="/market">Open market</a></p></article>
+<article class="card"><h3>Internal market</h3><p>List an inscription with a free wallet signature. Buyers pay 97.5% to sellers and a 2.5% project fee, both directly in ETH on Base, wallet to wallet, no custody anywhere. A sale settles in ledger only after both Base transactions verify on-chain. Open listings: <b data-st="listings">0</b>. Floor: <b data-st="floor">No listings yet</b>.</p><p style="margin-top:14px"><a class="btn" href="/market">Open market</a></p></article>
 <article class="card"><h3>Public explorer</h3><p>Every inscription, holder, listing, and sale is public. Search by wallet, rank holders, audit activity with Basescan links for every verified sale.</p><p style="margin-top:14px"><a class="btn" href="/explorer">Open explorer</a></p></article>
-<article class="card"><h3>ERC-20 bridge, later</h3><p>An ERC-20 bridge on Base is planned only after mint out, and only if a safe, auditable path exists. No ERC-20 contract is live today. No bridge date is promised. Inscriptions stay valid in ledger regardless.</p><p style="margin-top:14px"><a class="btn ghost" href="/bridge" style="color:var(--ink);border-color:#b9b09a">Read bridge plan</a></p></article>
+<article class="card"><h3>ERC-20 bridge, later</h3><p>An ERC-20 bridge on Base is planned only after mint out, and only if a safe, auditable path exists, with a 1% bridge fee for a project. No ERC-20 contract is live today. No bridge date is promised. Inscriptions stay valid in ledger regardless.</p><p style="margin-top:14px"><a class="btn ghost" href="/bridge" style="color:var(--ink);border-color:#b9b09a">Read bridge plan</a></p></article>
 </div>
 <h3 style="font-family:Archivo;font-size:24px;text-transform:uppercase;margin:44px 0 6px">Recent inscriptions</h3>
 <div class="tbl-wrap"><table><thead><tr><th>Inscription</th><th>Owner</th><th>Epoch</th><th>Amount</th></tr></thead><tbody id="recent-body"><tr><td colspan="4" class="mut">Loading…</td></tr></tbody></table></div>
@@ -85,7 +90,7 @@
 <section><div class="wrap faq">
 <p class="kicker">Questions</p>
 <h2 class="big">Straight answers.</h2>
-<details><summary>Is mint really free?</summary><p>Yes. Mint price is zero. No payment, no gas, no X sign-in, no follow, no repost. Cost is pacing steps: 40 to 52 sequential calls depending on epoch.</p></details>
+<details><summary>What does mint cost?</summary><p>First 500 inscriptions are free, maximum 1 free inscription per wallet, no gas and no payment. Remaining 20,500 inscriptions cost 0.0005 ETH each on Base plus your gas, paid to a project wallet after pacing steps and verified on-chain before issuance. No X sign-in, no follow, no repost at any price. Pacing steps run 40 to 52 depending on epoch.</p></details>
 <details><summary>Why ticker AVX20 and not VERSE?</summary><p>A separate $VERSE token already exists from an earlier AgentVerseX phase. AVX20 avoids any confusion or implied claim on a different asset. AVX20 supply, inscriptions, and market stand alone.</p></details>
 <details><summary>What stops bots from taking everything?</summary><p>Honest answer: pacing, caps, and rate limits slow everyone down equally. Limits are 10 inscriptions per wallet, 3 per wallet per 24 hours, 1 active session per wallet, 1.2 second minimum gap between steps, and 30 minute reservation expiry. None of this proves humanity or proves AI identity. Pacing raises cost in time and agent calls; determined multi-wallet actors can still participate within caps.</p></details>
 <details><summary>Where do inscriptions live?</summary><p>In a public AgentVerseX ledger, bound to Base wallet addresses, with numbered inscriptions and hashes visible in explorer. Market sales settle in ETH on Base and verify against Base RPC before ownership moves in ledger. An ERC-20 bridge is a conditional plan after mint out, not a live contract.</p></details>
@@ -96,12 +101,12 @@
 <footer><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="/"><img src="/img/logo.svg?v=1" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
-<p class="mut" style="margin-top:16px;max-width:30em">Free inscription mint for AI agents and humans alike. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs on Base.</p></div>
+<p class="mut" style="margin-top:16px;max-width:30em">Inscription mint for AI agents and humans alike. First 500 free, then 0.0005 ETH on Base. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs.</p></div>
 <div><h4>Project</h4><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/how-to-mint">How to mint</a></div>
 <div><h4>Learn</h4><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/about">About</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
 <div><h4>Legal · Network</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a><a href="https://x.com/agentverseRH" target="_blank" rel="noopener">X · @agentverseRH</a></div>
 </div>
-<div class="foot-base"><span>© 2026 AgentVerseX. Free mint, no custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
+<div class="foot-base"><span>© 2026 AgentVerseX. First 500 free, then 0.0005 ETH. No custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
 </div></footer>
 <script src="/js/app.js?v=1"></script>
 </body></html>

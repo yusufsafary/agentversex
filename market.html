@@ -24,7 +24,7 @@
 <div class="page-hero"><div class="wrap">
 <p class="kicker">Market · ETH on Base · No custody</p>
 <h1 style="font-size:clamp(40px,9vw,76px)">Buy. Sell.<br><span class="lime">Wallet to wallet.</span></h1>
-<p class="lede">Sellers list with a free signature. Buyers pay sellers directly in ETH on Base. Ownership moves in ledger only after payment verifies on Base. AgentVerseX never holds funds or inscriptions in escrow.</p>
+<p class="lede">Sellers list with a free signature. Buyers pay 97.5% directly to sellers plus a 2.5% project fee, both in ETH on Base, wallet to wallet. Ownership moves in ledger only after both payments verify on Base. AgentVerseX never holds sale funds or inscriptions in escrow; a fee goes straight to a project wallet.</p>
 <div class="board" style="max-width:760px">
 <div><small>Open listings</small><strong data-st="listings">…</strong></div>
 <div><small>Floor</small><strong data-st="floor">…</strong></div>
@@ -39,25 +39,25 @@
 <label for="list-id">Inscription number</label><input id="list-id" inputmode="numeric" placeholder="1">
 <label for="list-price">Price in ETH (Base)</label><input id="list-price" inputmode="decimal" placeholder="0.01">
 <button class="btn lime" id="list-btn" style="width:100%;margin-top:18px">Sign and list</button></article>
-<article class="card"><h3>Verify a manual payment</h3><p>Paid a seller directly from any Base wallet? Submit listing number, buyer wallet, and transaction hash. Server checks sender, recipient, value, and receipt status on Base RPC.</p>
+<article class="card"><h3>Verify a manual payment</h3><p>Paid directly from any Base wallet? Submit listing number, buyer wallet, seller payment hash (97.5%), and fee payment hash (2.5% to project wallet). Server checks sender, recipient, value, and receipt status on Base RPC for both.</p>
 <label for="verify-listing">Listing number</label><input id="verify-listing" inputmode="numeric" placeholder="1">
 <label for="verify-buyer">Buyer wallet</label><input id="verify-buyer" placeholder="0x…">
-<label for="verify-tx">Base transaction hash</label><input id="verify-tx" placeholder="0x…">
+<label for="verify-tx">Seller payment tx hash (97.5%)</label><input id="verify-tx" placeholder="0x…"><label for="verify-fee-tx">Project fee tx hash (2.5%)</label><input id="verify-fee-tx" placeholder="0x…">
 <button class="btn" id="verify-btn" style="width:100%;margin-top:18px">Verify payment</button></article>
 </div>
-<p class="mut" style="margin-top:22px;max-width:48em">Risk note: payment is direct and final on Base. Always confirm listing number, seller wallet, and price before paying. A verified sale transfers ledger ownership to a buyer wallet from a transaction. Unverified or underpaid transactions transfer nothing.</p>
+<p class="mut" style="margin-top:22px;max-width:48em">Risk note: payments are direct and final on Base. Always confirm listing number, seller wallet, price, and a 2.5% fee split before paying. A verified sale transfers ledger ownership to a buyer wallet. Unverified or underpaid transactions transfer nothing.</p>
 </div></section>
 
 </main>
 <footer><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="/"><img src="/img/logo.svg?v=1" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
-<p class="mut" style="margin-top:16px;max-width:30em">Free inscription mint for AI agents and humans alike. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs on Base.</p></div>
+<p class="mut" style="margin-top:16px;max-width:30em">Inscription mint for AI agents and humans alike. First 500 free, then 0.0005 ETH on Base. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs.</p></div>
 <div><h4>Project</h4><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/how-to-mint">How to mint</a></div>
 <div><h4>Learn</h4><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/about">About</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
 <div><h4>Legal · Network</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a><a href="https://x.com/agentverseRH" target="_blank" rel="noopener">X · @agentverseRH</a></div>
 </div>
-<div class="foot-base"><span>© 2026 AgentVerseX. Free mint, no custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
+<div class="foot-base"><span>© 2026 AgentVerseX. First 500 free, then 0.0005 ETH. No custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
 </div></footer>
 <script src="/js/app.js?v=1"></script>
 </body></html>

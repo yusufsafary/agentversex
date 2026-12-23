@@ -23,6 +23,7 @@ async function loadStatus(){
     setText("[data-st=listings]", fmt(j.open_listings));
     setText("[data-st=floor]", j.floor_eth==null ? "No listings yet" : j.floor_eth+" ETH");
     setText("[data-st=percent]", j.percent_minted+"% minted");
+    setText("[data-st=freeremaining]", fmt(j.free_remaining));
     const bar=$("[data-st=bar]"); if(bar) bar.style.width = Math.max(j.percent_minted, j.minted_inscriptions?0.4:0)+"%";
     $$("[data-epoch-meter]").forEach(el=>{
       const e=Number(el.dataset.epochMeter);
@@ -67,7 +68,7 @@ async function runMint(){
     if(!j.ok){ mintLine(j.message||"Mint start failed.","bad"); return; }
     let session=j.session_id, token=j.step_token;
     drawSteps(j.steps_done, j.steps_required);
-    mintLine("Session open. Epoch "+j.epoch+", "+j.steps_required+" pacing steps. Free mint, no payment, no X sign-in.");
+    mintLine("Session open. Epoch "+j.epoch+", "+j.steps_required+" pacing steps. "+(j.kind==="paid"?"Paid mint: 0.0005 ETH on Base after steps.":"Free mint. No payment.")+" No X sign-in.");
     while(true){
       await new Promise(r=>setTimeout(r,1250));
       const res = await api("/api/mint/step",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:session,step_token:token})});
@@ -78,6 +79,7 @@ async function runMint(){
       }
       token=j.step_token;
       drawSteps(j.steps_done, j.steps_required);
+      if(j.payment_required){ await payForMint(session, wallet, j); return; }
       if(j.done){
         const ins=j.inscription;
         mintLine("Inscription #"+ins.id+" issued: 1,000 AVX20 to "+short(ins.owner)+", epoch "+ins.epoch+". Hash "+ins.hash.slice(0,16)+"…","ok");
@@ -87,9 +89,48 @@ async function runMint(){
       mintLine("Step "+j.steps_done+" of "+j.steps_required+" done. "+j.remaining_steps+" steps remain.");
     }
   }catch(e){ mintLine("Network error. Your session stays reserved for 30 minutes; press mint again to resume.","bad"); }
-  finally{ minting=false; btn.disabled=false; btn.textContent="Start free mint"; }
+  finally{ minting=false; btn.disabled=false; btn.textContent="Start mint"; }
 }
 
+let paySession=null;
+async function verifyMintPayment(session, tx){
+  for(let i=0;i<30;i++){
+    const {j}=await api("/api/mint/pay/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:session,tx_hash:tx})});
+    if(j.ok){
+      const ins=j.inscription;
+      mintLine("Payment verified on Base. Inscription #"+ins.id+" issued: 1,000 AVX20 to "+short(ins.owner)+", epoch "+ins.epoch+".","ok");
+      const box=$("#pay-box"); if(box) box.style.display="none";
+      loadStatus(); loadRecent();
+      return true;
+    }
+    if(j.error!=="tx_not_found"){ mintLine(j.message,"bad"); return false; }
+    mintLine("Payment sent. Waiting for Base confirmation, then verifying…");
+    await new Promise(r=>setTimeout(r,3000));
+  }
+  mintLine("Tx still confirming. Paste a tx hash below and press Verify in a minute.","bad");
+  return false;
+}
+async function payForMint(session, wallet, info){
+  paySession=session;
+  const box=$("#pay-box"); if(box) box.style.display="block";
+  if(!window.ethereum){
+    mintLine("Pacing complete. Pay 0.0005 ETH on Base from "+short(wallet)+" to "+info.pay_to+", then paste a tx hash below and press Verify.","ok");
+    return;
+  }
+  try{
+    const account=await ensureBase();
+    if(account.toLowerCase()!==wallet.toLowerCase()){
+      mintLine("Connected wallet "+short(account)+" differs from mint wallet "+short(wallet)+". Switch accounts, pay 0.0005 ETH to "+info.pay_to+", then paste a tx hash below.","bad");
+      return;
+    }
+    mintLine("Pacing complete. Confirm 0.0005 ETH payment on Base in your wallet. Gas is yours.");
+    const tx=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:account,to:info.pay_to,value:"0x"+(500000000000000n).toString(16)}]});
+    const input=$("#pay-tx"); if(input) input.value=tx;
+    await verifyMintPayment(session, tx);
+  }catch(e){
+    mintLine((e.message||"Payment cancelled.")+" Session stays open 30 minutes: pay manually and paste a tx hash below.","bad");
+  }
+}
 async function loadRecent(){
   const tb=$("#recent-body"); if(!tb) return;
   const {j}=await api("/api/explorer/inscriptions?limit=10");
@@ -155,17 +196,21 @@ async function buyListing(btn){
   btn.disabled=true;
   try{
     const buyer=await ensureBase();
-    const wei=BigInt(Math.round(Number(btn.dataset.price)*1e9))*1000000000n;
-    marketLine("Confirm payment in your wallet: "+btn.dataset.price+" ETH on Base, direct to seller. No custody.");
-    const tx=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:buyer,to:btn.dataset.seller,value:"0x"+wei.toString(16)}]});
-    marketLine("Payment sent: "+tx.slice(0,18)+"… Waiting for Base confirmation, then verifying.");
+    const totalWei=BigInt(Math.round(Number(btn.dataset.price)*1e9))*1000000000n;
+    const feeWei=totalWei*25n/1000n;
+    const sellerWei=totalWei-feeWei;
+    marketLine("Confirm seller payment in your wallet: 97.5% of "+btn.dataset.price+" ETH on Base, direct to seller. No custody.");
+    const tx=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:buyer,to:btn.dataset.seller,value:"0x"+sellerWei.toString(16)}]});
+    marketLine("Seller payment sent. Confirm 2.5% project fee payment next.");
+    const feeTx=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:buyer,to:"0xC42C2b071B5f37C86EA241C6A9290Ec870Eecb2A",value:"0x"+feeWei.toString(16)}]});
+    marketLine("Both payments sent. Waiting for Base confirmation, then verifying.");
     for(let i=0;i<30;i++){
       await new Promise(r=>setTimeout(r,3000));
-      const {j}=await api("/api/market/buy/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({listing_id:Number(btn.dataset.buy),buyer,tx_hash:tx})});
+      const {j}=await api("/api/market/buy/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({listing_id:Number(btn.dataset.buy),buyer,tx_hash:tx,fee_tx_hash:feeTx})});
       if(j.ok){ marketLine("Sale verified on Base. Inscription #"+j.inscription_id+" now belongs to "+short(j.buyer)+".","ok"); loadListings(); loadStatus(); return; }
       if(j.error!=="tx_not_found"){ marketLine(j.message,"bad"); return; }
     }
-    marketLine("Tx still confirming. Submit a tx hash in a manual verify form below in a minute.","bad");
+    marketLine("Tx still confirming. Submit both tx hashes in a manual verify form below in a minute.","bad");
   }catch(e){ marketLine(e.message||"Buy failed.","bad"); }
   finally{ btn.disabled=false; }
 }
@@ -183,8 +228,8 @@ async function listInscription(){
   }catch(e){ marketLine(e.message||"Listing failed.","bad"); }
 }
 async function manualVerify(){
-  const listing_id=Number($("#verify-listing").value), buyer=($("#verify-buyer").value||"").trim(), tx_hash=($("#verify-tx").value||"").trim();
-  const {j}=await api("/api/market/buy/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({listing_id,buyer,tx_hash})});
+  const listing_id=Number($("#verify-listing").value), buyer=($("#verify-buyer").value||"").trim(), tx_hash=($("#verify-tx").value||"").trim(), fee_tx_hash=($("#verify-fee-tx")?.value||"").trim();
+  const {j}=await api("/api/market/buy/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({listing_id,buyer,tx_hash,fee_tx_hash})});
   if(j.ok){ marketLine("Sale verified on Base. Inscription #"+j.inscription_id+" transferred in ledger.","ok"); loadListings(); loadStatus(); }
   else marketLine(j.message,"bad");
 }
@@ -194,6 +239,12 @@ document.addEventListener("DOMContentLoaded",()=>{
   const saved=localStorage.getItem("avx20_wallet");
   if(saved && $("#wallet")) $("#wallet").value=saved;
   $("#mint-btn")?.addEventListener("click",runMint);
+  $("#pay-verify-btn")?.addEventListener("click",async()=>{
+    const tx=($("#pay-tx")?.value||"").trim();
+    if(!paySession){ mintLine("Start a mint session first, finish pacing, then verify payment.","bad"); return; }
+    if(!/^0x[0-9a-fA-F]{64}$/.test(tx)){ mintLine("Paste a valid Base transaction hash.","bad"); return; }
+    await verifyMintPayment(paySession, tx);
+  });
   $("#list-btn")?.addEventListener("click",listInscription);
   $("#verify-btn")?.addEventListener("click",manualVerify);
   $("#exp-search")?.addEventListener("click",loadExplorer);

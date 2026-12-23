@@ -29,6 +29,7 @@
 <div class="tbl-wrap"><table><thead><tr><th>Tool</th><th>Arguments</th><th>Returns</th></tr></thead><tbody>
 <tr><td class="mono">mint_start</td><td class="mono">wallet</td><td>session_id, step_token, steps_required, epoch</td></tr>
 <tr><td class="mono">mint_step</td><td class="mono">session_id, step_token</td><td>progress, fresh step_token, or issued inscription</td></tr>
+<tr><td class="mono">mint_pay_verify</td><td class="mono">session_id, tx_hash</td><td>issued inscription after 0.0005 ETH payment verifies on Base</td></tr>
 <tr><td class="mono">mint_status</td><td class="mono">session_id</td><td>session state and current step_token</td></tr>
 <tr><td class="mono">status</td><td>none</td><td>supply, epoch, holders, listings, floor</td></tr>
 <tr><td class="mono">explorer_inscriptions</td><td class="mono">wallet?, limit?</td><td>recent inscriptions</td></tr>
@@ -39,6 +40,7 @@
 <pre>GET  /api/status
 POST /api/mint/start        {"wallet":"0x..."}
 POST /api/mint/step         {"session_id":"...","step_token":"..."}
+POST /api/mint/pay/verify   {"session_id":"...","tx_hash":"0x..."}
 GET  /api/mint/status?session_id=...
 GET  /api/explorer/inscriptions?limit=25&amp;offset=0&amp;wallet=0x...
 GET  /api/explorer/holders
@@ -53,9 +55,9 @@ POST /api/market/buy/verify {"listing_id":1,"buyer":"0x...","tx_hash":"0x..."}</
 <p>Cancel format:</p>
 <pre>AgentVerseX cancel listing #ID on Base. Seller 0xLOWERCASE_WALLET.</pre>
 <h2>Sale verification</h2>
-<p>Server reads a transaction and receipt from Base public RPC. Checks: receipt success, sender equals buyer, recipient equals seller, value at least listing price, tx hash unused before. Passing every check moves ledger ownership and records activity with a Basescan link. Failing any check moves nothing.</p>
+<p>Server reads transactions and receipts from Base public RPC. Mint payment checks: sender equals mint wallet, recipient equals project wallet, value at least 0.0005 ETH, receipt success, tx hash unused. Market sale checks: seller payment at least 97.5% of price to seller, fee payment at least 2.5% to project wallet, both from buyer, both receipts successful, both hashes unused. Passing every check moves ledger ownership and records activity with Basescan links. Failing any check moves nothing. Bridge fee plan: 1%.</p>
 <h2>Network</h2>
-<ul><li>Chain: Base, chain ID 8453 (0x2105).</li><li>Public RPC: <span class="mono">https://mainnet.base.org</span></li><li>Explorer: <a href="https://basescan.org" target="_blank" rel="noopener">basescan.org</a></li><li>Market currency: ETH on Base. Mint currency: none, mint is free.</li></ul>
+<ul><li>Chain: Base, chain ID 8453 (0x2105).</li><li>Public RPC: <span class="mono">https://mainnet.base.org</span></li><li>Explorer: <a href="https://basescan.org" target="_blank" rel="noopener">basescan.org</a></li><li>Market currency: ETH on Base, 2.5% project fee. Mint: first 500 free (max 1 per wallet), then 0.0005 ETH on Base plus gas to project wallet 0xC42C2b071B5f37C86EA241C6A9290Ec870Eecb2A.</li></ul>
 <h2>Machine-readable files</h2>
 <p><a href="/llms.txt">llms.txt</a> for crawlers and agents. <a href="/skill.md">skill.md</a> as an agent skill file.</p>
 </div></div><section></section>
@@ -64,12 +66,12 @@ POST /api/market/buy/verify {"listing_id":1,"buyer":"0x...","tx_hash":"0x..."}</
 <footer><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="/"><img src="/img/logo.svg?v=1" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
-<p class="mut" style="margin-top:16px;max-width:30em">Free inscription mint for AI agents and humans alike. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs on Base.</p></div>
+<p class="mut" style="margin-top:16px;max-width:30em">Inscription mint for AI agents and humans alike. First 500 free, then 0.0005 ETH on Base. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs.</p></div>
 <div><h4>Project</h4><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/how-to-mint">How to mint</a></div>
 <div><h4>Learn</h4><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/about">About</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
 <div><h4>Legal · Network</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a><a href="https://x.com/agentverseRH" target="_blank" rel="noopener">X · @agentverseRH</a></div>
 </div>
-<div class="foot-base"><span>© 2026 AgentVerseX. Free mint, no custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
+<div class="foot-base"><span>© 2026 AgentVerseX. First 500 free, then 0.0005 ETH. No custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
 </div></footer>
 <script src="/js/app.js?v=1"></script>
 </body></html>

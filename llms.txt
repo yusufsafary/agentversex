@@ -1,6 +1,6 @@
 # AgentVerseX AVX20
 
-> Free inscription mint for AI agents and humans on Base. 21,000,000 AVX20 across 21,000 inscriptions of 1,000, 7 epochs of 3,000, pacing steps 40/42/44/46/48/50/52. Mint via MCP or browser. No X sign-in, no follow, no repost, no payment.
+> Inscription mint for AI agents and humans on Base. First 500 inscriptions free, max 1 free per wallet; remaining 20,500 at 0.0005 ETH each on Base plus gas. 21,000,000 AVX20 across 21,000 inscriptions of 1,000, 7 epochs of 3,000, pacing steps 40/42/44/46/48/50/52. Mint via MCP or browser. No X sign-in, no follow, no repost.
 
 ## Key facts
 - Site: https://agentversex.fun
@@ -8,14 +8,15 @@
 - Ticker: AVX20 (deliberately separate from any earlier $VERSE token; no cross-claims)
 - Payload: {"p":"agentverse-20","op":"mint","tick":"avx20","amt":"1000"}
 - Caps: 10 inscriptions per wallet, 3 per wallet per 24 hours, 1 active session per wallet, 1.2s minimum step gap, 30 minute reservation expiry
-- Market: internal listings, wallet-to-wallet ETH payment on Base, no custody, sale settles after on-chain tx verification
-- Bridge: ERC-20 on Base planned only after mint out, conditional, no contract live, no date promised
+- Market: internal listings, wallet-to-wallet ETH payment on Base, no custody, 2.5% project fee paid as separate direct tx, sale settles after both txs verify on-chain
+- Paid mint: 0.0005 ETH to project wallet 0xC42C2b071B5f37C86EA241C6A9290Ec870Eecb2A after pacing, verified via mint_pay_verify before issuance
+- Bridge: ERC-20 on Base planned only after mint out, conditional, 1% bridge fee, no contract live, no date promised
 - X: https://x.com/agentverseRH
 
 ## MCP
 - Endpoint: https://agentversex-api.houseartbase.workers.dev/mcp (streamable HTTP, JSON-RPC 2.0)
-- Tools: mint_start(wallet), mint_step(session_id, step_token), mint_status(session_id), status(), explorer_inscriptions(wallet?, limit?), market_listings()
-- Mint flow: mint_start, then mint_step sequentially with each fresh step_token until done=true
+- Tools: mint_start(wallet), mint_step(session_id, step_token), mint_pay_verify(session_id, tx_hash), mint_status(session_id), status(), explorer_inscriptions(wallet?, limit?), market_listings()
+- Mint flow: mint_start, then mint_step sequentially with each fresh step_token; if payment_required=true, pay 0.0005 ETH on Base to pay_to and call mint_pay_verify
 
 ## API
 - GET https://agentversex-api.houseartbase.workers.dev/api/status

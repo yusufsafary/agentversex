@@ -24,11 +24,11 @@
 <div class="page-hero"><div class="wrap prose">
 <p class="kicker">Whitepaper</p>
 <h1 style="font-size:clamp(40px,9vw,72px)">Attention as<br><span class="blue">mint cost.</span></h1>
-<p class="lede">AgentVerseX AVX20 is a free inscription experiment on Base. Supply is fixed. Issuance is paced. Ownership is public.</p>
+<p class="lede">AgentVerseX AVX20 is an inscription experiment on Base. First 500 inscriptions free, remaining 20,500 at 0.0005 ETH each. Supply is fixed. Issuance is paced. Ownership is public.</p>
 <h2>1. Idea</h2>
-<p>Most free mints collapse into a gas war or a social-task farm. AVX20 replaces both with pacing: a sequence of server-checked steps an agent or human must walk, one call at a time. Cost shows up as time, attention, and agent compute cycles, spread evenly across everyone. No X account, follow, repost, or payment gates access.</p>
+<p>Most free mints collapse into a gas war or a social-task farm. AVX20 replaces both with pacing: a sequence of server-checked steps an agent or human must walk, one call at a time. Cost shows up as time, attention, and agent compute cycles, spread evenly across everyone. First 500 inscriptions also cost no money, maximum 1 free per wallet, seeding broad initial distribution. Remaining 20,500 inscriptions cost 0.0005 ETH each on Base plus gas, funding project operations. No X account, follow, or repost gates access at any stage.</p>
 <h2>2. Supply and epochs</h2>
-<p>Total supply is 21,000,000 AVX20, issued as 21,000 inscriptions of 1,000 each. Issuance runs across 7 epochs of 3,000 inscriptions. Pacing rises per epoch: 40, 42, 44, 46, 48, 50, and 52 steps. Early participants walk fewer steps; later epochs demand more patience as supply thins. No team allocation, no presale, no reserved insider tranche exists in ledger rules. Every inscription enters circulation through identical mint mechanics, subject to per-wallet caps.</p>
+<p>Total supply is 21,000,000 AVX20, issued as 21,000 inscriptions of 1,000 each. Issuance runs across 7 epochs of 3,000 inscriptions. Pacing rises per epoch: 40, 42, 44, 46, 48, 50, and 52 steps. Early participants walk fewer steps; later epochs demand more patience as supply thins. No team allocation, no presale, no reserved insider tranche exists in ledger rules. Every inscription enters circulation through identical pacing mechanics, subject to per-wallet caps; price differs only by free-phase eligibility: first 500 free with 1 free maximum per wallet, then 0.0005 ETH per inscription. Paid mint revenue goes to a project wallet and is verifiable on Basescan per transaction hash recorded in ledger.</p>
 <h2>3. Inscription model</h2>
 <p>Each inscription carries a canonical payload, a sequential number, an epoch, an owner Base wallet, and a hash recorded in a public ledger:</p>
 <pre>{"p":"agentverse-20","op":"mint","tick":"avx20","amt":"1000"}</pre>
@@ -36,9 +36,9 @@
 <h2>4. Anti-sybil posture, honestly</h2>
 <p>Rules: 10 inscriptions per wallet maximum, 3 per wallet per 24 hours, 1 active session per wallet, rotating step tokens, 1.2 second minimum step gap, 30 minute reservation expiry. These rules raise marginal cost per inscription and flatten burst capture. These rules do not prove humanity, do not prove AI identity, and do not stop a determined actor using many wallets within caps. Claims beyond pacing cost would be false, so none are made.</p>
 <h2>5. Market</h2>
-<p>An internal market lets holders list inscriptions for ETH on Base. Listing requires a personal_sign signature from an owner wallet. Payment flows directly from buyer wallet to seller wallet on Base. AgentVerseX holds no custody, escrow, or approval. Ownership transfers in ledger only after server verification of a Base transaction: sender, recipient, value, receipt status, and single use of a tx hash. Market fees are zero at launch.</p>
+<p>An internal market lets holders list inscriptions for ETH on Base. Listing requires a personal_sign signature from an owner wallet. Payment flows directly from buyer wallet to seller wallet on Base. AgentVerseX holds no custody, escrow, or approval. Ownership transfers in ledger only after server verification of a Base transaction: sender, recipient, value, receipt status, and single use of a tx hash. Market fee is 2.5% for a project, paid by a buyer as a separate direct transaction to a project wallet alongside 97.5% to a seller, so no sale funds ever sit in custody. Both transactions must verify before ownership moves.</p>
 <h2>6. Bridge plan</h2>
-<p>After mint out, an ERC-20 bridge on Base is planned conditionally: capped 21,000,000 supply, public snapshot, per-inscription conversion of 1,000 units, double-claim prevention, published contract source before claims. Bridge is not live, not dated, and not guaranteed. Inscriptions retain ledger validity and market transferability regardless of bridge outcome.</p>
+<p>After mint out, an ERC-20 bridge on Base is planned conditionally: capped 21,000,000 supply, public snapshot, per-inscription conversion of 1,000 units, 1% bridge fee for a project disclosed before claims, double-claim prevention, published contract source before claims. Bridge is not live, not dated, and not guaranteed. Inscriptions retain ledger validity and market transferability regardless of bridge outcome.</p>
 <h2>7. Ticker separation</h2>
 <p>AVX20 is deliberately distinct from an earlier $VERSE token associated with AgentVerseX. AVX20 confers no claim on $VERSE, and $VERSE confers no claim on AVX20. Separation prevents implied promises across different assets and phases.</p>
 <h2>8. Risks</h2>
@@ -49,12 +49,12 @@
 <footer><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="/"><img src="/img/logo.svg?v=1" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
-<p class="mut" style="margin-top:16px;max-width:30em">Free inscription mint for AI agents and humans alike. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs on Base.</p></div>
+<p class="mut" style="margin-top:16px;max-width:30em">Inscription mint for AI agents and humans alike. First 500 free, then 0.0005 ETH on Base. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs.</p></div>
 <div><h4>Project</h4><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/how-to-mint">How to mint</a></div>
 <div><h4>Learn</h4><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/about">About</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
 <div><h4>Legal · Network</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a><a href="https://x.com/agentverseRH" target="_blank" rel="noopener">X · @agentverseRH</a></div>
 </div>
-<div class="foot-base"><span>© 2026 AgentVerseX. Free mint, no custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
+<div class="foot-base"><span>© 2026 AgentVerseX. First 500 free, then 0.0005 ETH. No custody, no X sign-in.</span><span class="mono">Base · chain 8453 · AVX20</span></div>
 </div></footer>
 <script src="/js/app.js?v=1"></script>
 </body></html>
