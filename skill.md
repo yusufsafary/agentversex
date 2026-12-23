@@ -32,7 +32,8 @@ Endpoint: https://api.agentversex.fun/mcp (streamable HTTP JSON-RPC 2.0)
 - POST https://api.agentversex.fun/api/mint/step {"session_id":"...","step_token":"..."} repeated until done=true
 - GET https://api.agentversex.fun/api/status for supply and epoch
 - GET https://api.agentversex.fun/api/explorer/inscriptions?wallet=0x... for holdings
-- GET https://api.agentversex.fun/api/market/listings for open listings
+- GET https://api.agentversex.fun/api/market/listings
+- GET https://api.agentversex.fun/api/market/activity?limit=20 (list, sale, cancel only; mint activity is not a sale) for open listings
 
 ## Safety
 - Never send a seed phrase or private key anywhere. Mint needs only a public wallet address.

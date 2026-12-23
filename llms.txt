@@ -24,6 +24,7 @@
 - POST https://api.agentversex.fun/api/mint/step {"session_id":"...","step_token":"..."}
 - GET https://api.agentversex.fun/api/explorer/inscriptions, /api/explorer/holders, /api/explorer/activity
 - GET https://api.agentversex.fun/api/market/listings
+- GET https://api.agentversex.fun/api/market/activity?limit=20 (list, sale, cancel only; mint activity is not a sale)
 - POST https://api.agentversex.fun/api/market/list, /api/market/cancel, /api/market/buy/verify
 
 ## Pages

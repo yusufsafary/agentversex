@@ -229,6 +229,21 @@ async function loadRecent(){
   tb.innerHTML=j.inscriptions.map(i=>"<tr><td class='mono'>#"+i.id+"</td><td class='mono'>"+short(i.owner)+"</td><td>Epoch "+i.epoch+"</td><td>1,000 AVX20</td></tr>").join("");
 }
 
+function activityMeta(a){
+  const kind=String(a.kind||"").toLowerCase();
+  const price=a.price_eth==null?null:Number(a.price_eth);
+  if(kind==="mint") return {kind,label:"Mint",status:a.tx_hash?"Paid mint verified":"Ledger mint",price:price===0?"Free":(price==null?"-":price+" ETH"),route:"Mint → "+short(a.to_wallet||"")};
+  if(kind==="list") return {kind,label:"Listed",status:"Open listing",price:price==null?"-":price+" ETH",route:short(a.from_wallet||"")+" → Market"};
+  if(kind==="sale") return {kind,label:"Sale",status:a.tx_hash?"Verified sale":"Unverified sale",price:price==null?"-":price+" ETH",route:short(a.from_wallet||"")+" → "+short(a.to_wallet||"")};
+  if(kind==="cancel") return {kind,label:"Cancelled",status:"Listing cancelled",price:price==null?"-":price+" ETH",route:short(a.from_wallet||"")+" → Market"};
+  return {kind,label:kind||"Activity",status:"Ledger activity",price:price==null?"-":price+" ETH",route:short(a.from_wallet||"")+" → "+short(a.to_wallet||"")};
+}
+function activityRow(a){
+  const m=activityMeta(a);
+  return '<article class="ledger-row"><div class="ledger-id"><small>'+esc(m.label)+'</small>#'+esc(a.inscription_id??"-")+'</div>'+
+  '<div class="ledger-main"><b>'+esc(m.route)+'</b><span>'+esc(m.status)+' · '+esc(when(a.created_at))+(a.tx_hash?'<br><a href="https://basescan.org/tx/'+esc(a.tx_hash)+'" target="_blank" rel="noopener">View Base tx '+esc(String(a.tx_hash).slice(0,12))+'…</a>':"")+'</span></div>'+
+  '<div class="ledger-side"><b>'+esc(m.price)+'</b><span>'+esc(m.label)+'</span></div></article>';
+}
 let explorerData={inscriptions:[],holders:[],activity:[]};
 function emptyRow(title,copy){return '<div class="ledger-empty"><b>'+esc(title)+'</b><br>'+esc(copy)+'</div>';}
 function renderExplorer(){
@@ -256,11 +271,7 @@ function renderExplorer(){
   ).join(""):emptyRow("No holders match","Holder ranking updates from live ledger data.");
   let act=[...explorerData.activity].filter(a=>!q || String(a.inscription_id||"")===q || String(a.from_wallet||"").toLowerCase().includes(q) || String(a.to_wallet||"").toLowerCase().includes(q) || String(a.tx_hash||"").toLowerCase().includes(q));
   const actEl=$("#exp-activity");
-  if(actEl) actEl.innerHTML=act.length?act.map(a=>
-    '<article class="ledger-row"><div class="ledger-id"><small>Activity</small>#'+esc(a.inscription_id??"-")+'</div>'+
-    '<div class="ledger-main"><b>'+esc(a.kind||"sale")+'</b><span>'+esc(short(a.from_wallet||""))+' → '+esc(short(a.to_wallet||""))+(a.tx_hash?'<br><a href="https://basescan.org/tx/'+esc(a.tx_hash)+'" target="_blank" rel="noopener">View Base tx '+esc(String(a.tx_hash).slice(0,12))+'…</a>':"")+'</span></div>'+
-    '<div class="ledger-side"><b>'+(a.price_eth==null?"-":esc(a.price_eth)+" ETH")+'</b><span>Verified</span></div></article>'
-  ).join(""):emptyRow("No verified activity yet","Mint, listing, and sale activity will appear here after launch.");
+  if(actEl) actEl.innerHTML=act.length?act.map(activityRow).join(""):emptyRow("No activity yet","Mint, listing, sale, and cancellation activity will appear here.");
   setText("#count-inscriptions",fmt(explorerData.inscriptions.length));
   setText("#count-holders",fmt(explorerData.holders.length));
   setText("#count-activity",fmt(explorerData.activity.length));
@@ -307,11 +318,13 @@ function renderListings(){
 }
 async function loadMarketActivity(){
   const el=$("#market-activity"); if(!el) return;
-  const {j}=await api("/api/explorer/activity?limit=20");
-  const act=(j.activity||[]).filter(a=>a.price_eth!=null || a.kind==="sale");
-  el.innerHTML=act.length?act.map(a=>
-    '<article class="ledger-row"><div class="ledger-id"><small>Sale</small>#'+esc(a.inscription_id??"-")+'</div><div class="ledger-main"><b>'+esc(short(a.from_wallet||""))+' → '+esc(short(a.to_wallet||""))+'</b><span>Verified on Base'+(a.tx_hash?' · <a href="https://basescan.org/tx/'+esc(a.tx_hash)+'" target="_blank" rel="noopener">Basescan</a>':"")+'</span></div><div class="ledger-side"><b>'+esc(a.price_eth)+' ETH</b><span>Settled</span></div></article>'
-  ).join(""):emptyRow("No verified sales yet","Sales appear here only after seller payment and project fee verify on Base.");
+  try{
+    const {j}=await api("/api/market/activity?limit=20");
+    const act=(j.activity||[]).filter(a=>["list","sale","cancel"].includes(String(a.kind||"").toLowerCase()) && (a.kind!=="sale" || a.tx_hash));
+    el.innerHTML=act.length?act.map(activityRow).join(""):emptyRow("No market activity yet","Listings, verified sales, and cancellations will appear here. Mint activity stays in Explorer and is not a sale.");
+  }catch(e){
+    el.innerHTML=emptyRow("Market activity unavailable","Refresh in a minute. Open listings above still read live ledger data.");
+  }
 }
 async function loadListings(){
   if(!$("#listing-grid")) return;
@@ -417,6 +430,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   $("#listing-grid")?.addEventListener("click",e=>{const btn=e.target.closest("[data-buy]");if(btn)buyListing(btn);});
   setInterval(()=>{setText("[data-st=countdown]",fmtCountdown(launchAtMs-Date.now()));if(!launchIsOpen&&Date.now()>=launchAtMs){loadStatus();loadListings();}},1000);
   setInterval(loadStatus,5000);
+  setInterval(()=>{if($("#listing-grid"))loadListings();},15000);
   $("#list-btn")?.addEventListener("click",listInscription);
   $("#verify-btn")?.addEventListener("click",manualVerify);
   ["#exp-search-input","#exp-epoch","#exp-sort"].forEach(sel=>$(sel)?.addEventListener("input",renderExplorer));
