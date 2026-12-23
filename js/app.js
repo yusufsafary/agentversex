@@ -3,6 +3,8 @@ const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const fmt = n => Number(n||0).toLocaleString("en-US");
 const short = w => w ? w.slice(0,6)+"…"+w.slice(-4) : "";
+const esc = v => String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when = ts => ts ? new Date(ts).toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"UTC"})+" UTC" : "";
 async function api(path, opts){
   const r = await fetch(API+path, opts);
   const j = await r.json().catch(()=>({ok:false,message:"Bad response from API."}));
@@ -138,27 +140,54 @@ async function loadRecent(){
   tb.innerHTML=j.inscriptions.map(i=>"<tr><td class='mono'>#"+i.id+"</td><td class='mono'>"+short(i.owner)+"</td><td>Epoch "+i.epoch+"</td><td>1,000 AVX20</td></tr>").join("");
 }
 
+let explorerData={inscriptions:[],holders:[],activity:[]};
+function emptyRow(title,copy){return '<div class="ledger-empty"><b>'+esc(title)+'</b><br>'+esc(copy)+'</div>';}
+function renderExplorer(){
+  const q=($("#exp-search-input")?.value||"").trim().toLowerCase().replace(/^#/,"");
+  const epoch=$("#exp-epoch")?.value||"all";
+  const sort=$("#exp-sort")?.value||"newest";
+  let ins=[...explorerData.inscriptions].filter(i=>{
+    const hit=!q || String(i.id)===q || String(i.owner||"").toLowerCase().includes(q) || String(i.hash||"").toLowerCase().includes(q);
+    return hit && (epoch==="all" || Number(i.epoch)===Number(epoch));
+  });
+  ins.sort((a,b)=>sort==="oldest"?a.id-b.id:sort==="epoch"?(a.epoch-b.epoch||a.id-b.id):b.id-a.id);
+  const insEl=$("#exp-inscriptions");
+  if(insEl) insEl.innerHTML=ins.length?ins.map(i=>
+    '<article class="ledger-row '+(i.kind==="free"?"free":"")+'"><div class="ledger-id"><small>Inscription</small>#'+i.id+'</div>'+
+    '<div class="ledger-main"><b class="mono">'+esc(short(i.owner))+'</b><span>Epoch '+i.epoch+' · '+esc(i.kind||"mint")+' · '+esc(when(i.created_at))+'<br>Hash '+esc(String(i.hash||"").slice(0,18))+'…</span></div>'+
+    '<div class="ledger-side"><b>1,000</b><span>AVX20</span></div></article>'
+  ).join(""):emptyRow("No inscriptions match","Try another number, wallet, hash, or epoch filter.");
+  let holders=[...explorerData.holders].filter(h=>!q || String(h.wallet||"").toLowerCase().includes(q));
+  const max=Math.max(1,...explorerData.holders.map(h=>Number(h.inscriptions||0)));
+  const holdEl=$("#exp-holders");
+  if(holdEl) holdEl.innerHTML=holders.length?holders.map((h,idx)=>
+    '<article class="ledger-row"><div class="ledger-id"><small>Rank</small>'+(idx+1)+'</div>'+
+    '<div class="ledger-main"><b class="mono">'+esc(short(h.wallet))+'</b><span>'+esc(h.wallet)+'</span><div class="holder-bar"><i style="width:'+Math.max(4,Number(h.inscriptions||0)/max*100)+'%"></i></div></div>'+
+    '<div class="ledger-side"><b>'+fmt(h.amount)+'</b><span>'+fmt(h.inscriptions)+' inscription'+(Number(h.inscriptions)===1?"":"s")+'</span></div></article>'
+  ).join(""):emptyRow("No holders match","Holder ranking updates from live ledger data.");
+  let act=[...explorerData.activity].filter(a=>!q || String(a.inscription_id||"")===q || String(a.from_wallet||"").toLowerCase().includes(q) || String(a.to_wallet||"").toLowerCase().includes(q) || String(a.tx_hash||"").toLowerCase().includes(q));
+  const actEl=$("#exp-activity");
+  if(actEl) actEl.innerHTML=act.length?act.map(a=>
+    '<article class="ledger-row"><div class="ledger-id"><small>Activity</small>#'+esc(a.inscription_id??"—")+'</div>'+
+    '<div class="ledger-main"><b>'+esc(a.kind||"sale")+'</b><span>'+esc(short(a.from_wallet||""))+' → '+esc(short(a.to_wallet||""))+(a.tx_hash?'<br><a href="https://basescan.org/tx/'+esc(a.tx_hash)+'" target="_blank" rel="noopener">View Base tx '+esc(String(a.tx_hash).slice(0,12))+'…</a>':"")+'</span></div>'+
+    '<div class="ledger-side"><b>'+(a.price_eth==null?"—":esc(a.price_eth)+" ETH")+'</b><span>Verified</span></div></article>'
+  ).join(""):emptyRow("No verified activity yet","Mint, listing, and sale activity will appear here after launch.");
+  setText("#count-inscriptions",fmt(explorerData.inscriptions.length));
+  setText("#count-holders",fmt(explorerData.holders.length));
+  setText("#count-activity",fmt(explorerData.activity.length));
+}
 async function loadExplorer(){
-  const insTb=$("#exp-inscriptions"), holdTb=$("#exp-holders"), actTb=$("#exp-activity");
-  if(insTb){
-    const w=($("#exp-wallet")?.value||"").trim();
-    const q=w?"/api/explorer/inscriptions?limit=50&wallet="+encodeURIComponent(w):"/api/explorer/inscriptions?limit=50";
-    const {j}=await api(q);
-    insTb.innerHTML=(j.inscriptions||[]).length
-      ? j.inscriptions.map(i=>"<tr><td class='mono'>#"+i.id+"</td><td class='mono'>"+i.owner+"</td><td>Epoch "+i.epoch+"</td><td>1,000</td><td class='mono'>"+i.hash.slice(0,14)+"…</td></tr>").join("")
-      : '<tr><td colspan="5" class="mut">No inscriptions found.</td></tr>';
-  }
-  if(holdTb){
-    const {j}=await api("/api/explorer/holders");
-    holdTb.innerHTML=(j.holders||[]).length
-      ? j.holders.map((h,idx)=>"<tr><td>"+(idx+1)+"</td><td class='mono'>"+h.wallet+"</td><td>"+h.inscriptions+"</td><td>"+fmt(h.amount)+" AVX20</td></tr>").join("")
-      : '<tr><td colspan="4" class="mut">No holders yet.</td></tr>';
-  }
-  if(actTb){
-    const {j}=await api("/api/explorer/activity?limit=50");
-    actTb.innerHTML=(j.activity||[]).length
-      ? j.activity.map(a=>"<tr><td><span class='pill'>"+a.kind+"</span></td><td class='mono'>#"+(a.inscription_id??"")+"</td><td class='mono'>"+short(a.from_wallet||"")+" → "+short(a.to_wallet||"")+"</td><td>"+(a.price_eth==null?"":a.price_eth+" ETH")+"</td><td class='mono'>"+(a.tx_hash?'<a href="https://basescan.org/tx/'+a.tx_hash+'" target="_blank" rel="noopener">'+a.tx_hash.slice(0,12)+'…</a>':"")+"</td></tr>").join("")
-      : '<tr><td colspan="5" class="mut">No activity yet.</td></tr>';
+  if(!$("#exp-inscriptions")) return;
+  try{
+    const [ins,hold,act]=await Promise.all([
+      api("/api/explorer/inscriptions?limit=50"),
+      api("/api/explorer/holders"),
+      api("/api/explorer/activity?limit=50")
+    ]);
+    explorerData={inscriptions:ins.j.inscriptions||[],holders:hold.j.holders||[],activity:act.j.activity||[]};
+    renderExplorer();
+  }catch(e){
+    setText("#exp-status","Ledger API unavailable right now. Refresh in a minute.");
   }
 }
 
@@ -166,21 +195,39 @@ function marketLine(msg, cls){
   const el=$("#market-status"); if(!el) return;
   el.textContent=msg; el.className="status-line "+(cls||"");
 }
-async function loadListings(){
+let marketData=[];
+function renderListings(){
   const grid=$("#listing-grid"); if(!grid) return;
-  const {j}=await api("/api/market/listings");
-  const list=j.listings||[];
+  const q=($("#market-search")?.value||"").trim().toLowerCase().replace(/^#/,"");
+  const sort=$("#market-sort")?.value||"cheapest";
+  let list=[...marketData].filter(l=>!q || String(l.inscription_id)===q || String(l.id)===q || String(l.seller||"").toLowerCase().includes(q));
+  list.sort((a,b)=>sort==="highest"?Number(b.price_eth)-Number(a.price_eth):sort==="newest"?Number(b.id)-Number(a.id):Number(a.price_eth)-Number(b.price_eth));
   if(!list.length){
-    grid.innerHTML='<div class="empty">No open listings yet. Mint free, then list an inscription for ETH on Base.<br><a href="/" style="color:var(--lime);text-decoration:underline">Go to mint</a></div>';
+    grid.innerHTML='<div class="empty product-empty"><span class="empty-columns" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h2>'+(marketData.length?"No listings match":"No open listings yet")+'</h2><p>'+(marketData.length?"Try another inscription number or seller wallet.":"Ledger is live. First public listings will appear here with price, seller, fee split, and Base verification status.")+'</p><div class="empty-actions"><a class="btn ghost" href="/explorer">View explorer</a><a class="btn ghost" href="/how-to-mint">How minting works</a></div></div>';
     return;
   }
-  grid.innerHTML=list.map(l=>
-    '<article class="listing"><span class="pill lime">Inscription #'+l.inscription_id+'</span>'+
-    '<p class="price" style="margin:12px 0 4px">'+l.price_eth+' ETH</p>'+
-    '<p class="mut mono">1,000 AVX20 · seller '+short(l.seller)+'</p>'+
-    '<button class="btn" style="margin-top:16px;width:100%" data-buy="'+l.id+'" data-price="'+l.price_eth+'" data-seller="'+l.seller+'">Buy with Base wallet</button></article>'
-  ).join("");
-  $$("[data-buy]").forEach(b=>b.addEventListener("click",()=>buyListing(b)));
+  grid.innerHTML=list.map(l=>{
+    const price=Number(l.price_eth||0), seller=price*0.975, fee=price*0.025;
+    return '<article class="listing"><div class="listing-top"><div class="listing-number"><small>Inscription</small>#'+esc(l.inscription_id)+'</div><span class="pill lime">Open</span></div>'+
+    '<p class="price">'+esc(l.price_eth)+' ETH</p><p class="mut">1,000 AVX20 · Base</p>'+
+    '<div class="listing-meta"><div><small>Seller</small><b class="mono">'+esc(short(l.seller))+'</b></div><div><small>Listing</small><b>#'+esc(l.id)+'</b></div><div><small>Seller receives</small><b>'+seller.toFixed(6)+' ETH</b></div><div><small>Project fee</small><b>'+fee.toFixed(6)+' ETH</b></div></div>'+
+    '<button class="btn" disabled>Opening soon · Buying closed</button></article>';
+  }).join("");
+}
+async function loadMarketActivity(){
+  const el=$("#market-activity"); if(!el) return;
+  const {j}=await api("/api/explorer/activity?limit=20");
+  const act=(j.activity||[]).filter(a=>a.price_eth!=null || a.kind==="sale");
+  el.innerHTML=act.length?act.map(a=>
+    '<article class="ledger-row"><div class="ledger-id"><small>Sale</small>#'+esc(a.inscription_id??"—")+'</div><div class="ledger-main"><b>'+esc(short(a.from_wallet||""))+' → '+esc(short(a.to_wallet||""))+'</b><span>Verified on Base'+(a.tx_hash?' · <a href="https://basescan.org/tx/'+esc(a.tx_hash)+'" target="_blank" rel="noopener">Basescan</a>':"")+'</span></div><div class="ledger-side"><b>'+esc(a.price_eth)+' ETH</b><span>Settled</span></div></article>'
+  ).join(""):emptyRow("No verified sales yet","Sales appear here only after seller payment and project fee verify on Base.");
+}
+async function loadListings(){
+  if(!$("#listing-grid")) return;
+  const {j}=await api("/api/market/listings");
+  marketData=j.listings||[];
+  renderListings();
+  loadMarketActivity();
 }
 async function ensureBase(){
   if(!window.ethereum) throw new Error("No browser wallet found. Install a Base-compatible wallet, or pay manually and submit a tx hash below.");
@@ -247,7 +294,21 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
   $("#list-btn")?.addEventListener("click",listInscription);
   $("#verify-btn")?.addEventListener("click",manualVerify);
-  $("#exp-search")?.addEventListener("click",loadExplorer);
+  ["#exp-search-input","#exp-epoch","#exp-sort"].forEach(sel=>$(sel)?.addEventListener("input",renderExplorer));
+  $$("[data-exp-tab]").forEach(btn=>btn.addEventListener("click",()=>{
+    $$("[data-exp-tab]").forEach(b=>{b.classList.toggle("on",b===btn);b.setAttribute("aria-selected",b===btn?"true":"false");});
+    $$("[data-exp-panel]").forEach(panel=>panel.classList.toggle("on",panel.dataset.expPanel===btn.dataset.expTab));
+  }));
+  ["#market-search","#market-sort"].forEach(sel=>$(sel)?.addEventListener("input",renderListings));
+  $("#list-price")?.addEventListener("input",e=>{
+    const price=Math.max(0,Number(e.target.value)||0);
+    setText("#fee-seller",(price*0.975).toFixed(6)+" ETH");
+    setText("#fee-project",(price*0.025).toFixed(6)+" ETH");
+  });
+  $$("table").forEach(table=>{
+    const heads=$$("thead th",table).map(th=>th.textContent.trim());
+    $$("tbody tr",table).forEach(row=>$$("td",row).forEach((td,i)=>td.dataset.label=heads[i]||"Value"));
+  });
   $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
     const el=document.querySelector(b.dataset.copy);
     if(el){ await navigator.clipboard.writeText(el.innerText.trim()); b.textContent="Copied"; setTimeout(()=>b.textContent="Copy",1600); }

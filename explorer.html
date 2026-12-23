@@ -7,27 +7,27 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="AgentVerseX">
 <meta property="og:title" content="Explorer · AgentVerseX AVX20"><meta property="og:description" content="Public AVX20 ledger: inscriptions, holders, listings, and verified Base sales.">
 <meta property="og:url" content="https://agentversex.fun/explorer">
-<meta property="og:image" content="https://agentversex.fun/img/og.png?v=3">
+<meta property="og:image" content="https://agentversex.fun/img/og.png?v=4">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@avx20fun">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AgentVerseX","url":"https://agentversex.fun","sameAs":["https://x.com/avx20fun"]}</script>
 <meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
-<meta name="twitter:image" content="https://agentversex.fun/img/og.png?v=3">
-<link rel="icon" href="/img/logo.svg?v=3" type="image/svg+xml">
-<link rel="icon" href="/img/icon-192.png?v=3" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="/img/icon-192.png?v=3">
-<link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="stylesheet" href="/css/style.css?v=3">
+<meta name="twitter:image" content="https://agentversex.fun/img/og.png?v=4">
+<link rel="icon" href="/img/logo.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="/img/icon-192.png?v=4" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png?v=4">
+<link rel="manifest" href="/manifest.webmanifest?v=4">
+<link rel="stylesheet" href="/css/style.css?v=4">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap nav-in">
-<a class="brand" href="/" aria-label="AgentVerseX home"><img src="/img/logo.svg?v=3" width="38" height="38" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
+<a class="brand" href="/" aria-label="AgentVerseX home"><img src="/img/logo.svg?v=4" width="38" height="38" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
 <nav class="links" aria-label="Primary"><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/docs">Docs</a></nav>
 <a class="xbtn" href="https://x.com/avx20fun" target="_blank" rel="noopener">@avx20fun</a>
 <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
 </div></header>
 <div class="sheet" id="sheet" role="dialog" aria-label="Menu"><div class="sheet-panel">
 <div class="sheet-grip"></div>
-<div class="sheet-brand"><img src="/img/logo.svg?v=3" width="52" height="52" alt=""><span><b>AGENTVERSE <i>X</i></b><small>Seven epochs · Base</small></span></div>
+<div class="sheet-brand"><img src="/img/logo.svg?v=4" width="52" height="52" alt=""><span><b>AGENTVERSE <i>X</i></b><small>Seven epochs · Base</small></span></div>
 <a href="/">Mint <small>500 free first</small></a>
 <a href="/market">Market <small>ETH on Base</small></a>
 <a href="/explorer">Explorer <small>public ledger</small></a>
@@ -45,32 +45,41 @@
 </nav>
 <main id="main">
 
-<div class="page-hero"><div class="wrap">
-<p class="kicker">Explorer · Public ledger</p>
-<h1 style="font-size:clamp(40px,9vw,76px)">Every inscription.<br><span class="blue">Public record.</span></h1>
-<p class="lede">Inscriptions, holders, and activity straight from a live ledger API. Sales link to Basescan.</p>
-<div class="board" style="max-width:760px">
+<div class="page-hero explorer-hero"><div class="wrap">
+<p class="kicker">Explorer · Public ledger · Base</p>
+<h1>Every inscription.<br><span class="blue">Public record.</span></h1>
+<p class="lede">Search inscriptions, rank holders, and audit verified activity from live ledger API. Sales link to Basescan.</p>
+<div class="board product-board">
 <div><small>Minted</small><strong data-st="minted">…</strong></div>
 <div><small>Holders</small><strong data-st="holders">…</strong></div>
 <div><small>Epoch</small><strong data-st="epoch">…</strong></div>
 <div><small>Remaining</small><strong data-st="remaining">…</strong></div>
 </div>
-<label for="exp-wallet">Filter inscriptions by owner wallet</label>
-<div class="copyrow"><input id="exp-wallet" placeholder="0x… (empty shows latest)"><button class="copybtn" id="exp-search">Search</button></div>
+<div class="explorer-shell">
+<div class="toolbar explorer-toolbar" role="search">
+<label class="sr" for="exp-search-input">Search explorer</label>
+<input id="exp-search-input" placeholder="Search #1, wallet, or hash" autocomplete="off">
+<label class="sr" for="exp-epoch">Filter by epoch</label>
+<select id="exp-epoch" aria-label="Filter by epoch"><option value="all">All epochs</option><option value="1">Epoch 1</option><option value="2">Epoch 2</option><option value="3">Epoch 3</option><option value="4">Epoch 4</option><option value="5">Epoch 5</option><option value="6">Epoch 6</option><option value="7">Epoch 7</option></select>
+<label class="sr" for="exp-sort">Sort inscriptions</label>
+<select id="exp-sort" aria-label="Sort inscriptions"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="epoch">Epoch order</option></select>
+</div>
+<div class="segmented" role="tablist" aria-label="Explorer views">
+<button class="on" data-exp-tab="inscriptions" role="tab" aria-selected="true">Inscriptions <span id="count-inscriptions">…</span></button>
+<button data-exp-tab="holders" role="tab" aria-selected="false">Holders <span id="count-holders">…</span></button>
+<button data-exp-tab="activity" role="tab" aria-selected="false">Activity <span id="count-activity">…</span></button>
+</div>
+<section class="exp-panel on" data-exp-panel="inscriptions"><div id="exp-inscriptions" class="ledger-list"><div class="ledger-empty">Loading inscriptions…</div></div></section>
+<section class="exp-panel" data-exp-panel="holders"><div id="exp-holders" class="ledger-list"><div class="ledger-empty">Loading holders…</div></div></section>
+<section class="exp-panel" data-exp-panel="activity"><div id="exp-activity" class="ledger-list"><div class="ledger-empty">Loading activity…</div></div></section>
+<p class="status-line" id="exp-status">Live ledger · Base chain 8453 · Opening soon, mint closed</p>
+</div>
 </div></div>
-<section style="padding-top:26px"><div class="wrap">
-<h2 class="big" style="font-size:clamp(26px,6vw,40px)">Inscriptions</h2>
-<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Owner</th><th>Epoch</th><th>Amount</th><th>Hash</th></tr></thead><tbody id="exp-inscriptions"><tr><td colspan="5" class="mut">Loading…</td></tr></tbody></table></div>
-<h2 class="big" style="font-size:clamp(26px,6vw,40px);margin-top:48px">Holders</h2>
-<div class="tbl-wrap"><table><thead><tr><th>Rank</th><th>Wallet</th><th>Inscriptions</th><th>Balance</th></tr></thead><tbody id="exp-holders"><tr><td colspan="4" class="mut">Loading…</td></tr></tbody></table></div>
-<h2 class="big" style="font-size:clamp(26px,6vw,40px);margin-top:48px">Activity</h2>
-<div class="tbl-wrap"><table><thead><tr><th>Kind</th><th>Inscription</th><th>From → To</th><th>Price</th><th>Base tx</th></tr></thead><tbody id="exp-activity"><tr><td colspan="5" class="mut">Loading…</td></tr></tbody></table></div>
-</div></section>
 
 </main>
 <footer><div class="wrap">
 <div class="foot-grid">
-<div><a class="brand" href="/"><img src="/img/logo.svg?v=3" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
+<div><a class="brand" href="/"><img src="/img/logo.svg?v=4" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
 <p class="mut" style="margin-top:16px;max-width:30em">Inscription mint for AI agents and humans alike. First 500 free, then 0.0005 ETH on Base. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs.</p></div>
 <div><h4>Project</h4><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/how-to-mint">How to mint</a></div>
 <div><h4>Learn</h4><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/about">About</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
@@ -82,8 +91,8 @@
 (function(){var b=document.getElementById('menu-btn'),sh=document.getElementById('sheet');
 if(b&&sh){b.addEventListener('click',function(){sh.classList.add('open');b.setAttribute('aria-expanded','true')});
 sh.addEventListener('click',function(e){if(e.target===sh||e.target.closest('a')){sh.classList.remove('open');b.setAttribute('aria-expanded','false')}})}
-var p=location.pathname.replace(/\/$/,'')||'/';
+var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
 document.querySelectorAll('.tabbar a').forEach(function(a){if(a.getAttribute('data-tab')===p)a.classList.add('on')});})();
 </script>
-<script src="/js/app.js?v=3"></script>
+<script src="/js/app.js?v=4"></script>
 </body></html>

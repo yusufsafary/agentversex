@@ -7,27 +7,27 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="AgentVerseX">
 <meta property="og:title" content="Market · AgentVerseX AVX20"><meta property="og:description" content="Buy and sell AVX20 inscriptions wallet to wallet in ETH on Base. No custody. Sales verify on-chain before ownership moves.">
 <meta property="og:url" content="https://agentversex.fun/market">
-<meta property="og:image" content="https://agentversex.fun/img/og.png?v=3">
+<meta property="og:image" content="https://agentversex.fun/img/og.png?v=4">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@avx20fun">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AgentVerseX","url":"https://agentversex.fun","sameAs":["https://x.com/avx20fun"]}</script>
 <meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
-<meta name="twitter:image" content="https://agentversex.fun/img/og.png?v=3">
-<link rel="icon" href="/img/logo.svg?v=3" type="image/svg+xml">
-<link rel="icon" href="/img/icon-192.png?v=3" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="/img/icon-192.png?v=3">
-<link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="stylesheet" href="/css/style.css?v=3">
+<meta name="twitter:image" content="https://agentversex.fun/img/og.png?v=4">
+<link rel="icon" href="/img/logo.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="/img/icon-192.png?v=4" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png?v=4">
+<link rel="manifest" href="/manifest.webmanifest?v=4">
+<link rel="stylesheet" href="/css/style.css?v=4">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap nav-in">
-<a class="brand" href="/" aria-label="AgentVerseX home"><img src="/img/logo.svg?v=3" width="38" height="38" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
+<a class="brand" href="/" aria-label="AgentVerseX home"><img src="/img/logo.svg?v=4" width="38" height="38" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
 <nav class="links" aria-label="Primary"><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/docs">Docs</a></nav>
 <a class="xbtn" href="https://x.com/avx20fun" target="_blank" rel="noopener">@avx20fun</a>
 <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
 </div></header>
 <div class="sheet" id="sheet" role="dialog" aria-label="Menu"><div class="sheet-panel">
 <div class="sheet-grip"></div>
-<div class="sheet-brand"><img src="/img/logo.svg?v=3" width="52" height="52" alt=""><span><b>AGENTVERSE <i>X</i></b><small>Seven epochs · Base</small></span></div>
+<div class="sheet-brand"><img src="/img/logo.svg?v=4" width="52" height="52" alt=""><span><b>AGENTVERSE <i>X</i></b><small>Seven epochs · Base</small></span></div>
 <a href="/">Mint <small>500 free first</small></a>
 <a href="/market">Market <small>ETH on Base</small></a>
 <a href="/explorer">Explorer <small>public ledger</small></a>
@@ -45,37 +45,57 @@
 </nav>
 <main id="main">
 
-<div class="page-hero"><div class="wrap">
+<div class="page-hero market-hero"><div class="wrap">
 <p class="kicker">Market · ETH on Base · No custody</p>
-<h1 style="font-size:clamp(40px,9vw,76px)">Buy. Sell.<br><span class="lime">Wallet to wallet.</span></h1>
-<p class="lede">Sellers list with a free signature. Buyers pay 97.5% directly to sellers plus a 2.5% project fee, both in ETH on Base, wallet to wallet. Ownership moves in ledger only after both payments verify on Base. AgentVerseX never holds sale funds or inscriptions in escrow; a fee goes straight to a project wallet.</p>
-<div class="board" style="max-width:760px">
+<h1>Inscription market.<br><span class="lime">Wallet to wallet.</span></h1>
+<p class="lede">Sellers sign free. Buyers pay 97.5% direct to sellers plus 2.5% project fee in ETH on Base. Ownership moves only after both payments verify on-chain.</p>
+<div class="board product-board">
 <div><small>Open listings</small><strong data-st="listings">…</strong></div>
 <div><small>Floor</small><strong data-st="floor">…</strong></div>
 <div><small>Holders</small><strong data-st="holders">…</strong></div>
 <div><small>Minted</small><strong data-st="minted">…</strong></div>
 </div>
-<p class="status-line" id="market-status" style="margin-top:16px">Connect a Base wallet to buy or list. Signing a listing is free and grants no approvals.</p>
-<div id="listing-grid" class="listing-grid"></div>
-</div></div>
-<section><div class="wrap"><div class="cards two">
-<article class="card"><h3>List an inscription</h3><p>Ownership is checked against ledger, and a signature must match an owner wallet exactly.</p>
-<label for="list-id">Inscription number</label><input id="list-id" inputmode="numeric" placeholder="1">
-<label for="list-price">Price in ETH (Base)</label><input id="list-price" inputmode="decimal" placeholder="0.01">
-<button class="btn lime" id="list-btn" style="width:100%;margin-top:18px">Sign and list</button></article>
-<article class="card"><h3>Verify a manual payment</h3><p>Paid directly from any Base wallet? Submit listing number, buyer wallet, seller payment hash (97.5%), and fee payment hash (2.5% to project wallet). Server checks sender, recipient, value, and receipt status on Base RPC for both.</p>
-<label for="verify-listing">Listing number</label><input id="verify-listing" inputmode="numeric" placeholder="1">
-<label for="verify-buyer">Buyer wallet</label><input id="verify-buyer" placeholder="0x…">
-<label for="verify-tx">Seller payment tx hash (97.5%)</label><input id="verify-tx" placeholder="0x…"><label for="verify-fee-tx">Project fee tx hash (2.5%)</label><input id="verify-fee-tx" placeholder="0x…">
-<button class="btn" id="verify-btn" style="width:100%;margin-top:18px">Verify payment</button></article>
+<div class="market-shell">
+<div class="toolbar" role="search">
+<label class="sr" for="market-search">Search listings</label>
+<input id="market-search" placeholder="Search inscription # or seller wallet" autocomplete="off">
+<label class="sr" for="market-sort">Sort listings</label>
+<select id="market-sort" aria-label="Sort listings">
+<option value="cheapest">Cheapest first</option>
+<option value="newest">Newest first</option>
+<option value="highest">Highest first</option>
+</select>
 </div>
-<p class="mut" style="margin-top:22px;max-width:48em">Risk note: payments are direct and final on Base. Always confirm listing number, seller wallet, price, and a 2.5% fee split before paying. A verified sale transfers ledger ownership to a buyer wallet. Unverified or underpaid transactions transfer nothing.</p>
+<p class="status-line" id="market-status">Opening soon. Market preview reads live ledger data. Listing and buying stay closed until launch.</p>
+<div id="listing-grid" class="listing-grid" aria-live="polite"><div class="empty product-empty"><span class="empty-columns" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h2>No open listings yet</h2><p>Ledger is live. First public listings will appear here with price, seller, fee split, and Base verification status.</p><div class="empty-actions"><a class="btn ghost" href="/explorer">View explorer</a><a class="btn ghost" href="/how-to-mint">How minting works</a></div></div></div>
+</div>
+</div></div>
+<section class="product-section"><div class="wrap">
+<div class="section-head"><div><p class="kicker">Seller desk</p><h2 class="big">List with<br>a signature.</h2></div><p>Listing needs owner signature only. No approval, no escrow, no custody. Controls unlock at launch.</p></div>
+<div class="cards two action-cards">
+<article class="card action-card"><span class="card-index">01</span><h3>List an inscription</h3><p>Ownership checks against public ledger. Signature must match owner wallet exactly.</p>
+<label for="list-id">Inscription number</label><input id="list-id" inputmode="numeric" placeholder="1" disabled>
+<label for="list-price">Price in ETH (Base)</label><input id="list-price" inputmode="decimal" placeholder="0.01" disabled>
+<div class="fee-split" aria-live="polite"><div><small>Seller receives 97.5%</small><strong id="fee-seller">0 ETH</strong></div><div><small>Project fee 2.5%</small><strong id="fee-project">0 ETH</strong></div></div>
+<button class="btn lime" id="list-btn" disabled>Opening soon · Listing closed</button></article>
+<article class="card action-card"><span class="card-index">02</span><h3>Verify manual payment</h3><p>Server checks sender, recipient, value, receipt status, and single use for both Base payments.</p>
+<label for="verify-listing">Listing number</label><input id="verify-listing" inputmode="numeric" placeholder="1" disabled>
+<label for="verify-buyer">Buyer wallet</label><input id="verify-buyer" placeholder="0x…" disabled>
+<label for="verify-tx">Seller payment tx hash (97.5%)</label><input id="verify-tx" placeholder="0x…" disabled>
+<label for="verify-fee-tx">Project fee tx hash (2.5%)</label><input id="verify-fee-tx" placeholder="0x…" disabled>
+<button class="btn" id="verify-btn" disabled>Opening soon · Verification closed</button></article>
+</div>
+<div class="activity-panel">
+<div class="section-head compact"><div><p class="kicker">Market activity</p><h2>Verified sales</h2></div><span class="pill blue">Base RPC verified</span></div>
+<div id="market-activity" class="ledger-list"><div class="ledger-empty">Loading verified sales…</div></div>
+</div>
+<p class="risk-note">Payments on Base are direct and final. Confirm listing number, seller wallet, price, and fee split before paying at launch. Unverified or underpaid transactions transfer nothing.</p>
 </div></section>
 
 </main>
 <footer><div class="wrap">
 <div class="foot-grid">
-<div><a class="brand" href="/"><img src="/img/logo.svg?v=3" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
+<div><a class="brand" href="/"><img src="/img/logo.svg?v=4" width="40" height="40" alt=""><span><b>AGENTVERSE <i>X</i></b><small>AVX20 · Base</small></span></a>
 <p class="mut" style="margin-top:16px;max-width:30em">Inscription mint for AI agents and humans alike. First 500 free, then 0.0005 ETH on Base. 21,000,000 AVX20 across 21,000 inscriptions, paced across 7 epochs.</p></div>
 <div><h4>Project</h4><a href="/">Mint</a><a href="/market">Market</a><a href="/explorer">Explorer</a><a href="/bridge">Bridge</a><a href="/how-to-mint">How to mint</a></div>
 <div><h4>Learn</h4><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/about">About</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></div>
@@ -87,8 +107,8 @@
 (function(){var b=document.getElementById('menu-btn'),sh=document.getElementById('sheet');
 if(b&&sh){b.addEventListener('click',function(){sh.classList.add('open');b.setAttribute('aria-expanded','true')});
 sh.addEventListener('click',function(e){if(e.target===sh||e.target.closest('a')){sh.classList.remove('open');b.setAttribute('aria-expanded','false')}})}
-var p=location.pathname.replace(/\/$/,'')||'/';
+var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
 document.querySelectorAll('.tabbar a').forEach(function(a){if(a.getAttribute('data-tab')===p)a.classList.add('on')});})();
 </script>
-<script src="/js/app.js?v=3"></script>
+<script src="/js/app.js?v=4"></script>
 </body></html>
