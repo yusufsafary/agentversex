@@ -8,15 +8,15 @@ async function api(path, opts){
   const j = await r.json().catch(()=>({ok:false,message:"Bad response from API."}));
   return {status:r.status, j};
 }
-function setText(sel, val){ const el=$(sel); if(el) el.textContent = val; }
+function setText(sel, val){ $$(sel).forEach(el=>el.textContent = val); }
 
 async function loadStatus(){
   try{
     const {j} = await api("/api/status");
     if(!j.ok) return;
-    setText("[data-st=minted]", fmt(j.minted_inscriptions)+" / "+fmt(j.total_inscriptions));
+    setText("[data-st=minted]", fmt(j.minted_inscriptions));
     setText("[data-st=amount]", fmt(j.minted_amount)+" AVX20");
-    setText("[data-st=epoch]", "Epoch "+j.epoch+" of 7");
+    setText("[data-st=epoch]", j.epoch+" / 7");
     setText("[data-st=pacing]", j.current_pacing_steps ? j.current_pacing_steps+" steps" : "Mint out");
     setText("[data-st=holders]", fmt(j.holders));
     setText("[data-st=remaining]", fmt(j.remaining_inscriptions));
