@@ -11,7 +11,10 @@ const short = w => w ? w.slice(0,6)+"…"+w.slice(-4) : "";
 const esc = v => String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const when = ts => ts ? new Date(ts).toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"UTC"})+" UTC" : "";
 async function api(path, opts){
-  const starts = [API, ...API_ENDPOINTS.filter(x=>x!==API)];
+  // Mint step rotates a token server-side: never replay it on a fallback
+  // endpoint, a lost response would surface as stale_token. Caller recovers
+  // by resuming a session instead.
+  const starts = path==="/api/mint/step" ? [API] : [API, ...API_ENDPOINTS.filter(x=>x!==API)];
   let lastError = null;
   for(const base of starts){
     const controller = new AbortController();
@@ -29,9 +32,11 @@ async function api(path, opts){
 }
 function setText(sel, val){ $$(sel).forEach(el=>el.textContent = val); }
 
-let launchAtMs=Date.UTC(2026,11,23,14,0,0), launchIsOpen=Date.now()>=launchAtMs, statusLoaded=false;
+let launchAtMs=Date.UTC(2026,11,23,14,0,0), launchIsOpen=Date.now()>=launchAtMs, statusLoaded=false, freeRemaining=null;
 function fmtCountdown(ms){
-  if(ms<=0) return "Mint is live. First 500 free, max 1 per wallet, then 0.0005 ETH on Base.";
+  if(ms<=0) return freeRemaining===0
+    ? "Mint is live. Free band is gone: 500 of 500 claimed. Paid mint is open at 0.0005 ETH on Base plus gas."
+    : "Mint is live. First 500 free, max 1 per wallet, then 0.0005 ETH on Base.";
   const sec=Math.ceil(ms/1000), h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), ss=sec%60;
   return "Mint opens 23 Dec 2026 at 14:00 UTC · "+h+"h "+String(m).padStart(2,"0")+"m "+String(ss).padStart(2,"0")+"s remaining.";
 }
@@ -56,6 +61,7 @@ async function loadStatus(){
     const {j} = await api("/api/status");
     if(!j.ok) throw new Error(j.message || "Status unavailable");
     statusLoaded=true;
+    freeRemaining=j.free_remaining;
     setText("[data-st=minted]", fmt(j.minted_inscriptions));
     setText("[data-st=amount]", fmt(j.minted_amount)+" AVX20");
     setText("[data-st=epoch]", j.epoch+" / 7");
@@ -122,15 +128,44 @@ async function runMint(){
   try{
     let {j} = await api("/api/mint/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({wallet})});
     if(!j.ok){ mintLine(j.message||"Mint start failed.","bad"); return; }
-    let session=j.session_id, token=j.step_token;
+    let session=j.session_id, token=j.step_token, recoveries=0;
     drawSteps(j.steps_done, j.steps_required);
+    // Resumed session already finished pacing: go straight to payment.
+    // (Previously this fell into a step loop with a null token and stuck.)
+    if(j.payment_required){ await payForMint(session, wallet, j); return; }
     mintLine("Session open. Epoch "+j.epoch+", "+j.steps_required+" pacing steps. "+(j.kind==="paid"?"Paid mint: 0.0005 ETH on Base after steps.":"Free mint. No payment.")+" No X sign-in.");
     while(true){
       await new Promise(r=>setTimeout(r,1250));
-      const res = await api("/api/mint/step",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:session,step_token:token})});
+      let res;
+      try{
+        res = await api("/api/mint/step",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:session,step_token:token})});
+      }catch(e){
+        // Response may have been lost after a step landed. Resume instead
+        // of replaying a rotated token.
+        if(++recoveries>8){ mintLine("Network keeps dropping. Session stays reserved 30 minutes; press Mint now to resume.","bad"); return; }
+        const r2 = await api("/api/mint/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({wallet})});
+        j=r2.j;
+        if(!j.ok){ mintLine(j.message||"Resume failed.","bad"); return; }
+        session=j.session_id; token=j.step_token;
+        drawSteps(j.steps_done, j.steps_required);
+        if(j.payment_required){ await payForMint(session, wallet, j); return; }
+        mintLine("Connection recovered at step "+j.steps_done+" of "+j.steps_required+". Continuing.");
+        continue;
+      }
       j=res.j;
       if(!j.ok){
         if(j.error==="too_fast"){ await new Promise(r=>setTimeout(r,(j.retry_after_ms||1200)+80)); continue; }
+        if(j.error==="stale_token"||j.error==="missing_fields"){
+          if(++recoveries>8){ mintLine("Session token kept rotating. Press Mint now to resume a reserved session.","bad"); return; }
+          const r2 = await api("/api/mint/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({wallet})});
+          j=r2.j;
+          if(!j.ok){ mintLine(j.message||"Resume failed.","bad"); return; }
+          session=j.session_id; token=j.step_token;
+          drawSteps(j.steps_done, j.steps_required);
+          if(j.payment_required){ await payForMint(session, wallet, j); return; }
+          mintLine("Session recovered at step "+j.steps_done+" of "+j.steps_required+". Continuing.");
+          continue;
+        }
         mintLine(j.message||"Mint step failed.","bad"); return;
       }
       token=j.step_token;
@@ -351,7 +386,7 @@ async function manualVerify(){
 
 document.addEventListener("DOMContentLoaded",()=>{
   if(launchIsOpen){
-    setText("[data-st=countdown]","Mint is live. First 500 free, max 1 per wallet, then 0.0005 ETH on Base.");
+    setText("[data-st=countdown]",fmtCountdown(launchAtMs-Date.now()));
     setText("[data-st=launchlabel]","Live now");
     const mintBtn=$("#mint-btn"); if(mintBtn){mintBtn.disabled=false;mintBtn.textContent="Mint now";}
     const cta=$(".cta-row .btn.lime"); if(cta) cta.textContent="Mint now";
@@ -365,7 +400,17 @@ document.addEventListener("DOMContentLoaded",()=>{
   $("#mint-btn")?.addEventListener("click",runMint);
   $("#pay-verify-btn")?.addEventListener("click",async()=>{
     const tx=($("#pay-tx")?.value||"").trim();
-    if(!paySession){ mintLine("Start a mint session first, finish pacing, then verify payment.","bad"); return; }
+    if(!paySession){
+      // Page may have reloaded after pacing: recover an awaiting session
+      // from a wallet address instead of dead-ending.
+      const wallet=($("#wallet")?.value||"").trim();
+      if(!/^0x[0-9a-fA-F]{40}$/.test(wallet)){ mintLine("Enter your mint wallet above first, then verify payment.","bad"); return; }
+      try{
+        const {j}=await api("/api/mint/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({wallet})});
+        if(j.ok&&j.payment_required){ paySession=j.session_id; }
+        else{ mintLine("No session is awaiting payment for this wallet. Press Mint now and finish pacing first.","bad"); return; }
+      }catch(e){ mintLine("Network error recovering session. Retry in a moment.","bad"); return; }
+    }
     if(!/^0x[0-9a-fA-F]{64}$/.test(tx)){ mintLine("Paste a valid Base transaction hash.","bad"); return; }
     await verifyMintPayment(paySession, tx);
   });
